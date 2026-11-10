@@ -5,6 +5,18 @@ let chartWifi = null;
 // 1. INICIALIZAÇÃO DOS GRÁFICOS (Chart.js)
 // ==========================================================================
 function inicializarGraficos() {
+    // Obtém os estilos computados do <body> (lê o tema dark ou light-mode)
+    const bodyStyle = getComputedStyle(document.body);
+    
+// 2. Leitura das variáveis CSS
+    const colorTemp = bodyStyle.getPropertyValue('--chart-temp-color').trim();
+    const colorTempBg = bodyStyle.getPropertyValue('--chart-temp-bg').trim();
+    const colorUmid = bodyStyle.getPropertyValue('--text-card2').trim();
+    const colorBorderTable = bodyStyle.getPropertyValue('--border-table').trim();
+    const colorTextMain = bodyStyle.getPropertyValue('--text-main').trim();
+    const colorWifiSignal = bodyStyle.getPropertyValue('--wifi-signal-color').trim();
+    const colorWifiBg = bodyStyle.getPropertyValue('--wifi-bg-color').trim();
+
     // --- Gráfico de Linhas (Temperatura e Umidade) ---
     const ctxLinhas = document.getElementById('chartLinhas');
     if (ctxLinhas) {
@@ -16,16 +28,16 @@ function inicializarGraficos() {
                     {
                         label: 'Temperatura (°C)',
                         data: [],
-                        borderColor: '#d97706', // Laranja do Card 1
-                        backgroundColor: 'rgba(217, 119, 6, 0.2)',
+                        borderColor: colorTemp,
+                        backgroundColor: colorTempBg,
                         tension: 0.3,
                         fill: true
                     },
                     {
                         label: 'Umidade (%)',
                         data: [],
-                        borderColor: '#a8ccdf', // Azul do Card 2
-                        backgroundColor: 'rgba(168, 204, 223, 0.2)',
+                        borderColor: colorUmid,
+                        backgroundColor: colorUmid + '33',
                         tension: 0.3,
                         fill: true
                     }
@@ -35,11 +47,11 @@ function inicializarGraficos() {
                 responsive: true,
                 maintainAspectRatio: false,
                 scales: {
-                    x: { ticks: { color: '#a8ccdf' }, grid: { color: '#1e4976' } },
-                    y: { ticks: { color: '#a8ccdf' }, grid: { color: '#1e4976' } }
+                    x: { ticks: { color: colorUmid }, grid: { color: colorBorderTable } },
+                    y: { ticks: { color: colorUmid }, grid: { color: colorBorderTable } }
                 },
                 plugins: {
-                    legend: { labels: { color: '#ffffff' } }
+                    legend: { labels: { color: colorTextMain } }
                 }
             }
         });
@@ -54,7 +66,7 @@ function inicializarGraficos() {
                 labels: ['Sinal', 'Restante'],
                 datasets: [{
                     data: [0, 100],
-                    backgroundColor: ['#059669', '#112840'], // Verde do Card 4 e Azul Escuro
+                    backgroundColor: [colorWifiSignal, colorWifiBg],
                     borderWidth: 0
                 }]
             },
@@ -156,5 +168,5 @@ window.onload = () => {
     inicializarGraficos();
     carregarRegistros();
     // Atualiza a cada 3 segundos em tempo real
-    setInterval(carregarRegistros, 1000);
+    setInterval(carregarRegistros, 3000);
 };

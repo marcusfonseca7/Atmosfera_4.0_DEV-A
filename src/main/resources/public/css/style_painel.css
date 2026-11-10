@@ -5,16 +5,16 @@
 }
 
 body {
-    background-color: #1a3a5c;
+    background-color: var(--bg-body);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 header {
     position: relative;
     display: flex;
     height: 120px;
-    background-color: #102133;
+    background-color: var(--bg-header);
     align-items: center;
     color: #fff;
 }
@@ -60,8 +60,9 @@ header p {
 }
 
 .card {
-    background-color: #1e4976;
-    border: 1px solid #a8ccdf;
+    margin-top: 20px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
     border-radius: 10px;
     padding: 25px;
     display: flex;
@@ -72,7 +73,7 @@ header p {
 h2 {
     padding-top: 5px;
     text-align: center;
-    color: #a8ccdf;
+    color: var(--title);
     font-size: 18px;
 }
 
@@ -97,14 +98,14 @@ h2 {
 label {
     font-size: 15px;
     font-weight: 600;
-    color: #fff;
+    color: var(--text-main);
 }
 
 input {
     height: 42px;
     border-radius: 8px;
-    background-color: #bce0f3;
-    border: 1px solid #85abc0;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
     width: 100%;
     padding: 0 12px;
     font-size: 16px;
@@ -115,14 +116,14 @@ input {
 }
 
 input:focus {
-    border: 2px solid #ffffff;
-    background-color: #d8effb;
+    border: 2px solid var(--input-focus-border);
+    background-color: var(--input-focus-bg);
 }
 
 .datahora {
     display: flex;
     justify-content: space-around;
-    background-color: #1a3a5c;
+    background-color: var(--metric-box);
     padding: 12px;
     border-radius: 6px;
     margin: 5px 0;
@@ -130,14 +131,14 @@ input:focus {
 }
 
 .datahora strong {
-    color: #a8ccdf;
+    color: var(--title);
     font-weight: 600;
 }
 
 .datahora span {
     font-size: 16px;
     font-weight: bold;
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 .metrics-grid {
@@ -148,7 +149,7 @@ input:focus {
 }
 
 .metric-box {
-    background-color: #1a3a5c;
+    background-color: var(--metric-box);
     border-radius: 8px;
     padding: 15px;
     display: flex;
@@ -160,7 +161,7 @@ input:focus {
 
 .metric-box span {
     font-size: 13px;
-    color: #a8ccdf;
+    color: var(--title);
     font-weight: 600;
     margin-bottom: 8px;
     text-transform: uppercase;
@@ -168,7 +169,7 @@ input:focus {
 
 .metric-box h3 {
     font-size: 22px;
-    color: #e2f1f8;
+    color: var(--metric-box-h3);
     font-weight: bold;
     margin: 0;
 }
@@ -210,9 +211,59 @@ button {
     background-color: #a11414;
 }
 
+/* Variáveis no CSS */
+:root {
+    --bg-body: #1a3a5c;
+    --bg-header: #102133;
+    --bg-card: #1e4976;
+    --text-main: #ffffff;
+    --border-card: #a8ccdf;
+    --title: #a8ccdf;
+    --metric-box: #1a3a5c;
+    --metric-box-h3: #e2f1f8;
+    --input-bg: #bce0f3;
+    --input-border: #85abc0;
+    --input-focus-border: #fff;
+    --input-focus-bg: #d8effb;
+}
+
+body.light-mode {
+    --bg-body: #F5F5F5;
+    --bg-header: #A00202;
+    --bg-card: #e9e8e8;
+    --text-main: #1e293b;
+    --border-card: #cbd5e1;
+    --title: #1e293b;
+    --metric-box: #dbdbdb;
+    --metric-box-h3: #000;
+    --input-bg: #fff;
+    --input-border: #cbd5e1;
+    --input-focus-border: #aeb3b9;
+    --input-focus-bg: #e7ebf0;
+}
+
 /* Estado desabilitado dos botões */
 button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
     filter: grayscale(80%);
+}
+
+.btn-theme-toggle {
+    position: absolute;
+    right: 20px;
+    height: 38px;
+    padding: 0 14px;
+    background-color: transparent;
+    border: 1px solid var(--border-card);
+    color: var(--text-main);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
 }

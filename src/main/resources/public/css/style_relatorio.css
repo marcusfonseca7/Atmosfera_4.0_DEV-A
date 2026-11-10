@@ -5,9 +5,9 @@
 }
 
 body {
-    background-color: #1a3a5c;
+    background-color: var(--bg-body);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #ffffff;
+    color: var(--text-main);
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -17,7 +17,7 @@ header {
     position: relative;
     display: flex;
     height: 120px;
-    background-color: #102133;
+    background-color: var(--bg-header);
     align-items: center;
     justify-content: space-between; /* Distribui logo na esquerda e nav na direita */
     color: #fff;
@@ -58,18 +58,18 @@ nav {
 
 nav a{
     margin-left: 20px;
-    color: #2b558b;
+    color: var(--nav);
     text-decoration: none;
 }
 
 nav a:hover {
-    color: #4b78b4;
+    color: var(--nav-hover);
 }
 
 .card {
     margin: 40px auto;
-    background-color: #1e4976;
-    border: 1px solid #a8ccdf;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
     border-radius: 10px;
     padding: 25px;
     display: flex;
@@ -83,7 +83,7 @@ nav a:hover {
 .card h2 {
     padding-top: 5px;
     text-align: center;
-    color: #a8ccdf;
+    color: var(--title);
     font-size: 22px;
 }
 
@@ -94,8 +94,8 @@ section p {
 select {
     height: 42px;
     border-radius: 8px;
-    background-color: #bce0f3;
-    border: 1px solid #85abc0;
+    background-color: var(--select-bg);
+    border: 1px solid var(--select-border);
     width: 100%;
     padding: 0 12px;
     font-size: 16px;
@@ -112,8 +112,8 @@ select {
 }
 
 button {
-    background-color: #39ada4;
-    border: 1px solid #27756f;
+    background-color: var(--button-bg);
+    border: 1px solid var(--button-border);
     color: #fff;
     width: 25%;
     height: 55px;
@@ -125,14 +125,14 @@ button {
 }
 
 button:hover {
-    background-color: #37928a;
+    background-color: var(--button-hover);
     color: #fff;
 }
 
 h2 {
     text-align: center;
     margin: 20px;
-    color: #a8ccdf;
+    color: var(--title);
 }
 
 .informacao {
@@ -150,5 +150,71 @@ footer {
     opacity: 0.6;
     padding: 20px 0;
     text-align: center;
-    background-color: #102133;
+    background-color: var(--footer-bg);
+}
+
+footer p {
+    opacity: 0.6;
+    color: #fff;
+}
+
+/* Estado desabilitado dos botões */
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(80%);
+}
+
+.btn-theme-toggle {
+    position: absolute;
+    right: 20px;
+    height: 38px;
+    padding: 0 14px;
+    background-color: transparent;
+    border: 1px solid var(--border-card);
+    color: var(--text-main);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Variáveis no CSS */
+:root {
+    --bg-body: #1a3a5c;
+    --bg-header: #102133;
+    --bg-card: #1e4976;
+    --text-main: #ffffff;
+    --border-card: #a8ccdf;
+    --title: #a8ccdf;
+    --select-bg: #bce0f3;
+    --select-border: #85abc0;
+    --button-bg: #39ada4; 
+    --button-border: #27756f;
+    --button-hover: #37928a;
+    --footer-bg: #102133;
+    --nav: #2b558b;
+    --nav-hover: #4b78b4;
+}
+
+body.light-mode {
+    --bg-body: #F5F5F5;
+    --bg-header: #A00202;
+    --bg-card: #e9e8e8;
+    --text-main: #1e293b;
+    --border-card: #cbd5e1;
+    --title: #1e293b;
+    --select-bg: #fff;
+    --select-border: #cbd5e1;
+    --button-bg: #A00202;
+    --button-border: #bb2222;
+    --button-hover: #720909;
+    --footer-bg: #A00202;
+    --nav: #cf3131;
+    --nav-hover: #f57272;
 }

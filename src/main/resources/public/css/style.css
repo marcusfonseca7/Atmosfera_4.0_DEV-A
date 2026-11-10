@@ -1,6 +1,3 @@
-/* ==========================================================================
-   1. RESET E ESTILOS GERAIS
-   ========================================================================== */
 * {
     margin: 0;
     padding: 0;
@@ -8,27 +5,27 @@
 }
 
 body {
-    background-color: #1a3a5c;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #ffffff;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* ==========================================================================
-   2. CABEÇALHO (TOPBAR)
-   ========================================================================== */
 header {
     position: relative;
     display: flex;
     height: 120px;
-    background-color: #102133;
     align-items: center;
     color: #fff;
+    background-color: var(--bg-header);
+    transition: background-color 0.3s ease;
 }
 
 header img {
     height: 60px;
     width: 240px;
 }
+
 .logo-container {
     display: flex;
     flex-direction: column;
@@ -44,15 +41,13 @@ header h1 {
     font-size: 36px;
     letter-spacing: 1px;
 }
+
 header p {
     display: block;
     text-align: center;
     opacity: 0.5;
 }
 
-/* ==========================================================================
-   3. CARDS DE MÉTRICAS (KPIs)
-   ========================================================================== */
 .cards {
     display: flex;
     justify-content: center;
@@ -76,17 +71,20 @@ header p {
     width: 300px;
     flex: 1 1 300px;
     padding: 18px;
-    border: 1px solid #d97706;
+    border: 1px solid var(--border-card);
     border-top: 12px solid #d97706;
-    background: #2a2210;
+    border-radius: 12px;
+    background: var(--bg-card);
     flex-direction: column;
     box-sizing: border-box;
-    color: #bf894a;
+    color: var(--text-card1);
     font-size: 22px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s ease;
 }
 
 .card1 .p2 {
-    color: #fff;
+    color: var(--text-main);
     opacity: 0.5;
     font-size: medium;
 }
@@ -116,17 +114,20 @@ header p {
     width: 300px;
     flex: 1 1 300px;
     padding: 18px;
-    border: 1px solid #a8ccdf;
+    border: 1px solid var(--border-card);
     border-top: 12px solid #a8ccdf;
-    background: #1e4976;
+    border-radius: 12px;
+    background: var(--bg-card);
     flex-direction: column;
     box-sizing: border-box;
-    color: #a8ccdf;
+    color: var(--text-card2);
     font-size: 22px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s ease;
 }
 
 .card2 .p2 {
-    color: #fff;
+    color: var(--text-main);
     opacity: 0.5;
     font-size: medium;
 }
@@ -156,17 +157,20 @@ header p {
     width: 300px;
     flex: 1 1 300px;
     padding: 18px;
-    border: 1px solid #dc2626;
+    border: 1px solid var(--border-card);
     border-top: 12px solid #dc2626;
-    background: #2a1a1a;
+    border-radius: 12px;
+    background: var(--bg-card);
     flex-direction: column;
     box-sizing: border-box;
-    color: #e18787;
+    color: var(--text-card3);
     font-size: 22px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s ease;
 }
 
 .card3 .p2 {
-    color: #fff;
+    color: var(--text-main);
     opacity: 0.5;
     font-size: medium;
 }
@@ -196,17 +200,20 @@ header p {
     width: 300px;
     flex: 1 1 300px;
     padding: 18px;
-    border: 2px solid #059669;
+    border: 1px solid var(--border-card);
     border-top: 12px solid #059669;
-    background: #0d2820;
+    border-radius: 12px;
+    background: var(--bg-card);
     flex-direction: column;
     box-sizing: border-box;
-    color: #a4e4cf;
+    color: var(--text-card4);
     font-size: 22px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s ease;
 }
 
 .card4 .p2 {
-    color: #fff;
+    color: var(--text-main);
     opacity: 0.5;
     font-size: medium;
 }
@@ -230,20 +237,18 @@ header p {
 }
 
 .card1 h2, .card2 h2, .card3 h2, .card4 h2 {
-    color: #fff;
+    color: var(--text-main);
     margin-left: 0;
 }
 
-/* ==========================================================================
-   4. PAINEL DE GRÁFICOS (LINHAS & WI-FI)
-   ========================================================================== */
+/* 4. PAINEL DE GRÁFICOS (LINHAS & WI-FI) */
 .painel-graficos {
     display: flex;
     justify-content: center;
     align-items: stretch;
     gap: 20px;
     width: 98%;
-    margin: 20px auto;
+    margin: 10px auto;
 }
 
 .grafico {
@@ -253,14 +258,17 @@ header p {
     padding: 18px;
     width: 72%;
     height: 400px;
-    border: 1px solid #a8ccdf;
-    background-color: #122e48;
-    color: #d0e8f5;
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    color: var(--text-painel);
     font-size: 18px;
+    background-color: var(--bg-painel);
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s ease;
 }
 
 .grafico .p2 {
-    color: #fff;
+    color: var(--text-main);
     opacity: 0.5;
     font-size: medium;
 }
@@ -272,15 +280,23 @@ header p {
     align-items: center;
     height: 400px;
     padding: 18px;
-    background-color: #122e48;
-    border: 1px solid #a8ccdf;
-    color: #d0e8f5;
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    color: var(--text-painel);
     width: 28%;
     font-size: 18px;
+    background-color: var(--bg-painel);
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s ease;
 }
 
 .wifi p {
     align-self: flex-start;
+}
+
+h3 {
+    color: var(--wifi-sub);
+    margin-top: 10px;
 }
 
 /* Área que limita a renderização dos Canvas do Chart.js */
@@ -291,34 +307,153 @@ header p {
     margin-top: 10px;
 }
 
-/* ==========================================================================
-   5. TABELA DE REGISTROS DO BANCO DE DADOS
-   ========================================================================== */
+/* 5. TABELA DE REGISTROS DO BANCO DE DADOS */
 h2 {
     margin: 20px;
-    color: #a8ccdf;
+    color: var(--text-header-table);
 }
 
 .data-table {
     width: 98%;
     margin: 20px auto;
-    background-color: #112840;
-    border: 1px solid #1e4976;
-    color: #a8ccdf;
+    border: 1px solid var(--border-table);
+    color: var(--text-header-table);
     text-align: center;
     border-collapse: collapse;
+    background-color: var(--bg-table);
 }
 
 .data-table th {
-    background-color: #1e4976;
-    color: #a8ccdf;
+    color: var(--text-header-table);
     padding: 12px 16px;
     text-align: center;
     font-weight: 600;
-    border: 1px solid #1e4976;
+    border: 1px solid var(--border-table);
+    background-color: var(--bg-table-header);
 }
 
 .data-table td {
     padding: 12px 16px;
-    border: 1px solid #1e4976;
+    border: 1px solid var(--border-table);
+}
+
+/* CONFIGURAÇÃO DE TEMAS (VARIÁVEIS CSS) */
+
+/* Tema Escuro (Padrão) */
+:root {
+    /* Fundo e Containers */
+    --bg-body: #1a3a5c;
+    --bg-header: #102133;
+    --bg-card: #1e4976;
+    --bg-painel: #122e48;
+    --bg-input: #bce0f3;
+    --bg-box: #1a3a5c;
+    --bg-table: #112840;
+    --bg-table-header: #1e4976;
+
+    /* Textos */
+    --text-card1: #bf894a;
+    --text-card2: #a8ccdf;
+    --text-card3: #e18787;
+    --text-card4: #a4e4cf;
+    --text-main: #ffffff;
+    --text-title: #a8ccdf;
+    --text-sub: rgba(255, 255, 255, 0.6);
+    --text-input: #102133;
+    --text-header-table: #a8ccdf;
+    --text-painel: #d0e8f5;
+
+    /* Bordas */
+    --border-card: #a8ccdf;
+    --border-input: #85abc0;
+    --border-table: #1e4976;
+
+    /* Botões e Links */
+    --btn-bg: #4a7c72;
+    --btn-hover: #386058;
+    --btn-text: #ffffff;
+    --nav-link: #a8ccdf;
+    --nav-link-hover: #ffffff;
+
+    /* Gráfico Wifi */
+    --wifi-signal-color: #059669;
+    --wifi-bg-color: #112840;
+    --wifi-sub: #a4e4cf;
+
+    --chart-temp-color: #f59e0b;
+    --chart-temp-bg: rgba(245, 158, 11, 0.25);
+}
+
+/* Tema Claro */
+body.light-mode {
+    /* Fundo e Containers */
+    --bg-body: #F5F5F5;
+    --bg-header: #A00202;
+    --bg-card: #e9e8e8;
+    --bg-painel: #d8d7d7;
+    --bg-input: #f1f5f9;
+    --bg-box: #f8fafc;
+    --bg-table: #e9e8e8;
+    --bg-table-header: #e9e8e8;
+
+    /* Textos */
+    --text-card1: rgb(141, 85, 22);
+    --text-card2: #3f7c9c;
+    --text-card3: #961a1a;
+    --text-card4: #2d725b;
+    --text-main: #1e293b;
+    --text-title: #0f172a;
+    --text-sub: #64748b;
+    --text-input: #0f172a;
+    --text-header-table: #1e293b;
+    --text-painel: #1e293b;
+
+    /* Bordas */
+    --border-card: #cbd5e1;
+    --border-input: #94a3b8;
+    --border-table: #e2e8f0;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    /* Botões e Links */
+    --btn-bg: #2d527c;
+    --btn-hover: #1a3a5c;
+    --btn-text: #ffffff;
+    --nav-link: #334155;
+    --nav-link-hover: #0f172a;
+
+    /* Gráfico Wifi */
+    --wifi-signal-color: #2d725b;
+    --wifi-bg-color: #c9c9c9;
+    --wifi-sub: #2d725b;
+    
+    --chart-temp-color: #d97706;
+    --chart-temp-bg: rgba(230, 81, 0, 0.2);
+}
+
+/* APLICAÇÃO DAS VARIÁVEIS NOS ELEMENTOS */
+
+.datahora, .metric-box {
+    background-color: var(--bg-box);
+}
+
+.datahora strong, .metric-box span {
+    color: var(--text-sub);
+}
+.btn-theme-toggle {
+    position: absolute;
+    right: 20px;
+    height: 38px;
+    padding: 0 14px;
+    background-color: transparent;
+    border: 1px solid var(--border-card);
+    color: var(--text-main);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
 }

@@ -4,15 +4,17 @@
     <meta charset="UTF-8">
     <title>Atmosfera 4.0 - Dashboard</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/tema.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <header class="topbar">
         <div class="logo-container">
-        <img src="img/senai_logo.png" alt="senai-logo">
+        <img src="img/logos_senai_branco.png" alt="senai-logo">
         <p>SENAI "Conectividade" - Vila Mariana</p>
         </div>
         <h1>ATMOSFERA 4.0</h1>
+        <button id="btnTema" class="btn-theme-toggle" onclick="alternarTema()">🌙 Modo Escuro</button>
     </header>
 
     <main class="container">
@@ -92,7 +94,7 @@
                     <p>Intensidade Wi-Fi</p>
                     <div class="chart-container" style="height: 220px; margin-top: 10%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
                         <canvas id="chartWifi"></canvas>
-                        <h3 id="txtWifiValor" style="color: #a4e4cf; margin-top: 10px;">--%</h3>
+                        <h3 id="txtWifiValor">--%</h3>
                     </div>
                 </div>
             </div>

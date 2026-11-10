@@ -5,15 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Relatórios | Atmosfera 4.0</title>
     <link rel="stylesheet" href="css/style_relatorio.css">   
+    <script src="js/tema.js"></script>
 </head>
 
 <body>
     <header class="topbar">
         <div class="logo-container">
-            <img src="img/senai_logo.png" alt="senai-logo">
+            <img src="img/logos_senai_branco.png" alt="senai-logo">
             <p>SENAI "Conectividade" - Vila Mariana</p>
         </div>
         <h1>ATMOSFERA 4.0</h1>
+        <button id="btnTema" class="btn-theme-toggle" onclick="alternarTema()">🌙 Modo Escuro</button>
         <nav>
             <a href="dashboard.html">Dashboard</a>
             <a href="robo.html">Simulador</a>
@@ -58,7 +60,7 @@
         </section>
     </main>
     <footer>
-        Atmosfera 4.0 — Monitoramento e análise ambiental
+        <p>Atmosfera 4.0 — Monitoramento e análise ambiental</p>
     </footer>
     <script>
         function baixarRelatorio(formato) {
