@@ -1,0 +1,504 @@
+openapi: 3.0.3
+info:
+  title: API Atmosfera 4.0
+  version: 1.0.0
+  description: |
+    API REST da estação meteorológica **Atmosfera 4.0** (SENAI).
+
+    Recebe leituras de sensores (temperatura, umidade, pressão, Wi-Fi etc.) enviadas pelo
+    simulador/dispositivos, grava em MySQL (`atmosfera_4_0`), consulta as últimas leituras
+    para o dashboard e gera relatórios em CSV e PDF.
+
+    **Observações gerais**
+    - Servidor: `com.sun.net.httpserver.HttpServer`, porta **8080**.
+    - Não há autenticação.
+    - CORS: as respostas de `/api/registros` enviam `Access-Control-Allow-Origin: *`.
+      Requisições `OPTIONS` (preflight) não são tratadas e retornam `405`.
+servers:
+  - url: http://localhost:8080
+    description: Servidor local de desenvolvimento
+tags:
+  - name: Registros
+    description: Leituras dos sensores (tabela `registros`)
+  - name: Dispositivos
+    description: Dispositivos cadastrados (tabela `dispositivos`), localização e estado
+  - name: Relatórios
+    description: Exportação de registros em CSV e PDF
+  - name: Páginas
+    description: Arquivos estáticos servidos de `resources/public`
+
+paths:
+  /api/registros:
+    get:
+      tags: [Registros]
+      summary: Lista os 20 registros mais recentes
+      description: |
+        Retorna até **20** registros, ordenados por `idRegistro` decrescente (mais recente primeiro).
+        Usado pelo dashboard, que consulta este endpoint periodicamente.
+
+        Apenas um subconjunto dos campos é devolvido (veja `RegistroResposta`);
+        altitude, luminosidade, velocidade e direção do vento ficam de fora.
+      operationId: listarRegistros
+      responses:
+        '200':
+          description: Lista de registros (pode ser vazia)
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 20
+                items:
+                  $ref: '#/components/schemas/RegistroResposta'
+              example:
+                - idRegistro: 42
+                  idDispositivoFk: 1
+                  temperatura: 26.5
+                  umidade: 60.0
+                  pressao: 1013.2
+                  intensidadeWifi: -65
+                  timeStamp: 1793969630000
+        '405':
+          $ref: '#/components/responses/MetodoNaoPermitido'
+    post:
+      tags: [Registros]
+      summary: Registra uma nova leitura de sensores
+      description: |
+        Grava uma leitura. Todos os campos são opcionais: o que não for enviado
+        (ou não puder ser lido) recebe o **valor padrão** indicado no schema.
+
+        O `time_stamp` é definido pelo servidor com o horário atual.
+
+        **Atenção ao formato do JSON:** o servidor extrai os campos por busca de texto
+        (não usa um parser JSON). Envie o JSON compacto, com a chave imediatamente seguida
+        de `:` (ex.: `"temperatura":26.5`). Com espaço antes dos dois pontos
+        (`"temperatura" : 26.5`), o campo é ignorado e o padrão é usado.
+        `JSON.stringify` já gera o formato correto.
+      operationId: criarRegistro
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistroEntrada'
+            example:
+              idDispositivoFk: 1
+              temperatura: 26.5
+              umidade: 60.0
+              pressao: 1013.2
+              intensidadeWifi: -65
+      responses:
+        '201':
+          description: |
+            Registro processado. **Nota:** erros de banco de dados são apenas logados no servidor
+            e não alteram esta resposta; confira os logs se o registro não aparecer na listagem.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusSucesso'
+              example:
+                status: sucesso
+        '405':
+          $ref: '#/components/responses/MetodoNaoPermitido'
+
+  /api/relatorios/csv:
+    get:
+      tags: [Relatórios]
+      summary: Baixa o relatório em CSV
+      description: |
+        Gera um arquivo `relatorio_atmosfera_4_0.csv` com todas as colunas do registro.
+
+        - Separador `;`, valores entre aspas, codificação UTF-8 com BOM (abre com acentos no Excel).
+        - Data/hora no formato `dd/MM/yyyy HH:mm:ss`.
+      operationId: baixarRelatorioCsv
+      parameters:
+        - $ref: '#/components/parameters/Periodo'
+      responses:
+        '200':
+          description: Arquivo CSV
+          headers:
+            Content-Disposition:
+              description: Nome do arquivo para download
+              schema:
+                type: string
+                example: attachment; filename="relatorio_atmosfera_4_0.csv"
+          content:
+            text/csv:
+              schema:
+                type: string
+              example: |
+                ID Registro;Data/Hora;ID Dispositivo;Temperatura (°C);Umidade (%);Pressão (hPa);Altitude (m);Luminosidade (lux);Velocidade do vento;Direção do vento;Intensidade Wi-Fi (dBm)
+                "42";"10/11/2026 14:30:00";"1";"26.5";"60.0";"1013.2";"760.0";"850.0";"10.0";"180";"-65"
+        '400':
+          $ref: '#/components/responses/PeriodoInvalido'
+        '405':
+          $ref: '#/components/responses/MetodoNaoPermitido'
+        '500':
+          $ref: '#/components/responses/ErroRelatorio'
+
+  /api/relatorios/pdf:
+    get:
+      tags: [Relatórios]
+      summary: Baixa o relatório em PDF
+      description: |
+        Gera `relatorio_atmosfera_4_0.pdf` (A4 paisagem) com título, período, data de geração
+        e uma tabela com os registros. Se não houver registros no período, o PDF traz a
+        mensagem "Nenhum registro encontrado para o período."
+      operationId: baixarRelatorioPdf
+      parameters:
+        - $ref: '#/components/parameters/Periodo'
+      responses:
+        '200':
+          description: Arquivo PDF
+          headers:
+            Content-Disposition:
+              description: Nome do arquivo para download
+              schema:
+                type: string
+                example: attachment; filename="relatorio_atmosfera_4_0.pdf"
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '#/components/responses/PeriodoInvalido'
+        '405':
+          $ref: '#/components/responses/MetodoNaoPermitido'
+        '500':
+          $ref: '#/components/responses/ErroRelatorio'
+
+  /api/dispositivos/localizacao:
+    get:
+      tags: [Dispositivos]
+      summary: Lista a localização de todos os dispositivos cadastrados
+      description: |
+        Usado pela página de localização. Retorna **todos** os dispositivos da tabela
+        `dispositivos` com suas coordenadas.
+
+        No banco a localização fica em um único texto (`"-23.591567, -46.644854"`);
+        a API devolve `latitude` e `longitude` já separadas, como números.
+      operationId: listarLocalizacao
+      responses:
+        '200':
+          description: Lista de dispositivos com coordenadas (pode ser vazia)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DispositivoLocalizacao'
+              example:
+                - idDispositivo: 1
+                  nome: Gateway Central ESP32
+                  tipo: Gateway Master
+                  gatewayPaiFk: null
+                  latitude: -23.591301
+                  longitude: -46.645369
+                - idDispositivo: 2
+                  nome: Estação Climática Externa
+                  tipo: Módulo de Sensores
+                  gatewayPaiFk: 1
+                  latitude: -23.591567
+                  longitude: -46.644854
+        '405':
+          $ref: '#/components/responses/MetodoNaoPermitido'
+        '500':
+          $ref: '#/components/responses/ErroInterno'
+
+  /api/dispositivos/estado:
+    get:
+      tags: [Dispositivos]
+      summary: Lista os dispositivos com o estado ligado/desligado
+      description: |
+        Retorna os dispositivos cadastrados, cada um com o campo `status`
+        (`ligado` ou `desligado`). Sem filtro, devolve ligados e desligados juntos.
+
+        **Regra do estado (proposta):** a tabela `dispositivos` não tem coluna de estado.
+        Enquanto isso não existir, o dispositivo é considerado `ligado` se enviou
+        alguma leitura (`registros`) nos últimos **5 minutos**; caso contrário, `desligado`.
+        `ultimaLeitura` traz a data/hora da leitura mais recente (nula se nunca enviou).
+      operationId: listarDispositivos
+      parameters:
+        - name: status
+          in: query
+          required: false
+          description: Filtra pelo estado. Se omitido, retorna todos.
+          schema:
+            type: string
+            enum: [ligado, desligado]
+      responses:
+        '200':
+          description: Lista de dispositivos (pode ser vazia)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DispositivoStatus'
+              example:
+                - idDispositivo: 1
+                  nome: Gateway Central ESP32
+                  tipo: Gateway Master
+                  gatewayPaiFk: null
+                  status: ligado
+                  ultimaLeitura: 1793969630000
+                - idDispositivo: 3
+                  nome: Sensor de Vento e Pressão
+                  tipo: Módulo Anemômetro
+                  gatewayPaiFk: 1
+                  status: desligado
+                  ultimaLeitura: null
+        '400':
+          description: Valor de `status` inválido
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Status inválido. Use ligado ou desligado.
+        '405':
+          $ref: '#/components/responses/MetodoNaoPermitido'
+        '500':
+          $ref: '#/components/responses/ErroInterno'
+
+  /:
+    get:
+      tags: [Páginas]
+      summary: Página inicial (dashboard)
+      description: Equivale a `/dashboard.html`.
+      operationId: paginaInicial
+      responses:
+        '200':
+          $ref: '#/components/responses/PaginaHtml'
+  /dashboard.html:
+    get:
+      tags: [Páginas]
+      summary: Dashboard com gráficos e últimas leituras
+      operationId: paginaDashboard
+      responses:
+        '200':
+          $ref: '#/components/responses/PaginaHtml'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+  /robo.html:
+    get:
+      tags: [Páginas]
+      summary: Simulador de dispositivo (envia leituras aleatórias)
+      operationId: paginaSimulador
+      responses:
+        '200':
+          $ref: '#/components/responses/PaginaHtml'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+  /relatorios.html:
+    get:
+      tags: [Páginas]
+      summary: Tela de download de relatórios
+      operationId: paginaRelatorios
+      responses:
+        '200':
+          $ref: '#/components/responses/PaginaHtml'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+
+components:
+  parameters:
+    Periodo:
+      name: periodo
+      in: query
+      required: false
+      description: |
+        Janela de tempo dos registros incluídos no relatório:
+        - `semana`: últimos 7 dias (padrão; também usado se o parâmetro vier vazio)
+        - `24h`: últimas 24 horas
+        - `20`: os 20 últimos registros
+      schema:
+        type: string
+        enum: [semana, 24h, '20']
+        default: semana
+
+  schemas:
+    RegistroEntrada:
+      type: object
+      description: Leitura enviada pelo dispositivo. Todos os campos são opcionais.
+      properties:
+        idDispositivoFk:
+          type: integer
+          default: 1
+          description: ID do dispositivo (`dispositivos.id_dispositivos`). Deve existir no banco (chave estrangeira).
+        temperatura:
+          type: number
+          format: float
+          default: 25.0
+          description: Temperatura em °C
+        umidade:
+          type: number
+          format: float
+          default: 60.0
+          description: Umidade relativa em %
+        pressao:
+          type: number
+          format: float
+          default: 1013.2
+          description: Pressão atmosférica em hPa
+        altitude:
+          type: number
+          format: float
+          default: 760.0
+          description: Altitude em metros
+        luminosidade:
+          type: number
+          format: float
+          default: 800.0
+          description: Luminosidade em lux
+        velocidadeVento:
+          type: number
+          format: float
+          default: 10.0
+          description: Velocidade do vento
+        direcaoVento:
+          type: integer
+          default: 180
+          description: Direção do vento em graus
+        intensidadeWifi:
+          type: integer
+          default: -65
+          description: Intensidade do sinal Wi-Fi em dBm
+
+    RegistroResposta:
+      type: object
+      description: Registro retornado pela listagem (subconjunto dos campos armazenados).
+      properties:
+        idRegistro:
+          type: integer
+          format: int64
+          example: 42
+        idDispositivoFk:
+          type: integer
+          example: 1
+        temperatura:
+          type: number
+          format: float
+          example: 26.5
+          description: °C
+        umidade:
+          type: number
+          format: float
+          example: 60.0
+          description: '%'
+        pressao:
+          type: number
+          format: float
+          example: 1013.2
+          description: hPa
+        intensidadeWifi:
+          type: integer
+          example: -65
+          description: dBm
+        timeStamp:
+          type: integer
+          format: int64
+          example: 1793969630000
+          description: Data/hora da leitura em milissegundos desde 01/01/1970 (epoch ms)
+
+    DispositivoLocalizacao:
+      type: object
+      properties:
+        idDispositivo:
+          type: integer
+          example: 2
+        nome:
+          type: string
+          example: Estação Climática Externa
+        tipo:
+          type: string
+          example: Módulo de Sensores
+        gatewayPaiFk:
+          type: integer
+          nullable: true
+          description: ID do gateway ao qual o dispositivo está ligado (nulo no gateway master)
+          example: 1
+        latitude:
+          type: number
+          format: double
+          example: -23.591567
+        longitude:
+          type: number
+          format: double
+          example: -46.644854
+
+    DispositivoStatus:
+      type: object
+      properties:
+        idDispositivo:
+          type: integer
+          example: 1
+        nome:
+          type: string
+          example: Gateway Central ESP32
+        tipo:
+          type: string
+          example: Gateway Master
+        gatewayPaiFk:
+          type: integer
+          nullable: true
+          example: null
+        status:
+          type: string
+          enum: [ligado, desligado]
+          example: ligado
+        ultimaLeitura:
+          type: integer
+          format: int64
+          nullable: true
+          description: Data/hora da leitura mais recente, em milissegundos desde 01/01/1970 (nulo se nunca enviou)
+          example: 1793969630000
+
+    StatusSucesso:
+      type: object
+      properties:
+        status:
+          type: string
+          example: sucesso
+
+  responses:
+    MetodoNaoPermitido:
+      description: Método HTTP não suportado neste endpoint (inclui `OPTIONS`)
+      content:
+        text/plain:
+          schema:
+            type: string
+          example: Método não permitido.
+    PeriodoInvalido:
+      description: Valor de `periodo` inválido
+      content:
+        text/plain:
+          schema:
+            type: string
+          example: Período inválido. Use semana, 24h ou 20.
+    ErroRelatorio:
+      description: Falha ao gerar o relatório (por exemplo, banco de dados indisponível)
+      content:
+        text/plain:
+          schema:
+            type: string
+          example: Erro ao gerar o relatório. Verifique o servidor e o banco de dados.
+    ErroInterno:
+      description: Falha ao consultar o banco de dados
+      content:
+        text/plain:
+          schema:
+            type: string
+          example: Erro ao consultar o banco de dados.
+    PaginaHtml:
+      description: Página HTML
+      content:
+        text/html:
+          schema:
+            type: string
+    NaoEncontrado:
+      description: Arquivo não encontrado
+      content:
+        text/plain:
+          schema:
+            type: string
+          example: Página não encontrada.
