@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Atmosfera 4.0 - Dashboard</title>
+
     <link rel="stylesheet" href="css/style.css">
+
+    <!--SIDEBAR CSS - MENU-->
+    <link rel="stylesheet" href="css/style_sidebar.css">
+
     <script src="js/tema.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -16,6 +21,76 @@
         <h1>ATMOSFERA 4.0</h1>
         <button id="btnTema" class="btn-theme-toggle" onclick="alternarTema()">🌙 Modo Escuro</button>
     </header>
+
+    <!-- SIDEBAR - MENU -->
+     <!-- by pizin gameplays :) -->
+    <div class="sidebar closed" id="sidebar">
+
+        <!-- HEADER -->
+        <div class="sidebar-header">
+            <a href="./dashboard.html">
+                <h1>Atmosfera 4.0</h1>
+            </a>
+            <img src="./img/sidebar/door.svg" alt="Door" id="sidebar_btn">
+        </div>
+
+        <div class="line"></div>
+
+        <!-- BODY -->
+        <div class="sidebar-body">
+            <!-- DASHBOARD -->
+            <a href="./dashboard.html" class="sidebar-item">
+                <img src="./img/sidebar/home.svg" alt="Dashboard">
+                <p>Dashboard</p>
+            </a>
+
+            <!-- ALERTS -->
+            <a href="" class="sidebar-item">
+                <img src="./img/sidebar/bell.svg" alt="Alertas">
+                <p>Alertas</p>
+            </a>
+
+            <!-- DEVICES -->
+            <a href="" class="sidebar-item">
+                <img src="./img/sidebar/device.svg" alt="Dispositivos">
+                <p>Dispositivos</p>
+            </a>
+
+            <!-- MAP -->
+            <a href="" class="sidebar-item">
+                <img src="./img/sidebar/location.svg" alt="Mapa">
+                <p>Mapa</p>
+            </a>
+
+            <!-- SIMULATION -->
+            <a href="./robo.html" class="sidebar-item">
+                <img src="./img/sidebar/simulation.svg" alt="Simulação">
+                <p>Simulador</p>
+            </a>
+
+            <!-- REPORT -->
+            <a href="./relatorios.html" class="sidebar-item">
+                <img src="./img/sidebar/report.svg" alt="Relatório">
+                <p>Relatórios</p>
+            </a>
+        </div>
+
+        <div class="line"></div>
+
+        <!-- FOOTER -->
+        <div class="sidebar-footer">
+            <!-- PROFILE -->
+            <a href="" class="footer-item">
+                <img src="./img/sidebar/profile.svg" alt="Perfil">
+                <p>Perfil</p>
+            </a>
+            <!-- CONFIG -->
+            <a href="" class="footer-item">
+                <img src="./img/sidebar/config.svg" alt="Configurações">
+                <p>Configurações</p>
+            </a>
+        </div>
+    </div>
 
     <main class="container">
         <section>
@@ -120,5 +195,6 @@
     </main>
 
     <script src="js/dashboard.js"></script>
+    <script src="js/sidebar.js"></script>
 </body>
 </html>

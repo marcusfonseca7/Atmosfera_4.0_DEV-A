@@ -1,0 +1,131 @@
+div.sidebar{
+    background: linear-gradient(45deg, #A00202, #ca3203);
+    position: fixed;
+    z-index: 999;
+    top: 120px;
+    left: 0;
+    height: calc(100dvh - 120px);
+    min-width: 320px;
+    border-radius: 0 60px 0 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px 0;
+
+    
+    box-shadow: 10px 0 20px 0 rgba(0, 0, 0, 0.25);
+    transition: 1s ease;
+}
+div.sidebar div.sidebar-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px; 
+}
+div.sidebar div.sidebar-header a{
+    text-decoration: none;
+}
+div.sidebar div.sidebar-header a h1{
+    color: #630000;
+    font-size: 26px;
+    font-weight: 700;
+    transition: 1s ease;
+}
+div.sidebar div.sidebar-header img{
+    width: 30px;
+    cursor: pointer;
+}
+
+div.sidebar div.line{
+    background: #D87171;
+    width: 80%;
+    height: 1px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 50%;
+}
+
+div.sidebar div.sidebar-body{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+div.sidebar div.sidebar-body a.sidebar-item{
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    gap: 30px;
+    text-decoration: none;
+    padding: 12px 45px; 
+    border-radius: 16px 0 0 16px;
+    height: 60px;
+    transition: 0.3s ease;
+}
+div.sidebar div.sidebar-body a.sidebar-item:hover{
+    background: #DB7677;
+}
+div.sidebar div.sidebar-body a.sidebar-item img{
+    width: 30px;
+}
+div.sidebar div.sidebar-body a.sidebar-item p{
+    color: white;
+    font-size: 20px;
+    font-weight: 370;
+    transition: 1s ease;
+}
+
+div.sidebar div.sidebar-footer{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+div.sidebar div.sidebar-footer a.footer-item{
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    gap: 30px;
+    text-decoration: none;
+    padding: 12px 45px; 
+    border-radius: 16px 0 0 16px;
+    transition: 0.3s ease;
+}
+div.sidebar div.sidebar-footer a.footer-item:hover{
+    background: #DB7677;
+}
+div.sidebar div.sidebar-footer a.footer-item img{
+    width: 30px;
+}
+div.sidebar div.sidebar-footer a.footer-item p{
+    color: white;
+    font-size: 20px;
+    font-weight: 370;
+    transition: 1s ease;
+}
+
+/* CLOSED */
+div.sidebar.closed {
+    min-width: 0px;
+}
+div.sidebar.closed div.sidebar-header{
+    justify-content: center;
+}
+div.sidebar.closed div.sidebar-header h1{
+    font-size: 0;
+}
+
+div.sidebar.closed div.sidebar-body a.sidebar-item{
+    gap: 0;
+    justify-content: center;
+    padding: 0;
+}
+div.sidebar.closed div.sidebar-body a.sidebar-item p{
+    font-size: 0;
+}
+div.sidebar.closed div.sidebar-footer a.footer-item{
+    justify-content: center;
+    gap: 0;
+}
+div.sidebar.closed div.sidebar-footer a.footer-item p{
+    font-size: 0;
+}
