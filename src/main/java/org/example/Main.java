@@ -4,6 +4,9 @@ package org.example;
 import com.sun.net.httpserver.HttpServer;
 import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpExchange;
+import org.example.dao.RegistroDAO;
+import org.example.entity.Registro;
+import org.example.service.RelatorioService;
 
 import java.io.InputStream;
 import java.io.OutputStream;

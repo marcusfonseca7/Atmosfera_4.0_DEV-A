@@ -1,9 +1,11 @@
-package org.example;
+package org.example.service;
 
 import com.lowagie.text.*;
 import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
+import org.example.entity.Registro;
+import org.example.infra.Conexao;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

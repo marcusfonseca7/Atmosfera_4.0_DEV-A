@@ -1,6 +1,10 @@
-package org.example;
+package org.example.dao;
+
+import org.example.infra.Conexao;
+import org.example.entity.Registro;
 
 import java.sql.*;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,7 +18,13 @@ public class RegistroDAO {
         try (Connection conn = Conexao.getConexao();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            stmt.setTimestamp(1, r.getTimeStamp() != null ? r.getTimeStamp() : new Timestamp(System.currentTimeMillis()));
+            Timestamp time = r.getTimeStamp() != null ? r.getTimeStamp() : new Timestamp(System.currentTimeMillis());
+
+            Integer timestamp = (int)time.toInstant().getEpochSecond();
+
+            System.out.println(timestamp.toString());
+
+            stmt.setString(1, timestamp.toString());
             stmt.setObject(2, r.getTemperatura());
             stmt.setObject(3, r.getUmidade());
             stmt.setObject(4, r.getPressao());

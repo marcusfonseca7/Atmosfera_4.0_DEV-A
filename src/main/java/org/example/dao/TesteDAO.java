@@ -1,4 +1,6 @@
-package org.example;
+package org.example.dao;
+
+import org.example.entity.Registro;
 
 import java.util.List;
 
