@@ -13,7 +13,7 @@ public class DispositivoDAO {
     public void cadastrarDispostivos(Dispositivo dispositivo) throws SQLException {
         String sql =
                 """
-           INSERT INTO dispositivos(nome_dispositivos, localizacao, tipo_dispositivos, gateway_pai_fk) VALUES (?,?,?,?)
+           INSERT INTO dispositivos(nome_dispositivo, localizacao, tipo_dispositivo, gateway_pai_fk) VALUES (?,?,?,?)
            """;
 
 

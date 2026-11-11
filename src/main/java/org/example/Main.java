@@ -236,13 +236,13 @@ public class Main {
         Dispositivo d = new Dispositivo();
 
         d.setIdDispotivo(extrairInt(
-                json, "id_dispositivos", 1));
+                json, "id_dispositivo", 1));
 
-        d.setNomeDispositivo(extrairString(json, "nome_dispositivos", ""));
+        d.setNomeDispositivo(extrairString(json, "nome_dispositivo", ""));
 
         d.setLocalizacao(extrairString(json, "localizacao", ""));
 
-        d.setTipoDispositivo(extrairString(json, "tipo_dispositivos", ""));
+        d.setTipoDispositivo(extrairString(json, "tipo_dispositivo", ""));
 
         d.setGatewayPaiFk(extrairInt(json, "gateway_pai_fk", 1));
 
