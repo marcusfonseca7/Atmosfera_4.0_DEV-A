@@ -4,14 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atmosfera 4.0 - Home</title>
+
     
-    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style_sidebar.css">
     <link rel="stylesheet" href="css/style_painel.css">
-    
 
     <script src="js/tema.js"></script>
-    
-   <style>
+
+    <style>
         html, body {
             height: 100%;
             margin: 0;
@@ -41,21 +42,25 @@
             position: relative;
         }
 
+       
         .hero-banner img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
+            filter: brightness(65%);
+            transition: filter 0.3s ease;
+        }
+
+        body.light-mode .hero-banner img {
+            filter: brightness(100%);
         }
 
         .overlay-card {
             position: absolute;
-            
-           
-            top: 75%;
-            left: 15%;
+            top: 79%;
+            left: 30%;
             transform: translate(-50%, -50%);
-            
             background: rgba(16, 33, 51, 0.75);
             backdrop-filter: blur(8px); 
             padding: 20px 30px;
@@ -63,19 +68,14 @@
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #ffffff;
             max-width: 500px;
-            
-            
             display: flex;
             flex-direction: column;
             align-items: center;
-            
-         
             transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
         }
 
         .overlay-card:hover {
-         
             transform: translate(-50%, -53%);
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
             background: rgba(16, 33, 51, 0.88);
@@ -110,49 +110,81 @@
             padding: 6px 12px;
             border-radius: 6px;
             border: 1px solid rgba(0, 230, 118, 0.3);
-
             align-self: flex-start;
-            
-            /* Ajuste fino de posicionamento vertical */
             position: relative;
             top: -4px; 
         }
-
-
-        /* Imagem no Tema Escuro (Padrão) */
-        .hero-banner img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            /* Aplica o filtro de escurecimento e transição suave */
-            filter: brightness(65%);
-            transition: filter 0.3s ease;
-        }
-
-        /* Imagem no Tema Claro (Light Mode) */
-        body.light-mode .hero-banner img {
-            /* Voltar ao brilho 100% normal quando a tela estiver no modo claro */
-            filter: brightness(100%);
-        }
-</style>
-
-
+    </style>
 </head>
 <body>
 
-    <header class="topbar">
-        <div class="logo-container">
-            <img src="img/senai_logo.png" alt="senai-logo">
-            <p>SENAI "Conectividade" - Vila Mariana</p>
+  
+    <div class="sidebar closed" id="sidebar">
+
+        <div class="sidebar-header">
+            <a href="./dashboard.html">
+                <h1>Atmosfera 4.0</h1>
+            </a>
+            <img src="./img/sidebar/door.svg" alt="Door" id="sidebar_btn">
         </div>
+
+        <div class="line"></div>
+
+        <div class="sidebar-body">
+     
+            <a href="./dashboard.html" class="sidebar-item">
+                <img src="./img/sidebar/home.svg" alt="Dashboard">
+                <p>Dashboard</p>
+            </a>
+
+            
+            <a href="#" class="sidebar-item">
+                <img src="./img/sidebar/bell.svg" alt="Alertas">
+                <p>Alertas</p>
+            </a>
+
+            <!-- DEVICES -->
+            <a href="#" class="sidebar-item">
+                <img src="./img/sidebar/device.svg" alt="Dispositivos">
+                <p>Dispositivos</p>
+            </a>
+
+            <a href="#" class="sidebar-item">
+                <img src="./img/sidebar/location.svg" alt="Mapa">
+                <p>Mapa</p>
+            </a>
+
+            <a href="./robo.html" class="sidebar-item">
+                <img src="./img/sidebar/simulation.svg" alt="Simulador">
+                <p>Simulador</p>
+            </a>
+
+            <a href="./relatorios.html" class="sidebar-item">
+                <img src="./img/sidebar/report.svg" alt="Relatório">
+                <p>Relatórios</p>
+            </a>
+        </div>
+
+        <div class="line"></div>
+
         
-        <h1>ATMOSFERA 4.0</h1>
+        <div class="sidebar-footer">
+            <a href="#" class="footer-item">
+                <img src="./img/sidebar/profile.svg" alt="Perfil">
+                <p>Perfil</p>
+            </a>
+            <a href="#" class="footer-item">
+                <img src="./img/sidebar/config.svg" alt="Configurações">
+                <p>Configurações</p>
+            </a>
+        </div>
 
+        <div class="line"></div>
 
-        <button id="btnTema" class="btn-theme-toggle" onclick="alternarTema()">🌙 Modo Escuro</button>
-    </header>
+        <img src="./img/sidebar/sun.svg" alt="" class="theme-btn" onclick="alternarTema()" id="theme_btn">
+    </div>
 
+   
     <main class="home-container">
         <div class="hero-banner">
             <img src="img/senaiAnchieta 1.png" alt="Atmosfera 4.0 Banner">
@@ -169,8 +201,9 @@
         </div>
     </main>
 
+    
+    <script src="js/sidebar.js"></script>
     <script>
-      
         function atualizarRelogio() {
             const agora = new Date();
             const horas = String(agora.getHours()).padStart(2, '0');

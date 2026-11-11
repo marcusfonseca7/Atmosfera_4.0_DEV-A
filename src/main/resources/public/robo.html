@@ -1,13 +1,93 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atmosfera 4.0 - Simulador IoT (Robô)</title>
+
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style_sidebar.css">
     <link rel="stylesheet" href="css/style_painel.css">
+
     <script src="js/tema.js"></script>
 </head>
+
 <body>
-    <div class="container">
+
+
+    <div class="sidebar closed" id="sidebar">
+
+        <!-- HEADER -->
+        <div class="sidebar-header">
+            <a href="./dashboard.html">
+                <h1>Atmosfera 4.0</h1>
+            </a>
+            <img src="./img/sidebar/door.svg" alt="Door" id="sidebar_btn">
+        </div>
+
+        <div class="line"></div>
+
+
+        <div class="sidebar-body">
+
+            <a href="./dashboard.html" class="sidebar-item">
+                <img src="./img/sidebar/home.svg" alt="Dashboard">
+                <p>Dashboard</p>
+            </a>
+
+
+            <a href="#" class="sidebar-item">
+                <img src="./img/sidebar/bell.svg" alt="Alertas">
+                <p>Alertas</p>
+            </a>
+
+
+            <a href="#" class="sidebar-item">
+                <img src="./img/sidebar/device.svg" alt="Dispositivos">
+                <p>Dispositivos</p>
+            </a>
+
+
+            <a href="#" class="sidebar-item">
+                <img src="./img/sidebar/location.svg" alt="Mapa">
+                <p>Mapa</p>
+            </a>
+
+
+            <a href="./robo.html" class="sidebar-item active">
+                <img src="./img/sidebar/simulation.svg" alt="Simulador">
+                <p>Simulador</p>
+            </a>
+
+            <!-- REPORT -->
+            <a href="./relatorios.html" class="sidebar-item">
+                <img src="./img/sidebar/report.svg" alt="Relatório">
+                <p>Relatórios</p>
+            </a>
+        </div>
+
+        <div class="line"></div>
+
+        <!-- FOOTER -->
+        <div class="sidebar-footer">
+            <a href="#" class="footer-item">
+                <img src="./img/sidebar/profile.svg" alt="Perfil">
+                <p>Perfil</p>
+            </a>
+            <a href="#" class="footer-item">
+                <img src="./img/sidebar/config.svg" alt="Configurações">
+                <p>Configurações</p>
+            </a>
+        </div>
+
+        <div class="line"></div>
+
+        <img src="./img/sidebar/sun.svg" alt="" class="theme-btn" onclick="alternarTema()" id="theme_btn">
+    </div>
+
+    <main class="container">
         <div class="grid-2">
             <!-- Configuração -->
             <section class="card">
@@ -45,7 +125,7 @@
                 </div>
             </section>
 
-            <!-- Status do último envio -->
+
             <section class="card">
                 <h2>DETALHES DO ÚLTIMO REGISTRO ENVIADO</h2>
                 <div class="datahora">
@@ -72,12 +152,16 @@
                 </div>
             </section>
         </div>
+
         <div class="btn-group">
             <button id="btnIniciar" class="btn-start" onclick="iniciarSimulacao()">▷ INICIAR SIMULAÇÃO</button>
             <button id="btnParar" class="btn-stop" onclick="pararSimulacao()" disabled>⏹ PARAR SIMULAÇÃO</button>
         </div>
-    </div>
+    </main>
 
+
+    <script src="js/sidebar.js"></script>
     <script src="js/robo.js"></script>
 </body>
+
 </html>
