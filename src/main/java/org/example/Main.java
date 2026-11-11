@@ -11,7 +11,10 @@ import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.sql.SQLException;
 import java.util.List;
+
+import static org.example.JsonSimples.*;
 
 public class Main {
 
@@ -22,66 +25,63 @@ public class Main {
                 new InetSocketAddress(8080), 0);
 
         RegistroDAO registroDAO = new RegistroDAO();
+        DispositivoDAO dispositivoDAO = new DispositivoDAO();
         RelatorioService relatorioService = new RelatorioService();
 
         // 1. API REST para os registros do Atmosfera 4.0
-        server.createContext("/api/registros", new HttpHandler() {
+        server.createContext("/api/registros", exchange -> {
 
-            @Override
-            public void handle(HttpExchange exchange) throws IOException {
+            exchange.getResponseHeaders().set(
+                    "Access-Control-Allow-Origin", "*");
 
-                exchange.getResponseHeaders().set(
-                        "Access-Control-Allow-Origin", "*");
+            exchange.getResponseHeaders().set(
+                    "Content-Type", "application/json; charset=UTF-8");
 
-                exchange.getResponseHeaders().set(
-                        "Content-Type", "application/json; charset=UTF-8");
+            // Recebe os dados enviados pelo simulador
+            if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {
 
-                // Recebe os dados enviados pelo simulador
-                if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                try (InputStream is = exchange.getRequestBody()) {
 
-                    try (InputStream is = exchange.getRequestBody()) {
+                    String body = new String(
+                            is.readAllBytes(),
+                            StandardCharsets.UTF_8);
 
-                        String body = new String(
-                                is.readAllBytes(),
-                                StandardCharsets.UTF_8);
+                    Registro reg = extrairRegistroJson(body);
+                    registroDAO.salvar(reg);
 
-                        Registro reg = extrairRegistroJson(body);
-                        registroDAO.salvar(reg);
-
-                        byte[] resposta = "{\"status\":\"sucesso\"}"
-                                .getBytes(StandardCharsets.UTF_8);
-
-                        exchange.sendResponseHeaders(201, resposta.length);
-
-                        try (OutputStream os = exchange.getResponseBody()) {
-                            os.write(resposta);
-                        }
-                    }
-
-                    // Consulta os registros para o dashboard
-                } else if ("GET".equalsIgnoreCase(
-                        exchange.getRequestMethod())) {
-
-                    List<Registro> lista = registroDAO.listarUltimos();
-                    String json = converterListaParaJson(lista);
-
-                    byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
-
-                    exchange.sendResponseHeaders(200, bytes.length);
-
-                    try (OutputStream os = exchange.getResponseBody()) {
-                        os.write(bytes);
-                    }
-
-                } else {
-                    byte[] resposta = "Método não permitido."
+                    byte[] resposta = "{\"status\":\"sucesso\"}"
                             .getBytes(StandardCharsets.UTF_8);
 
-                    exchange.sendResponseHeaders(405, resposta.length);
+                    exchange.sendResponseHeaders(201, resposta.length);
 
                     try (OutputStream os = exchange.getResponseBody()) {
                         os.write(resposta);
                     }
+                }
+
+                // Consulta os registros para o dashboard
+            } else if ("GET".equalsIgnoreCase(
+                    exchange.getRequestMethod())) {
+
+                List<Registro> lista = registroDAO.listarUltimos();
+                String json = converterListaParaJson(lista);
+
+                byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
+
+                exchange.sendResponseHeaders(200, bytes.length);
+
+                try (OutputStream os = exchange.getResponseBody()) {
+                    os.write(bytes);
+                }
+
+            } else {
+                byte[] resposta = "Método não permitido."
+                        .getBytes(StandardCharsets.UTF_8);
+
+                exchange.sendResponseHeaders(405, resposta.length);
+
+                try (OutputStream os = exchange.getResponseBody()) {
+                    os.write(resposta);
                 }
             }
         });
@@ -96,64 +96,90 @@ public class Main {
                         exchange, relatorioService, "pdf"));
 
         // 3. Servidor de arquivos HTML, CSS e JavaScript
-        server.createContext("/", new HttpHandler() {
+        server.createContext("/", exchange -> {
 
-            @Override
-            public void handle(HttpExchange exchange) throws IOException {
+            String path = exchange.getRequestURI().getPath();
 
-                String path = exchange.getRequestURI().getPath();
+            // A página inicial continua sendo o dashboard
+            if (path.equals("/")) {
+                path = "/dashboard.html";
+            }
 
-                // A página inicial continua sendo o dashboard
-                if (path.equals("/")) {
-                    path = "/dashboard.html";
-                }
+            // Busca os arquivos em resources/public/
+            String resourcePath = "/public" + path;
 
-                // Busca os arquivos em resources/public/
-                String resourcePath = "/public" + path;
+            try (InputStream is =
+                         Main.class.getResourceAsStream(resourcePath)) {
 
-                try (InputStream is =
-                             Main.class.getResourceAsStream(resourcePath)) {
+                if (is != null) {
 
-                    if (is != null) {
+                    byte[] bytes = is.readAllBytes();
 
-                        byte[] bytes = is.readAllBytes();
-
-                        if (path.endsWith(".html")) {
-                            exchange.getResponseHeaders().set(
-                                    "Content-Type",
-                                    "text/html; charset=UTF-8");
-
-                        } else if (path.endsWith(".css")) {
-                            exchange.getResponseHeaders().set(
-                                    "Content-Type",
-                                    "text/css; charset=UTF-8");
-
-                        } else if (path.endsWith(".js")) {
-                            exchange.getResponseHeaders().set(
-                                    "Content-Type",
-                                    "application/javascript; charset=UTF-8");
-                        }
-
-                        exchange.sendResponseHeaders(200, bytes.length);
-
-                        try (OutputStream os = exchange.getResponseBody()) {
-                            os.write(bytes);
-                        }
-
-                    } else {
-                        byte[] resposta = "Página não encontrada."
-                                .getBytes(StandardCharsets.UTF_8);
-
+                    if (path.endsWith(".html")) {
                         exchange.getResponseHeaders().set(
                                 "Content-Type",
-                                "text/plain; charset=UTF-8");
+                                "text/html; charset=UTF-8");
 
-                        exchange.sendResponseHeaders(404, resposta.length);
+                    } else if (path.endsWith(".css")) {
+                        exchange.getResponseHeaders().set(
+                                "Content-Type",
+                                "text/css; charset=UTF-8");
 
-                        try (OutputStream os = exchange.getResponseBody()) {
-                            os.write(resposta);
-                        }
+                    } else if (path.endsWith(".js")) {
+                        exchange.getResponseHeaders().set(
+                                "Content-Type",
+                                "application/javascript; charset=UTF-8");
                     }
+
+                    exchange.sendResponseHeaders(200, bytes.length);
+
+                    try (OutputStream os = exchange.getResponseBody()) {
+                        os.write(bytes);
+                    }
+
+                } else {
+                    byte[] resposta = "Página não encontrada."
+                            .getBytes(StandardCharsets.UTF_8);
+
+                    exchange.getResponseHeaders().set(
+                            "Content-Type",
+                            "text/plain; charset=UTF-8");
+
+                    exchange.sendResponseHeaders(404, resposta.length);
+
+                    try (OutputStream os = exchange.getResponseBody()) {
+                        os.write(resposta);
+                    }
+                }
+            }
+        });
+
+        server.createContext("/api/dispositivo", exchange -> {
+            exchange.getResponseHeaders().set(
+                    "Access-Control-Allow-Origin", "*");
+
+            exchange.getResponseHeaders().set(
+                    "Content-Type", "application/json; charset=UTF-8");
+            if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                try (InputStream is = exchange.getRequestBody()) {
+
+                    String body = new String(
+                            is.readAllBytes(),
+                            StandardCharsets.UTF_8);
+
+                    Dispositivo dispositivo = extrairDispJson(body);
+                    dispositivoDAO.cadastrarDispostivos(dispositivo);
+
+                    byte[] resposta = "{\"status\":\"sucesso\"}"
+                            .getBytes(StandardCharsets.UTF_8);
+
+                    exchange.sendResponseHeaders(201, resposta.length);
+
+                    try (OutputStream os = exchange.getResponseBody()) {
+                        os.write(resposta);
+                    }
+                } catch (SQLException e) {
+                    String message = e.getMessage();
                 }
             }
         });
@@ -205,57 +231,24 @@ public class Main {
         return r;
     }
 
-    private static float extrairFloat(
-            String json, String chave, float padrao) {
+    private static Dispositivo extrairDispJson(String json) {
 
-        try {
-            String busca = "\"" + chave + "\":";
-            int posicao = json.indexOf(busca);
+        Dispositivo d = new Dispositivo();
 
-            if (posicao < 0) {
-                return padrao;
-            }
+        d.setIdDispotivo(extrairInt(
+                json, "id_dispositivo", 1));
 
-            int inicio = posicao + busca.length();
-            int fim = json.indexOf(",", inicio);
+        d.setNomeDispositivo(extrairString(json, "nome_dispositivo", ""));
 
-            if (fim == -1) {
-                fim = json.indexOf("}", inicio);
-            }
+        d.setLocalizacao(extrairString(json, "localizacao", ""));
 
-            return Float.parseFloat(
-                    json.substring(inicio, fim).trim());
+        d.setTipoDispositivo(extrairString(json, "tipo_dispositivo", ""));
 
-        } catch (Exception e) {
-            return padrao;
-        }
+        d.setGatewayPaiFk(extrairInt(json, "gateway_pai_fk", 1));
+
+        return d;
     }
 
-    private static int extrairInt(
-            String json, String chave, int padrao) {
-
-        try {
-            String busca = "\"" + chave + "\":";
-            int posicao = json.indexOf(busca);
-
-            if (posicao < 0) {
-                return padrao;
-            }
-
-            int inicio = posicao + busca.length();
-            int fim = json.indexOf(",", inicio);
-
-            if (fim == -1) {
-                fim = json.indexOf("}", inicio);
-            }
-
-            return Integer.parseInt(
-                    json.substring(inicio, fim).trim());
-
-        } catch (Exception e) {
-            return padrao;
-        }
-    }
 
     // Converte a lista de registros para JSON
     private static String converterListaParaJson(

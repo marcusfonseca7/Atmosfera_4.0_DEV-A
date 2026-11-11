@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atmosfera 4.0 - Home</title>
+    
+    
+    <link rel="stylesheet" href="css/style_painel.css">
+    
+
+    <script src="js/tema.js"></script>
+    
+   <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .home-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .hero-banner {
+            width: 100%;
+            height: 100%;
+            border-radius: 0px;
+            overflow: hidden;
+            box-shadow: none;
+            border: none;
+            position: relative;
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .overlay-card {
+            position: absolute;
+            
+           
+            top: 75%;
+            left: 15%;
+            transform: translate(-50%, -50%);
+            
+            background: rgba(16, 33, 51, 0.75);
+            backdrop-filter: blur(8px); 
+            padding: 20px 30px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            max-width: 500px;
+            
+            
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            
+         
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .overlay-card:hover {
+         
+            transform: translate(-50%, -53%);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+            background: rgba(16, 33, 51, 0.88);
+        }
+
+        .overlay-card h2 {
+            margin: 0 0 8px 0;
+            font-size: 24px;
+            color: #ffffff;
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+        }
+
+        .overlay-card p {
+            margin: 0 0 16px 0;
+            font-size: 14px;
+            color: #d1d5db;
+            line-height: 1.4;
+            text-align: center;
+            width: 100%;
+        }
+
+        .relogio-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #00e676; 
+            background: rgba(0, 0, 0, 0.3);
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 230, 118, 0.3);
+
+            align-self: flex-start;
+            
+            /* Ajuste fino de posicionamento vertical */
+            position: relative;
+            top: -4px; 
+        }
+
+
+        /* Imagem no Tema Escuro (Padrão) */
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            /* Aplica o filtro de escurecimento e transição suave */
+            filter: brightness(65%);
+            transition: filter 0.3s ease;
+        }
+
+        /* Imagem no Tema Claro (Light Mode) */
+        body.light-mode .hero-banner img {
+            /* Voltar ao brilho 100% normal quando a tela estiver no modo claro */
+            filter: brightness(100%);
+        }
+</style>
+
+
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo-container">
+            <img src="img/senai_logo.png" alt="senai-logo">
+            <p>SENAI "Conectividade" - Vila Mariana</p>
+        </div>
+        
+        <h1>ATMOSFERA 4.0</h1>
+
+
+        <button id="btnTema" class="btn-theme-toggle" onclick="alternarTema()">🌙 Modo Escuro</button>
+    </header>
+
+    <main class="home-container">
+        <div class="hero-banner">
+            <img src="img/senaiAnchieta 1.png" alt="Atmosfera 4.0 Banner">
+            
+            <div class="overlay-card">
+                <h2>Bem-vindo ao Atmosfera 4.0</h2>
+                <p>Plataforma de telemetria ambiental e monitoramento em tempo real para dispositivos IoT.</p>
+                
+                <div class="relogio-box">
+                    <span>🕒 Horário Atual:</span>
+                    <span id="relogio">--:--:--</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+      
+        function atualizarRelogio() {
+            const agora = new Date();
+            const horas = String(agora.getHours()).padStart(2, '0');
+            const minutos = String(agora.getMinutes()).padStart(2, '0');
+            const segundos = String(agora.getSeconds()).padStart(2, '0');
+            
+            document.getElementById('relogio').innerText = `${horas}:${minutos}:${segundos}`;
+        }
+
+        atualizarRelogio();
+        setInterval(atualizarRelogio, 1000);
+    </script>
+</body>
+</html>

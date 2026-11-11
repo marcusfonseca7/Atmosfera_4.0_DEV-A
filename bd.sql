@@ -5,12 +5,12 @@ USE atmosfera_4_0;
 
 -- Cria tabela dispositivos
 CREATE TABLE dispositivos ( 
-    id_dispositivos INT PRIMARY KEY AUTO_INCREMENT,
-    nome_dispositivos VARCHAR(100) NOT NULL, 
+    id_dispositivo INT PRIMARY KEY AUTO_INCREMENT,
+    nome_dispositivo VARCHAR(100) NOT NULL,
     localizacao VARCHAR(100) NOT NULL, 
-    tipo_dispositivos VARCHAR(100) NOT NULL, 
+    tipo_dispositivo VARCHAR(100) NOT NULL,
     gateway_pai_fk INT NULL,
-    FOREIGN KEY (gateway_pai_fk) REFERENCES dispositivos(id_dispositivos)
+    FOREIGN KEY (gateway_pai_fk) REFERENCES dispositivos(id_dispositivo)
 ); 
 
 -- Cria tabela atuadores
@@ -20,7 +20,7 @@ CREATE TABLE atuadores (
     status_atual BOOLEAN NOT NULL, 
     ultimo_comando DATETIME DEFAULT NOW(), 
     id_dispositivo_fk INT NOT NULL,
-    FOREIGN KEY (id_dispositivo_fk) REFERENCES dispositivos(id_dispositivos)
+    FOREIGN KEY (id_dispositivo_fk) REFERENCES dispositivos(id_dispositivo)
 ); 
 
 -- Cria tabela registros
@@ -37,20 +37,16 @@ CREATE TABLE registros (
     direcao_vento INT,
     intensidade_wifi INT,
     id_dispositivo_fk INT NOT NULL,
-    FOREIGN KEY (id_dispositivo_fk) REFERENCES dispositivos(id_dispositivos)
+    FOREIGN KEY (id_dispositivo_fk) REFERENCES dispositivos(id_dispositivo)
 );
 
--- ========================================================= 
--- INSERÇÃO DE DADOS DE TESTE  
--- ========================================================= 
+-- INSERÇÃO DE DADOS DE TESTE
 
--- 1. Inserção na tabela DISPOSITIVOS 
--- PASSO A: Insere primeiro o Gateway Master para gerar o ID 1 obrigatoriamente
-INSERT INTO dispositivos (nome_dispositivos, localizacao, tipo_dispositivos, gateway_pai_fk) VALUES 
+-- 1. Inserção na tabela DISPOSITIVOS
+INSERT INTO dispositivos (nome_dispositivo, localizacao, tipo_dispositivo, gateway_pai_fk) VALUES
 ('Gateway Central ESP32', '-23.591301, -46.645369', 'Gateway Master', NULL);
 
--- PASSO B: Agora insere os dispositivos filhos referenciando o ID 1 que já existe
-INSERT INTO dispositivos (nome_dispositivos, localizacao, tipo_dispositivos, gateway_pai_fk) VALUES 
+INSERT INTO dispositivos (nome_dispositivo, localizacao, tipo_dispositivo, gateway_pai_fk) VALUES
 ('Estação Climática Externa', '-23.591567, -46.644854', 'Módulo de Sensores', 1), 
 ('Sensor de Vento e Pressão', '23.591102, -46.644856', 'Módulo Anemômetro', 1); 
 
