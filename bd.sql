@@ -1,3 +1,5 @@
+-- Inicialização do Banco de Dados  
+DROP DATABASE IF EXISTS atmosfera_4_0;
 CREATE DATABASE atmosfera_4_0;
 USE atmosfera_4_0;
 
@@ -8,7 +10,7 @@ CREATE TABLE dispositivos (
     localizacao VARCHAR(100) NOT NULL, 
     tipo_dispositivo VARCHAR(100) NOT NULL,
     gateway_pai_fk INT NULL,
-    FOREIGN KEY (gateway_pai_fk) REFERENCES dispositivos(id_dispositivos)
+    FOREIGN KEY (gateway_pai_fk) REFERENCES dispositivos(id_dispositivo)
 ); 
 
 -- Cria tabela atuadores
@@ -18,7 +20,7 @@ CREATE TABLE atuadores (
     status_atual BOOLEAN NOT NULL, 
     ultimo_comando DATETIME DEFAULT NOW(), 
     id_dispositivo_fk INT NOT NULL,
-    FOREIGN KEY (id_dispositivo_fk) REFERENCES dispositivos(id_dispositivos)
+    FOREIGN KEY (id_dispositivo_fk) REFERENCES dispositivos(id_dispositivo)
 ); 
 
 -- Cria tabela registros
@@ -35,16 +37,16 @@ CREATE TABLE registros (
     direcao_vento INT,
     intensidade_wifi INT,
     id_dispositivo_fk INT NOT NULL,
-    FOREIGN KEY (id_dispositivo_fk) REFERENCES dispositivos(id_dispositivos)
+    FOREIGN KEY (id_dispositivo_fk) REFERENCES dispositivos(id_dispositivo)
 );
 
 -- INSERÇÃO DE DADOS DE TESTE
 
 -- 1. Inserção na tabela DISPOSITIVOS
-INSERT INTO dispositivos (nome_dispositivos, localizacao, tipo_dispositivos, gateway_pai_fk) VALUES 
+INSERT INTO dispositivos (nome_dispositivo, localizacao, tipo_dispositivo, gateway_pai_fk) VALUES
 ('Gateway Central ESP32', '-23.591301, -46.645369', 'Gateway Master', NULL);
 
-INSERT INTO dispositivos (nome_dispositivos, localizacao, tipo_dispositivos, gateway_pai_fk) VALUES 
+INSERT INTO dispositivos (nome_dispositivo, localizacao, tipo_dispositivo, gateway_pai_fk) VALUES
 ('Estação Climática Externa', '-23.591567, -46.644854', 'Módulo de Sensores', 1), 
 ('Sensor de Vento e Pressão', '23.591102, -46.644856', 'Módulo Anemômetro', 1); 
 
