@@ -13,7 +13,7 @@ public class DispositivoDAO {
     public void cadastrarDispostivos(Dispositivo dispositivo) throws SQLException {
         String sql =
                 """
-           INSERT INTO dispositivos(nome_dispositivos, localizacao, tipo_dispositivo, gateway_pai_fk) VALUES (?,?,?,?)
+           INSERT INTO dispositivos(nome_dispositivo, localizacao, tipo_dispositivo, gateway_pai_fk) VALUES (?,?,?,?)
            """;
 
 
@@ -23,10 +23,11 @@ public class DispositivoDAO {
             comando.setString(1, dispositivo.getNomeDispositivo());
             comando.setString(2, dispositivo.getLocalizacao());
             comando.setString(3, dispositivo.getTipoDispositivo());
-            comando.setObject(4, dispositivo.getGatewayPaiFk());
+            comando.setInt(4, dispositivo.getGatewayPaiFk());
 
             comando.executeUpdate();
         }
     }
 
+    //
 }
