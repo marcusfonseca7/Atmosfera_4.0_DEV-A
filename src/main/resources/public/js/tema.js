@@ -1,22 +1,6 @@
-// Função auxiliar para atualizar a logo e o texto do botão
-function atualizarElementosTema(isClaro) {
-    const btnTema = document.getElementById('btnTema');
-    const logoImg = document.querySelector('.logo-container img');
-
-    if (btnTema) {
-        btnTema.innerText = isClaro ? '☀️ Modo Claro' : '🌙 Modo Escuro';
-    }
-
-    if (logoImg) {
-        logoImg.src = isClaro ? 'img/senai_logo.png' : 'img/logos_senai_branco.png';
-    }
-}
-
 function alternarTema() {
     const isClaro = document.body.classList.toggle('light-mode');
-    
-    // 1. Atualiza logo e botão
-    atualizarElementosTema(isClaro);
+    const theme_btn = document.getElementById("theme_btn");
 
     // 2. Salva preferência
     localStorage.setItem('atmosfera_tema', isClaro ? 'claro' : 'escuro');
@@ -27,6 +11,13 @@ function alternarTema() {
 
     // 4. Redesenha os gráficos com as cores do novo tema
     inicializarGraficos();
+
+    if (isClaro){
+        theme_btn.src = './img/sidebar/moon.svg';
+    }
+    else{
+        theme_btn.src = './img/sidebar/sun.svg';
+    }
 }
 
 // Carregamento inicial da página
@@ -38,9 +29,6 @@ window.addEventListener('DOMContentLoaded', () => {
     if (isClaro) {
         document.body.classList.add('light-mode');
     }
-
-    // 2. Atualiza logo e botão
-    atualizarElementosTema(isClaro);
 
     // 3. Inicializa os gráficos com as cores corretas
     inicializarGraficos();
