@@ -1,14 +1,14 @@
 package org.example;
 
 public class Dispositivo {
-    private int idDispotivo;
+    private int idDispositivo;
     private String nomeDispositivo;
     private String localizacao;
     private String tipoDispositivo;
     private int gatewayPaiFk;
 
-    public Dispositivo(int idDispotivo, String nomeDispositivo, String localizacao, String tipoDispositivo, int gatewayPaiFk) {
-        this.idDispotivo = idDispotivo;
+    public Dispositivo(int idDispositivo, String nomeDispositivo, String localizacao, String tipoDispositivo, int gatewayPaiFk) {
+        this.idDispositivo = idDispositivo;
         this.nomeDispositivo = nomeDispositivo;
         this.localizacao = localizacao;
         this.tipoDispositivo = tipoDispositivo;
@@ -18,11 +18,11 @@ public class Dispositivo {
     public Dispositivo() {}
 
     public int getIdDispotivo() {
-        return idDispotivo;
+        return idDispositivo;
     }
 
     public void setIdDispotivo(int idDispotivo) {
-        this.idDispotivo = idDispotivo;
+        this.idDispositivo = idDispotivo;
     }
 
     public String getNomeDispositivo() {
