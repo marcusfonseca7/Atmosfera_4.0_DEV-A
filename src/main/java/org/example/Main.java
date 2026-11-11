@@ -160,26 +160,27 @@ public class Main {
 
             exchange.getResponseHeaders().set(
                     "Content-Type", "application/json; charset=UTF-8");
+            if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                try (InputStream is = exchange.getRequestBody()) {
 
-            try (InputStream is = exchange.getRequestBody()) {
+                    String body = new String(
+                            is.readAllBytes(),
+                            StandardCharsets.UTF_8);
 
-                String body = new String(
-                        is.readAllBytes(),
-                        StandardCharsets.UTF_8);
+                    Dispositivo dispositivo = extrairDispJson(body);
+                    dispositivoDAO.cadastrarDispostivos(dispositivo);
 
-                Dispositivo dispositivo = extrairDispJson(body);
-                dispositivoDAO.cadastrarDispostivos(dispositivo);
+                    byte[] resposta = "{\"status\":\"sucesso\"}"
+                            .getBytes(StandardCharsets.UTF_8);
 
-                byte[] resposta = "{\"status\":\"sucesso\"}"
-                        .getBytes(StandardCharsets.UTF_8);
+                    exchange.sendResponseHeaders(201, resposta.length);
 
-                exchange.sendResponseHeaders(201, resposta.length);
-
-                try (OutputStream os = exchange.getResponseBody()) {
-                    os.write(resposta);
+                    try (OutputStream os = exchange.getResponseBody()) {
+                        os.write(resposta);
+                    }
+                } catch (SQLException e) {
+                    String message = e.getMessage();
                 }
-            } catch (SQLException e) {
-                String message = e.getMessage();
             }
         });
 
@@ -229,18 +230,19 @@ public class Main {
 
         return r;
     }
+
     private static Dispositivo extrairDispJson(String json) {
 
         Dispositivo d = new Dispositivo();
 
         d.setIdDispotivo(extrairInt(
-                json, "id_dispositivo", 1));
+                json, "id_dispositivos", 1));
 
-        d.setNomeDispositivo(extrairString(json, "nome_dispositivo", ""));
+        d.setNomeDispositivo(extrairString(json, "nome_dispositivos", ""));
 
         d.setLocalizacao(extrairString(json, "localizacao", ""));
 
-        d.setTipoDispositivo(extrairString(json, "tipo_dispositivo", ""));
+        d.setTipoDispositivo(extrairString(json, "tipo_dispositivos", ""));
 
         d.setGatewayPaiFk(extrairInt(json, "gateway_pai_fk", 1));
 
