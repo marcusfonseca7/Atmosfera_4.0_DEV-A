@@ -16,7 +16,6 @@ public class Registro {
     private Integer idDispositivoFk;
 
     public Registro() {}
-
     // Getters e Setters
     public Long getIdRegistro() { return idRegistro; }
     public void setIdRegistro(Long idRegistro) { this.idRegistro = idRegistro; }

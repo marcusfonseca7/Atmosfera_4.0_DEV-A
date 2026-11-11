@@ -1,26 +1,18 @@
 package org.example;
 
-import com.lowagie.text.Document;
-import com.lowagie.text.DocumentException;
-import com.lowagie.text.Font;
-import com.lowagie.text.FontFactory;
-import com.lowagie.text.PageSize;
-import com.lowagie.text.Paragraph;
-import com.lowagie.text.Phrase;
+import com.lowagie.text.*;
 import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
-import java.io.IOException;
+
 import java.io.ByteArrayOutputStream;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Timestamp;
+import java.io.IOException;
+import java.sql.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+
 public class RelatorioService {
 
     private static final DateTimeFormatter FORMATO_DATA =
@@ -65,7 +57,7 @@ public class RelatorioService {
                 Registro r = new Registro();
 
                 r.setIdRegistro(rs.getLong("id_registro"));
-                r.setTimeStamp(rs.getTimestamp("time_stamp"));
+                r.setTimeStamp(new Timestamp(Integer.parseInt(rs.getString("time_stamp"))));
                 r.setTemperatura(floatNulo(rs, "temperatura"));
                 r.setUmidade(floatNulo(rs, "umidade"));
                 r.setPressao(floatNulo(rs, "pressao"));
@@ -97,6 +89,8 @@ public class RelatorioService {
     }
 
     private String dataFormatada(Timestamp timestamp) {
+        //Timestamp é gerado no banco, logo ele não pode ser nulo
+        //time_stamp VARCHAR(15) NOT NULL (origem: banco de dados)
         if (timestamp == null) {
             return "";
         }

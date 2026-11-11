@@ -42,7 +42,7 @@ public class RegistroDAO {
             while (rs.next()) {
                 Registro r = new Registro();
                 r.setIdRegistro(rs.getLong("id_registro"));
-                r.setTimeStamp(rs.getTimestamp("time_stamp"));
+                r.setTimeStamp(new Timestamp(Integer.parseInt(rs.getString("time_stamp"))));
                 r.setTemperatura(rs.getFloat("temperatura"));
                 r.setUmidade(rs.getFloat("umidade"));
                 r.setPressao(rs.getFloat("pressao"));
