@@ -34,10 +34,14 @@ public final class JsonSimples {
 
     private static String extrairValor(String json, String chave) {
         int pos = json.indexOf("\"" + chave + "\"");
-        if (pos < 0) return null;
+        if (pos < 0){
+            return null;
+        }
 
         int i = json.indexOf(':', pos);
-        if (i < 0) return null;
+        if (i < 0) {
+            return null;
+        }
         i++;
         while (i < json.length() && Character.isWhitespace(json.charAt(i))) i++;
 
@@ -54,6 +58,7 @@ public final class JsonSimples {
 
         int fim = i;
         while (fim < json.length() && ",}]".indexOf(json.charAt(fim)) < 0) fim++;
+
         return json.substring(i, fim).trim();
     }
 
