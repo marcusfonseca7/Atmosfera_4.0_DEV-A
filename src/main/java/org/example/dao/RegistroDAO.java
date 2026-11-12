@@ -22,8 +22,6 @@ public class RegistroDAO {
 
             Integer timestamp = (int)time.toInstant().getEpochSecond();
 
-            System.out.println(timestamp.toString());
-
             stmt.setString(1, timestamp.toString());
             stmt.setObject(2, r.getTemperatura());
             stmt.setObject(3, r.getUmidade());

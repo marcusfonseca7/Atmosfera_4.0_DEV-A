@@ -7,7 +7,9 @@ import com.sun.net.httpserver.HttpExchange;
 import org.example.dao.RegistroDAO;
 import org.example.entity.Registro;
 import org.example.service.RelatorioService;
+import org.example.service.TrataJson;
 
+import java.beans.Transient;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.IOException;
@@ -178,86 +180,34 @@ public class Main {
 
         Registro r = new Registro();
 
-        r.setIdDispositivoFk(extrairInt(
+        r.setIdDispositivoFk(TrataJson.extractDisp(
                 json, "idDispositivoFk", 1));
 
-        r.setTemperatura(extrairFloat(
-                json, "temperatura", 25.0f));
+        r.setTemperatura(TrataJson.extracFloat(
+                json, "temperatura"));
 
-        r.setUmidade(extrairFloat(
-                json, "umidade", 60.0f));
+        r.setUmidade(TrataJson.extracFloat(
+                json, "umidade"));
 
-        r.setPressao(extrairFloat(
-                json, "pressao", 1013.2f));
+        r.setPressao(TrataJson.extracFloat(
+                json, "pressao"));
 
-        r.setAltitude(extrairFloat(
-                json, "altitude", 760.0f));
+        r.setAltitude(TrataJson.extracFloat(
+                json, "altitude"));
 
-        r.setLuminosidade(extrairFloat(
-                json, "luminosidade", 800.0f));
+        r.setLuminosidade(TrataJson.extracFloat(
+                json, "luminosidade"));
 
-        r.setVelocidadeVento(extrairFloat(
-                json, "velocidadeVento", 10.0f));
+        r.setVelocidadeVento(TrataJson.extracFloat(
+                json, "velocidadeVento"));
 
-        r.setDirecaoVento(extrairInt(
-                json, "direcaoVento", 180));
+        r.setDirecaoVento(TrataJson.extractInt(
+                json, "direcaoVento"));
 
-        r.setIntensidadeWifi(extrairInt(
-                json, "intensidadeWifi", -65));
+            r.setIntensidadeWifi(TrataJson.extractInt(
+                json, "intensidadeWifi"));
 
         return r;
-    }
-
-    private static float extrairFloat(
-            String json, String chave, float padrao) {
-
-        try {
-            String busca = "\"" + chave + "\":";
-            int posicao = json.indexOf(busca);
-
-            if (posicao < 0) {
-                return padrao;
-            }
-
-            int inicio = posicao + busca.length();
-            int fim = json.indexOf(",", inicio);
-
-            if (fim == -1) {
-                fim = json.indexOf("}", inicio);
-            }
-
-            return Float.parseFloat(
-                    json.substring(inicio, fim).trim());
-
-        } catch (Exception e) {
-            return padrao;
-        }
-    }
-
-    private static int extrairInt(
-            String json, String chave, int padrao) {
-
-        try {
-            String busca = "\"" + chave + "\":";
-            int posicao = json.indexOf(busca);
-
-            if (posicao < 0) {
-                return padrao;
-            }
-
-            int inicio = posicao + busca.length();
-            int fim = json.indexOf(",", inicio);
-
-            if (fim == -1) {
-                fim = json.indexOf("}", inicio);
-            }
-
-            return Integer.parseInt(
-                    json.substring(inicio, fim).trim());
-
-        } catch (Exception e) {
-            return padrao;
-        }
     }
 
     // Converte a lista de registros para JSON
