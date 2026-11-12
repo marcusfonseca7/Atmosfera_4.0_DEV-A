@@ -1,10 +1,9 @@
-package org.example.service;
+package org.example.service.json.TrataDataIn;
 
-import org.example.service.exceptions.BadRequestStatusException;
+public class TrataDataIn implements TrataDataInRepository {
 
-public class TrataJson {
-
-    public static Integer extractInt(String json, String key) {
+    @Override
+    public Integer extractInt(String json, String key) {
         try {
             String busca = "\"" + key + "\":";
             int posicao = json.indexOf(busca);
@@ -27,7 +26,8 @@ public class TrataJson {
 
     }
 
-    public static Float extracFloat(String json, String key) {
+    @Override
+    public Float extracFloat(String json, String key) {
         try {
             String busca = "\"" + key + "\":";
             int posicao = json.indexOf(busca);
@@ -51,7 +51,8 @@ public class TrataJson {
 
     }
 
-    public static int extractDisp(
+    @Override
+    public int extractDisp(
             String json, String chave, int padrao) {
 
         try {

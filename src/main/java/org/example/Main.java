@@ -4,12 +4,10 @@ package org.example;
 import com.sun.net.httpserver.HttpServer;
 import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpExchange;
-import org.example.dao.RegistroDAO;
+import org.example.entity.dao.RegistroDAO;
 import org.example.entity.Registro;
 import org.example.service.RelatorioService;
-import org.example.service.TrataJson;
 
-import java.beans.Transient;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.IOException;
@@ -17,6 +15,9 @@ import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+
+import static org.example.service.json.TrataJsonOut.TrataJsonOut.converterListaParaJson;
+import static org.example.service.json.TrataJsonOut.TrataJsonOut.extrairRegistroJson;
 
 public class Main {
 
@@ -175,85 +176,7 @@ public class Main {
         System.out.println("==================================================");
     }
 
-    // Extrai os dados recebidos pelo simulador
-    private static Registro extrairRegistroJson(String json) {
 
-        Registro r = new Registro();
-
-        r.setIdDispositivoFk(TrataJson.extractDisp(
-                json, "idDispositivoFk", 1));
-
-        r.setTemperatura(TrataJson.extracFloat(
-                json, "temperatura"));
-
-        r.setUmidade(TrataJson.extracFloat(
-                json, "umidade"));
-
-        r.setPressao(TrataJson.extracFloat(
-                json, "pressao"));
-
-        r.setAltitude(TrataJson.extracFloat(
-                json, "altitude"));
-
-        r.setLuminosidade(TrataJson.extracFloat(
-                json, "luminosidade"));
-
-        r.setVelocidadeVento(TrataJson.extracFloat(
-                json, "velocidadeVento"));
-
-        r.setDirecaoVento(TrataJson.extractInt(
-                json, "direcaoVento"));
-
-            r.setIntensidadeWifi(TrataJson.extractInt(
-                json, "intensidadeWifi"));
-
-        return r;
-    }
-
-    // Converte a lista de registros para JSON
-    private static String converterListaParaJson(
-            List<Registro> lista) {
-
-        StringBuilder sb = new StringBuilder("[");
-
-        for (int i = 0; i < lista.size(); i++) {
-
-            Registro r = lista.get(i);
-
-            sb.append("{")
-                    .append("\"idRegistro\":")
-                    .append(r.getIdRegistro()).append(",")
-
-                    .append("\"idDispositivoFk\":")
-                    .append(r.getIdDispositivoFk()).append(",")
-
-                    .append("\"temperatura\":")
-                    .append(r.getTemperatura()).append(",")
-
-                    .append("\"umidade\":")
-                    .append(r.getUmidade()).append(",")
-
-                    .append("\"pressao\":")
-                    .append(r.getPressao()).append(",")
-
-                    .append("\"intensidadeWifi\":")
-                    .append(r.getIntensidadeWifi()).append(",")
-
-                    .append("\"timeStamp\":")
-                    .append(r.getTimeStamp() != null
-                            ? r.getTimeStamp().getTime()
-                            : System.currentTimeMillis())
-
-                    .append("}");
-
-            if (i < lista.size() - 1) {
-                sb.append(",");
-            }
-        }
-
-        sb.append("]");
-        return sb.toString();
-    }
 
     // Processa as solicitações de CSV e PDF
     private static void tratarRelatorio(

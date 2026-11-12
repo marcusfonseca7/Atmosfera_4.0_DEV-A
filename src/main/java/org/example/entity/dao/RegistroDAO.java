@@ -1,10 +1,9 @@
-package org.example.dao;
+package org.example.entity.dao;
 
 import org.example.infra.Conexao;
 import org.example.entity.Registro;
 
 import java.sql.*;
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 

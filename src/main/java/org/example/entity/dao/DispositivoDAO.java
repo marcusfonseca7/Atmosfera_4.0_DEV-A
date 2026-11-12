@@ -1,4 +1,4 @@
-package org.example.dao;
+package org.example.entity.dao;
 
 import org.example.infra.Conexao;
 import org.example.entity.Dispositivo;
