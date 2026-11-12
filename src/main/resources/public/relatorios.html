@@ -4,39 +4,105 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Relatórios | Atmosfera 4.0</title>
+
+    <!-- CSS da Sidebar e Estilos Base -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style_sidebar.css">
     <link rel="stylesheet" href="css/style_relatorio.css">   
+
     <script src="js/tema.js"></script>
 </head>
 
 <body>
-    <header class="topbar">
-        <div class="logo-container">
-            <img src="img/logos_senai_branco.png" alt="senai-logo">
-            <p>SENAI "Conectividade" - Vila Mariana</p>
+
+    <!-- SIDEBAR - MENU -->
+    <div class="sidebar closed" id="sidebar">
+
+        <!-- HEADER -->
+        <div class="sidebar-header">
+            <a href="./dashboard.html">
+                <h1>Atmosfera 4.0</h1>
+            </a>
+            <img src="./img/sidebar/door.svg" alt="Door" id="sidebar_btn">
         </div>
-        <h1>ATMOSFERA 4.0</h1>
-        <button id="btnTema" class="btn-theme-toggle" onclick="alternarTema()">🌙 Modo Escuro</button>
-        <nav>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="robo.html">Simulador</a>
-            <a href="relatorios.html">Relatórios</a>
-        </nav>
-    </header>
-    <main>
+
+        <div class="line"></div>
+
+        <!-- BODY -->
+        <div class="sidebar-body">
+            <!-- DASHBOARD -->
+            <a href="./dashboard.html" class="sidebar-item">
+                <img src="./img/sidebar/home.svg" alt="Dashboard">
+                <p>Dashboard</p>
+            </a>
+
+            <!-- ALERTS -->
+            <a href="#" class="sidebar-item">
+                <img src="./img/sidebar/bell.svg" alt="Alertas">
+                <p>Alertas</p>
+            </a>
+
+            <!-- DEVICES -->
+            <a href="#" class="sidebar-item">
+                <img src="./img/sidebar/device.svg" alt="Dispositivos">
+                <p>Dispositivos</p>
+            </a>
+
+            <!-- MAP -->
+            <a href="#" class="sidebar-item">
+                <img src="./img/sidebar/location.svg" alt="Mapa">
+                <p>Mapa</p>
+            </a>
+
+            <!-- SIMULATION -->
+            <a href="./robo.html" class="sidebar-item">
+                <img src="./img/sidebar/simulation.svg" alt="Simulador">
+                <p>Simulador</p>
+            </a>
+
+            <!-- REPORT (Ativo) -->
+            <a href="./relatorios.html" class="sidebar-item active">
+                <img src="./img/sidebar/report.svg" alt="Relatório">
+                <p>Relatórios</p>
+            </a>
+        </div>
+
+        <div class="line"></div>
+
+        <!-- FOOTER -->
+        <div class="sidebar-footer">
+            <a href="#" class="footer-item">
+                <img src="./img/sidebar/profile.svg" alt="Perfil">
+                <p>Perfil</p>
+            </a>
+            <a href="#" class="footer-item">
+                <img src="./img/sidebar/config.svg" alt="Configurações">
+                <p>Configurações</p>
+            </a>
+        </div>
+
+        <div class="line"></div>
+
+        <img src="./img/sidebar/sun.svg" alt="" class="theme-btn" onclick="alternarTema()" id="theme_btn">
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL (MANTIDO EXATAMENTE O SEU PAINEL ORIGINAL) -->
+    <main class="container">
         <section class="painel">
             <div class="card">
-            <h2>EXPORTAR RELATÓRIOS</h2>
-            <p>
-                Selecione o período desejado e escolha o formato
-                para exportar as medições armazenadas no banco de dados.
-            </p>
-            <label for="periodo">Período do relatório</label>
-            <select id="periodo">
-                <option value="semana">Últimos 7 dias</option>
-                <option value="24h">Últimas 24 horas</option>
-                <option value="20">Últimos 20 registros</option>
-            </select>
+                <h2>EXPORTAR RELATÓRIOS</h2>
+                <p>
+                    Selecione o período desejado e escolha o formato
+                    para exportar as medições armazenadas no banco de dados.
+                </p>
+                <label for="periodo">Período do relatório</label>
+                <select id="periodo">
+                    <option value="semana">Últimos 7 dias</option>
+                    <option value="24h">Últimas 24 horas</option>
+                    <option value="20">Últimos 20 registros</option>
+                </select>
             </div>
+
             <div class="botoes">
                 <button class="csv" onclick="baixarRelatorio('csv')">
                     Baixar relatório CSV
@@ -46,6 +112,7 @@
                     Baixar relatório PDF
                 </button>
             </div>
+
             <div class="informacao">
                 <h2>Sobre os relatórios</h2>
                 <p>
@@ -59,9 +126,9 @@
             </div>
         </section>
     </main>
-    <footer>
-        <p>Atmosfera 4.0 — Monitoramento e análise ambiental</p>
-    </footer>
+
+   
+    <script src="js/sidebar.js"></script>
     <script>
         function baixarRelatorio(formato) {
             const periodo = document.getElementById("periodo").value;

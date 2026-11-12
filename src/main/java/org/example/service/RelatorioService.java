@@ -1,12 +1,10 @@
-package org.example.service;
+package org.example;
 
 import com.lowagie.text.*;
 import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
-import org.example.entity.Registro;
-import org.example.infra.Conexao;
-
+import java.io.IOException;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.sql.*;
@@ -14,7 +12,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-
 public class RelatorioService {
 
     private static final DateTimeFormatter FORMATO_DATA =
@@ -59,7 +56,7 @@ public class RelatorioService {
                 Registro r = new Registro();
 
                 r.setIdRegistro(rs.getLong("id_registro"));
-                r.setTimeStamp(new Timestamp(Integer.parseInt(rs.getString("time_stamp"))));
+                r.setTimeStamp(rs.getTimestamp("time_stamp"));
                 r.setTemperatura(floatNulo(rs, "temperatura"));
                 r.setUmidade(floatNulo(rs, "umidade"));
                 r.setPressao(floatNulo(rs, "pressao"));
@@ -91,8 +88,6 @@ public class RelatorioService {
     }
 
     private String dataFormatada(Timestamp timestamp) {
-        //Timestamp é gerado no banco, logo ele não pode ser nulo
-        //time_stamp VARCHAR(15) NOT NULL (origem: banco de dados)
         if (timestamp == null) {
             return "";
         }
@@ -172,18 +167,42 @@ public class RelatorioService {
             Font conteudo = FontFactory.getFont(
                     FontFactory.HELVETICA, 7, Font.NORMAL);
 
-            documento.add(new Paragraph(
-                    "Relatório Atmosfera 4.0", titulo));
+            // --- CABEÇALHO COM TABELA DE 2 COLUNAS (TEXTO À ESQUERDA, LOGO SENAI À DIREITA) ---
+            PdfPTable tabelaCabecalho = new PdfPTable(2);
+            tabelaCabecalho.setWidthPercentage(100);
+            tabelaCabecalho.setWidths(new float[]{8.0f, 2.0f});
 
-            documento.add(new Paragraph(
-                    "Período: " + descricaoPeriodo(periodo), normal));
+            // Célula do Texto (Esquerda)
+            PdfPCell celulaTexto = new PdfPCell();
+            celulaTexto.setBorder(PdfPCell.NO_BORDER);
+            celulaTexto.addElement(new Paragraph("Relatório Atmosfera 4.0", titulo));
+            celulaTexto.addElement(new Paragraph("Período: " + descricaoPeriodo(periodo), normal));
+            celulaTexto.addElement(new Paragraph("Gerado em: " + LocalDateTime.now().format(FORMATO_DATA), normal));
+            tabelaCabecalho.addCell(celulaTexto);
 
-            documento.add(new Paragraph(
-                    "Gerado em: " +
-                            LocalDateTime.now().format(FORMATO_DATA), normal));
+            // Célula do Logo (Direita)
+            PdfPCell celulaLogo = new PdfPCell();
+            celulaLogo.setBorder(PdfPCell.NO_BORDER);
+            celulaLogo.setHorizontalAlignment(Element.ALIGN_RIGHT);
+
+            try (InputStream is = getClass().getResourceAsStream("/public/img/senai_logo.png")) {
+                if (is != null) {
+                    byte[] imgBytes = is.readAllBytes();
+                    Image logo = Image.getInstance(imgBytes);
+                    logo.scaleToFit(120, 45); // Redimensiona mantendo proporção
+                    logo.setAlignment(Image.ALIGN_RIGHT);
+                    celulaLogo.addElement(logo);
+                }
+            } catch (Exception e) {
+                System.err.println("Erro ao carregar o logo do SENAI: " + e.getMessage());
+            }
+
+            tabelaCabecalho.addCell(celulaLogo);
+            documento.add(tabelaCabecalho);
 
             documento.add(new Paragraph(" "));
 
+            // --- TABELA DE REGISTROS ---
             PdfPTable tabela = new PdfPTable(11);
             tabela.setWidthPercentage(100);
             tabela.setWidths(new float[]{

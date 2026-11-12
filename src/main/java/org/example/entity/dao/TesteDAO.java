@@ -2,11 +2,13 @@ package org.example.entity.dao;
 
 import org.example.entity.Registro;
 
+import java.sql.SQLException;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class TesteDAO {
-    public static void main(String[] args) {
-        RegistroDAO dao = new RegistroDAO();
+    public static void main(String[] args) throws SQLException {
+       /*  RegistroDAO dao = new RegistroDAO();
 
         System.out.println("==================================================");
         System.out.println("--- TESTANDO INSERÇÃO NO BANCO DE DADOS ---");
@@ -42,5 +44,9 @@ public class TesteDAO {
                     " | Wi-Fi: " + r.getIntensidadeWifi() + " dBm");
         }
         System.out.println("==================================================");
+    }*/
+        AtuadoresDAO atuadoresDAO = new AtuadoresDAO();
+        atuadoresDAO.cadastrarAtudores(new Atuadores(3,"nome",
+        true, LocalDateTime.of(2026, 11, 14, 22, 0,  1 ), 1));
     }
 }
