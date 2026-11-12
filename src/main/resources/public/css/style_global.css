@@ -1,0 +1,22 @@
+@import url('./style_root.css');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+section {
+    padding: 30px 90px 30px calc(90px + 90px);
+    transition: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    &.opened {
+        padding: 30px 90px 30px calc(300px + 90px);
+    }
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}

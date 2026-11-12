@@ -1,0 +1,72 @@
+.deviceHeader {
+    width: 100%;
+
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: var(--bg-card);
+    color: var(--text-device);
+
+    font-weight: bold;
+    font-size: 32px;
+}
+
+.cardsGrid {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 80px;
+
+    background-color: aqua;
+
+    .card {
+        display: flex;
+        flex-direction: row;
+
+        justify-content: space-between;
+        align-items: center;
+
+        height: 250px;
+
+        background-color: aliceblue;
+        border: none;
+        border-radius: 15px;
+
+        .imagem {
+            width: 50%;
+            height: 100%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            .moldura {
+                width: 70%;
+                height: 70%;
+
+                display: flex;
+
+                align-items: center;
+                justify-content: center;
+
+                border: 8px solid var(--border-disp-ativo);
+                border-radius: 50%;
+            }
+        }
+
+        .status {
+            width: 50%;
+
+            display: flex;
+            flex-direction: column;
+            
+            align-items: center;
+            justify-content: center;
+        }
+    }
+}
