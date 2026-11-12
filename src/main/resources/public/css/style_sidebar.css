@@ -6,7 +6,7 @@
     --sb-text: #ffffff;
     --sb-line: #3b6a93;
     --sb-hover: rgba(168, 204, 223, 0.18);
-    --sb-shadow: rgba(0, 0, 0, 0.45);
+    --sb-shadow: rgba(25, 47, 102, 0.250);
 }
 
 /* Light mode */
@@ -17,7 +17,6 @@ body.light-mode {
     --sb-text: #ffffff;
     --sb-line: #D87171;
     --sb-hover: #DB7677;
-    --sb-shadow: rgba(0, 0, 0, 0.25);
 }
 
 .sidebar {
@@ -38,7 +37,7 @@ body.light-mode {
     justify-content: space-between;
     padding: 30px 0;
 
-    box-shadow: 10px 0 20px 0 var(--sb-shadow);
+    box-shadow: 0px 0px 50px 50px var(--sb-shadow);
     opacity: 0.95;
     overflow: hidden;
     transition: width var(--sidebar-speed) var(--sidebar-ease), opacity 0.3s ease;

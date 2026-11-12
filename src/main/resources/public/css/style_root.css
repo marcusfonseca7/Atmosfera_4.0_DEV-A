@@ -11,6 +11,8 @@
     --bg-box: #1a3a5c;
     --bg-table: #112840;
     --bg-table-header: #1e4976;
+    --bg-graphic: #DEE5ED;
+    --bg-table-cell: #587E9D;
 
     /* Textos */
     --text-header: #4A4A4A;
@@ -24,7 +26,10 @@
     --text-input: #102133;
     --text-header-table: #a8ccdf;
     --text-painel: #d0e8f5;
-    --text-device: var(--text-title);
+    --text-device-title: var(--text-title);
+    --text-device-ativo: #287C3A;
+    --text-device-falha: #C61414;
+    --text-device-offline: #5F5F5F;
 
     /* Bordas */
     --border-card: #ffffff;
@@ -33,6 +38,7 @@
     --border-disp-ativo: #8FE6A6;
     --border-disp-falha: #FFB892;
     --border-disp-offline: #C0C0C0;
+    --border-shadow: 8px 8px 20px 2px rgba(25, 47, 102, 0.250);
 
     /* Botões e Links */
     --btn-bg: #4a7c72;
@@ -90,7 +96,9 @@ body.light-mode {
     --text-input: #0f172a;
     --text-header-table: #1e293b;
     --text-painel: #1e293b;
-    --text-device: #5F5F5F;
+    --text-device-title: #5F5F5F;
+    --text-chart: #636363;
+    --text-table-header: #ffffff;
 
     /* Bordas */
     --border-card: #ffffff;

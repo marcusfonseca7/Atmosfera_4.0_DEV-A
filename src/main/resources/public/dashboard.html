@@ -63,7 +63,7 @@
             <!-- GRAPHICS CONTAINER -->
             <div class="graphics-container">
                 <!-- TEMPERATURE AND UMIDITY -->
-                <div class="graphic">
+                <div class="graphic temperature">
                     <div class="graphic-header">
                         <h3>Temperatura e Umidade (Média)</h3>
                         <p>Últimas 3 horas</p>
@@ -72,7 +72,7 @@
                 </div>
 
                 <!-- WIFI -->
-                <div class="graphic">
+                <div class="graphic wifi">
                     <div class="graphic-header">
                         <h3>Intensidade WI-FI</h3>
                     </div>
@@ -80,23 +80,29 @@
                 </div>
             </div>
 
-            <h2>Últimas Leituras Recebidas dos Dispositivos</h2>
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>ID Reg.</th>
-                        <th>ID Disp.</th>
-                        <th>Data/Hora</th>
-                        <th>Temp (°C)</th>
-                        <th>Umid (%)</th>
-                        <th>Pressão (hPa)</th>
-                        <th>Wi-Fi (dBm)</th>
-                    </tr>
-                </thead>
-                <tbody id="tabelaRegistros">
-                    <!-- Preenchido dinamicamente via JavaScript -->
-                </tbody>
-            </table>
+            <div class="table-container">
+                <h2>Últimas leituras recebidas</h2>
+                <div class="table">
+                    <div class="table-header">
+                        <p class="cell">ID Registro</p>
+                        <p class="cell">ID Dispositivo</p>
+                        <p class="cell">Data/hora</p>
+                        <p class="cell">Temperatura</p>
+                        <p class="cell">Umidade</p>
+                        <p class="cell">Pressão</p>
+                        <p class="cell">Wi-Fi</p>
+                    </div>
+                    <div class="line">
+                        <p class="cell">1</p>
+                        <p class="cell">1</p>
+                        <p class="cell">10/11/2026 09:41</p>
+                        <p class="cell">23 °C</p>
+                        <p class="cell">40%</p>
+                        <p class="cell">1094 hPa</p>
+                        <p class="cell">-60 dBm</p>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
 
