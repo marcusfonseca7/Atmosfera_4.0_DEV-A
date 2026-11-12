@@ -1,4 +1,4 @@
-package org.example.entity.dao;
+package org.example.service.dao;
 
 import org.example.infra.Conexao;
 import org.example.entity.Registro;

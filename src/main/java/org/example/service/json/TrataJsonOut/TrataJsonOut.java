@@ -1,9 +1,13 @@
 package org.example.service.json.TrataJsonOut;
 
+import org.example.entity.Dispositivo;
 import org.example.entity.Registro;
 import org.example.service.json.TrataDataIn.TrataDataIn;
 
 import java.util.List;
+
+import static org.example.service.json.TrataDataIn.JsonSimples.extrairInt;
+import static org.example.service.json.TrataDataIn.JsonSimples.extrairString;
 
 public class TrataJsonOut{
     private static TrataDataIn trataDataIn = new  TrataDataIn();
@@ -87,4 +91,23 @@ public class TrataJsonOut{
         sb.append("]");
         return sb.toString();
     }
+
+    public static Dispositivo extrairDispJson(String json) {
+
+        Dispositivo d = new Dispositivo();
+
+        d.setIdDispotivo(extrairInt(
+                json, "id_dispositivo", 1));
+
+        d.setNomeDispositivo(extrairString(json, "nome_dispositivo", ""));
+
+        d.setLocalizacao(extrairString(json, "localizacao", ""));
+
+        d.setTipoDispositivo(extrairString(json, "tipo_dispositivo", ""));
+
+        d.setGatewayPaiFk(extrairInt(json, "gateway_pai_fk", 1));
+
+        return d;
+    }
+
 }

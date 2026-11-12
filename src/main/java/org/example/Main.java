@@ -2,22 +2,23 @@
 package org.example;
 
 import com.sun.net.httpserver.HttpServer;
-import com.sun.net.httpserver.HttpHandler;
+
 import com.sun.net.httpserver.HttpExchange;
-import org.example.entity.dao.RegistroDAO;
+import org.example.entity.Dispositivo;
+import org.example.service.dao.DispositivoDAO;
+import org.example.service.dao.RegistroDAO;
 import org.example.entity.Registro;
 import org.example.service.RelatorioService;
-
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.sql.SQLException;
 import java.util.List;
 
-import static org.example.service.json.TrataJsonOut.TrataJsonOut.converterListaParaJson;
-import static org.example.service.json.TrataJsonOut.TrataJsonOut.extrairRegistroJson;
+import static org.example.service.json.TrataJsonOut.TrataJsonOut.*;
 
 public class Main {
 

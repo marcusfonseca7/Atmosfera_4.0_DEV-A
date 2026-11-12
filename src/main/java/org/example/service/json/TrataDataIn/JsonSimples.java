@@ -1,4 +1,4 @@
-package org.example.service.json;
+package org.example.service.json.TrataDataIn;
 
 public final class JsonSimples {
 

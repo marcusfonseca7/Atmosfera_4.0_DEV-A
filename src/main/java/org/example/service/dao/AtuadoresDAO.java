@@ -1,13 +1,14 @@
-package org.example;
+package org.example.service.dao;
+
+import org.example.entity.Atuadores;
+import org.example.infra.Conexao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class AtuadoresDAO {
     public void cadastrarAtudores(Atuadores atuadores) throws SQLException {

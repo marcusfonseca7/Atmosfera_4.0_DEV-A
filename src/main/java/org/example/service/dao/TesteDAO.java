@@ -1,10 +1,9 @@
-package org.example.entity.dao;
+package org.example.service.dao;
 
-import org.example.entity.Registro;
+import org.example.entity.Atuadores;
 
 import java.sql.SQLException;
 import java.time.LocalDateTime;
-import java.util.List;
 
 public class TesteDAO {
     public static void main(String[] args) throws SQLException {
