@@ -14,7 +14,6 @@
     font-size: 32px;
 
     box-shadow: 0px 4px 50px 0px #00000025;
-    ;
 }
 
 .cardsGrid {
@@ -34,7 +33,7 @@
         height: 250px;
 
         box-shadow: var(--border-shadow);
-        background-color: var(--bg-card);
+        background: linear-gradient(45deg, var(--bg-card-start), var(--bg-card-end));
 
         border: none;
         border-radius: 15px;
@@ -42,6 +41,7 @@
         .imagem {
             width: 50%;
             height: 100%;
+            
 
             display: flex;
 
@@ -49,8 +49,8 @@
             justify-content: center;
 
             .moldura {
-                width: 70%;
-                height: 70%;
+                width: 200px;
+                height: 200px;
 
                 display: flex;
 
@@ -86,9 +86,9 @@
         .imagem {
             .moldura {
                 border: 8px solid var(--border-disp-ativo) !important;
+                box-shadow: 0 0 30px 0 #B4FFBE !important;
             }
         }
-
 
         .status {
             color: var(--text-device-ativo) !important;
@@ -98,6 +98,7 @@
     .falha {
         .moldura {
             border: 8px solid var(--border-disp-falha) !important;
+            box-shadow: 0 0 30px 0 #FFCCB7 !important;
         }
 
         .status {

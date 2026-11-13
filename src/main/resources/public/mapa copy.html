@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Interativo - Atmosfera 4.0</title>
+
+    <link rel="stylesheet" href="./css/style_global.css">
+    <link rel="stylesheet" href="./css/style_sidebar.css">
+    <link rel="stylesheet" href="./css/style_mapa.css">
+
+    <style>
+  /* ===== Wrapper: controla o tamanho (mude o max-width) ===== */
+  .campus-wrap {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* Camada dos pins (apague se o seu style_mapa.css já faz isso) */
+  .campus-wrap .dispGrid { position: absolute; inset: 0; pointer-events: none; }
+  .campus-wrap .dispPin  { pointer-events: auto; }
+
+  /* ===== Mapa: 1 unidade (--u) = 1px da imagem original ===== */
+  .campus {
+    --u: calc(100cqw / 717);
+
+    /* Paleta (altere aqui para trocar o tema do mapa) */
+    --terreno: #14243b;
+    --terreno-2: #1b3150;
+    --lab-1: #2c5282;
+    --lab-2: #1e3a66;
+    --sala-1: #3a4e6b;
+    --sala-2: #2b3d57;
+    --roxo-1: #7c6bc4;
+    --roxo-2: #5b4ba3;
+    --acento: #22d3ee;
+    --texto: #e8f1fb;
+    --linha: rgba(255, 255, 255, .35);
+
+    position: relative;
+    width: 100%;
+    aspect-ratio: 717 / 729;
+    border-radius: calc(26 * var(--u));
+    background:
+      linear-gradient(rgba(34, 211, 238, .05) 1px, transparent 1px) 0 0 / calc(24 * var(--u)) calc(24 * var(--u)),
+      linear-gradient(90deg, rgba(34, 211, 238, .05) 1px, transparent 1px) 0 0 / calc(24 * var(--u)) calc(24 * var(--u)),
+      radial-gradient(120% 120% at 20% 10%, var(--terreno-2), var(--terreno));
+    box-shadow:
+      0 calc(18 * var(--u)) calc(40 * var(--u)) rgba(0, 0, 0, .35),
+      inset 0 0 0 calc(1.5 * var(--u)) rgba(34, 211, 238, .25);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: calc(11 * var(--u));
+    color: var(--texto);
+    overflow: hidden;
+  }
+
+  /* Bloco base: posição e tamanho vêm de --x --y --w --h */
+  .campus .b {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
+  }
+
+  /* ===== Ambientes (a borda na cor do terreno cria o "espaçamento") ===== */
+  .campus .lab,
+  .campus .sala,
+  .campus .roxo {
+    border: calc(1.6 * var(--u)) solid var(--terreno);
+    border-radius: calc(7 * var(--u));
+    box-shadow: inset 0 calc(1 * var(--u)) 0 rgba(255, 255, 255, .18);
+    transition: filter .2s ease, transform .2s ease;
+    cursor: pointer;
+  }
+  .campus .lab  { background: linear-gradient(160deg, var(--lab-1), var(--lab-2)); }
+  .campus .sala { background: linear-gradient(160deg, var(--sala-1), var(--sala-2)); }
+  .campus .roxo { background: linear-gradient(160deg, var(--roxo-1), var(--roxo-2)); }
+
+  .campus .lab:hover,
+  .campus .sala:hover,
+  .campus .roxo:hover {
+    filter: brightness(1.25) saturate(1.1);
+    transform: translateY(calc(-1.5 * var(--u)));
+    z-index: 3;
+  }
+
+  /* Laboratórios ganham uma faixa de destaque ciano */
+  .campus .lab::before {
+    content: "";
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    top: calc(4 * var(--u));
+    height: calc(2.5 * var(--u));
+    border-radius: 99px;
+    background: var(--acento);
+    opacity: .75;
+  }
+
+  /* Indicador de porta */
+  .campus .porta::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: calc(-1 * var(--u));
+    width: calc(16 * var(--u));
+    height: calc(3.5 * var(--u));
+    transform: translateX(-50%);
+    border-radius: 99px;
+    background: var(--texto);
+    opacity: .85;
+  }
+
+  .campus .t {
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+    letter-spacing: .03em;
+    text-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, .45);
+  }
+  .campus .rot { writing-mode: vertical-rl; transform: rotate(180deg); }
+  .campus .vert { writing-mode: vertical-rl; }
+
+  /* ===== Áreas verdes ===== */
+  .campus .verde {
+    background: linear-gradient(135deg, #2f7a52, #3f9a68);
+    border-radius: calc(12 * var(--u));
+    box-shadow: inset 0 0 0 calc(1 * var(--u)) rgba(255, 255, 255, .15);
+  }
+  .campus .grama {
+    background-color: #2f7a52;
+    background-image: radial-gradient(circle, rgba(150, 240, 180, .55) 0 26%, transparent 30%);
+    background-size: calc(14 * var(--u)) calc(14 * var(--u));
+    background-position: center;
+    border-radius: calc(8 * var(--u));
+    box-shadow: inset 0 0 0 calc(1 * var(--u)) rgba(255, 255, 255, .18);
+  }
+  .campus .gramado {
+    background: repeating-linear-gradient(90deg, #2e7d4f 0 calc(16 * var(--u)), #35905b calc(16 * var(--u)) calc(32 * var(--u)));
+    border-radius: calc(14 * var(--u));
+    box-shadow: inset 0 0 0 calc(1.5 * var(--u)) rgba(255, 255, 255, .18), 0 calc(6 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, .3);
+  }
+  .campus .circulo {
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #5ee7ff, #0e7490);
+    box-shadow: 0 0 0 calc(3 * var(--u)) rgba(34, 211, 238, .25), 0 calc(4 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, .4);
+  }
+
+  /* ===== Escadas ===== */
+  .campus .esc-h {
+    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .6) 0 calc(1.4 * var(--u)), transparent 0 calc(3.2 * var(--u)));
+    border-radius: calc(3 * var(--u));
+    box-shadow: inset 0 0 0 calc(1 * var(--u)) rgba(255, 255, 255, .3);
+  }
+  .campus .esc-v {
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .6) 0 calc(1.4 * var(--u)), transparent 0 calc(3.2 * var(--u)));
+    border-radius: calc(3 * var(--u));
+    box-shadow: inset 0 0 0 calc(1 * var(--u)) rgba(255, 255, 255, .3);
+  }
+
+  /* ===== Acessibilidade e banheiros ===== */
+  .campus .pcd {
+    background: #2563eb;
+    color: #fff;
+    font-size: calc(12 * var(--u));
+    border-radius: 50%;
+    box-shadow: 0 0 0 calc(2 * var(--u)) rgba(37, 99, 235, .35);
+  }
+  .campus .wc { font-size: calc(18 * var(--u)); font-weight: 700; color: var(--texto); }
+
+  /* ===== Quadra ===== */
+  .campus .quadra-ext {
+    background: linear-gradient(160deg, #475569, #334155);
+    border-radius: calc(12 * var(--u));
+    box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, .35);
+  }
+  .campus .quadra {
+    background: linear-gradient(160deg, #fb923c, #ea580c);
+    border: calc(1.5 * var(--u)) solid rgba(255, 255, 255, .9);
+    border-radius: calc(6 * var(--u));
+  }
+  .campus .meio  { background: rgba(255, 255, 255, .9); height: calc(1.5 * var(--u)) !important; }
+  .campus .circ  { border-radius: 50%; box-sizing: border-box; }
+  .campus .circ-1 { border: calc(1.5 * var(--u)) solid rgba(255, 255, 255, .9); }
+  .campus .circ-2 { background: #7f1d1d; border: calc(1.5 * var(--u)) solid rgba(255, 255, 255, .9); }
+  .campus .arco  { border: calc(1.5 * var(--u)) solid rgba(255, 255, 255, .9); border-radius: 50%; background: transparent; }
+  .campus .cesta { font-size: calc(14 * var(--u)); font-weight: 700; color: #fff; }
+</style>
+</head>
+
+<body>
+
+    <aside class="sidebar closed" id="sidebar">
+        <!-- Dados serão renderizados via JS -->
+    </aside>
+
+    <main>
+        <section class="mapaHeader">
+            <p>Plano de Conectividade</p>
+
+            <img src="./img/senai.svg" alt="logo_senai">
+        </section>
+
+        <section class="mapaContainer">
+            <div class="campus-wrap">
+
+                <div class="campus" role="img" aria-label="Planta do campus com laboratórios, refeitório, quadra e demais espaços">
+
+                    <!-- Áreas verdes externas -->
+                    <div class="b verde" style="--x:20;--y:15;--w:317;--h:40"></div>
+                    <div class="b verde" style="--x:20;--y:15;--w:20;--h:120"></div>
+                    <div class="b verde" style="--x:364;--y:15;--w:335;--h:42"></div>
+
+                    <!-- Jardim lateral esquerdo -->
+                    <div class="b grama" style="--x:17;--y:178;--w:22;--h:462"></div>
+
+                    <!-- Círculo (caixa d'água / praça) -->
+                    <div class="b circulo" style="--x:628;--y:63;--w:74;--h:74"></div>
+
+                    <!-- Diretoria e Secretaria -->
+                    <div class="b sala" style="--x:105;--y:77;--w:50;--h:60"><span class="t rot">DIRETORIA</span></div>
+                    <div class="b sala" style="--x:105;--y:137;--w:50;--h:43"></div>
+                    <div class="b sala" style="--x:55;--y:182;--w:50;--h:78"><span class="t rot">SECRETARIA</span></div>
+                    <div class="b sala" style="--x:55;--y:260;--w:50;--h:30"></div>
+                    <div class="b sala" style="--x:55;--y:290;--w:50;--h:24"></div>
+                    <div class="b sala" style="--x:55;--y:314;--w:50;--h:24"></div>
+
+                    <!-- Escadas perto da secretaria -->
+                    <div class="b esc-h" style="--x:155;--y:193;--w:30;--h:20"></div>
+                    <div class="b esc-h" style="--x:115;--y:245;--w:26;--h:14"></div>
+                    <div class="b esc-h" style="--x:115;--y:290;--w:26;--h:14"></div>
+                    <div class="b pcd" style="--x:140;--y:245;--w:15;--h:15">♿</div>
+                    <div class="b pcd" style="--x:166;--y:289;--w:20;--h:20">♿</div>
+                    <div class="b pcd" style="--x:190;--y:268;--w:20;--h:20">♿</div>
+
+                    <!-- Laboratórios 1 a 8 -->
+                    <div class="b lab porta" style="--x:155;--y:77;--w:57;--h:100"><span class="t">LAB1</span></div>
+                    <div class="b lab porta" style="--x:212;--y:77;--w:57;--h:100"><span class="t">LAB2</span></div>
+                    <div class="b lab porta" style="--x:269;--y:77;--w:58;--h:100"><span class="t">LAB3</span></div>
+                    <div class="b lab porta" style="--x:327;--y:77;--w:57;--h:100"><span class="t">LAB4</span></div>
+                    <div class="b lab porta" style="--x:384;--y:77;--w:57;--h:100"><span class="t">LAB5</span></div>
+                    <div class="b lab porta" style="--x:441;--y:77;--w:57;--h:100"><span class="t">LAB6</span></div>
+                    <div class="b lab porta" style="--x:498;--y:77;--w:57;--h:100"><span class="t">LAB7</span></div>
+                    <div class="b lab porta" style="--x:555;--y:77;--w:57;--h:100"><span class="t">LAB8</span></div>
+
+                    <!-- Laboratório 9 -->
+                    <div class="b lab" style="--x:612;--y:145;--w:58;--h:104"><span class="t">LAB9</span></div>
+
+                    <!-- Lab Simulação, 11 e 10 -->
+                    <div class="b lab" style="--x:209;--y:204;--w:119;--h:66"><span class="t">LAB SIMULAÇÃO</span></div>
+                    <div class="b lab" style="--x:349;--y:204;--w:122;--h:66"><span class="t">LAB11</span></div>
+                    <div class="b lab" style="--x:491;--y:204;--w:122;--h:56"><span class="t">LAB10</span></div>
+
+                    <!-- Corredor com canteiros -->
+                    <div class="b grama" style="--x:209;--y:281;--w:119;--h:10"></div>
+                    <div class="b grama" style="--x:350;--y:281;--w:120;--h:10"></div>
+                    <div class="b grama" style="--x:492;--y:281;--w:120;--h:10"></div>
+                    <div class="b esc-h" style="--x:328;--y:281;--w:22;--h:23"></div>
+                    <div class="b esc-h" style="--x:470;--y:281;--w:22;--h:23"></div>
+
+                    <!-- Banheiros -->
+                    <div class="b sala" style="--x:190;--y:292;--w:137;--h:47"></div>
+                    <div class="b wc" style="--x:220;--y:292;--w:20;--h:30">♂</div>
+                    <div class="b wc" style="--x:283;--y:292;--w:20;--h:30">♀</div>
+                    <div class="b" style="--x:260;--y:296;--w:1;--h:39;background:var(--linha)"></div>
+                    <div class="b pcd" style="--x:222;--y:320;--w:18;--h:18">♿</div>
+                    <div class="b pcd" style="--x:276;--y:320;--w:18;--h:18">♿</div>
+
+                    <!-- Salas pequenas abaixo -->
+                    <div class="b sala" style="--x:210;--y:354;--w:32;--h:31"></div>
+                    <div class="b sala" style="--x:242;--y:354;--w:44;--h:31"></div>
+                    <div class="b sala" style="--x:286;--y:354;--w:41;--h:31"></div>
+
+                    <!-- Refeitório e Cantina -->
+                    <div class="b sala" style="--x:328;--y:304;--w:226;--h:80"><span class="t">REFEITÓRIO</span></div>
+                    <div class="b sala" style="--x:554;--y:304;--w:59;--h:80"><span class="t rot">CANTINA</span></div>
+
+                    <!-- Salas inferior esquerdo + Conectividade -->
+                    <div class="b sala" style="--x:76;--y:362;--w:52;--h:58"></div>
+                    <div class="b sala" style="--x:128;--y:362;--w:50;--h:58"></div>
+                    <div class="b esc-h" style="--x:97;--y:398;--w:53;--h:22"></div>
+                    <div class="b roxo" style="--x:75;--y:420;--w:103;--h:211"><span class="t">CONECTIVIDADE</span></div>
+                    <div class="b roxo" style="--x:178;--y:587;--w:43;--h:44"></div>
+
+                    <!-- Jardim central -->
+                    <div class="b grama" style="--x:212;--y:398;--w:266;--h:18"></div>
+                    <div class="b esc-h" style="--x:192;--y:398;--w:20;--h:20"></div>
+                    <div class="b esc-h" style="--x:478;--y:398;--w:24;--h:20"></div>
+
+                    <!-- Gramado -->
+                    <div class="b gramado" style="--x:293;--y:438;--w:161;--h:193"></div>
+
+                    <!-- Quadra poliesportiva -->
+                    <div class="b esc-v" style="--x:480;--y:460;--w:26;--h:170"></div>
+                    <div class="b quadra-ext" style="--x:507;--y:460;--w:119;--h:168"></div>
+                    <div class="b quadra" style="--x:529;--y:485;--w:71;--h:118"></div>
+                    <div class="b meio" style="--x:529;--y:543;--w:71"></div>
+                    <div class="b circ circ-1" style="--x:546;--y:526;--w:37;--h:37"></div>
+                    <div class="b circ circ-2" style="--x:552;--y:532;--w:26;--h:26"></div>
+                    <div class="b arco" style="--x:538;--y:485;--w:54;--h:34;border-top:0;border-radius:0 0 50% 50%"></div>
+                    <div class="b arco" style="--x:538;--y:569;--w:54;--h:34;border-bottom:0;border-radius:50% 50% 0 0"></div>
+                    <div class="b cesta" style="--x:555;--y:463;--w:20;--h:14">+</div>
+                    <div class="b cesta" style="--x:555;--y:611;--w:20;--h:14">+</div>
+
+                </div>
+
+                <!-- Pins: fora do .campus e dentro do .campus-wrap -->
+                <div class="dispGrid">
+                    <div class="dispPin" id="dispPin1">
+                        <div class="pin">
+                            <!-- Não tem conteúdo, somente CSS -->
+                        </div>
+                    </div>
+
+                    <div class="dispPin" id="dispPin2">
+                        <div class="pin">
+                            <!-- Não tem conteúdo, somente CSS -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/tema.js"></script>
+    <script src="./js/mapa.js"></script>
+</body>
+
+</html>

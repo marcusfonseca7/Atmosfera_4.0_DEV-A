@@ -1,4 +1,8 @@
 const sidebar = document.getElementById("sidebar");
+const nomeTela = window.location.pathname.split("/").pop().split(".")[0]; // Obtém o nome da tela atual
+let initGraficos = false; // Inicializa a variável initGraficos como false
+
+if(nomeTela === "dashboard") initGraficos = true; // Se a tela for dashboard, define initGraficos como true
 
 sidebar.innerHTML = `
     <div class="sidebar-header">
@@ -29,7 +33,7 @@ sidebar.innerHTML = `
             <p>Dispositivos</p>
         </a>
 
-        <a href="#" class="sidebar-item">
+        <a href="./mapa.html" class="sidebar-item">
             <img src="./img/sidebar/location.svg" alt="Mapa">
             <p>Mapa</p>
         </a>
@@ -60,13 +64,16 @@ sidebar.innerHTML = `
 
     <div class="line"></div>
 
-    <img src="./img/sidebar/sun.svg" alt="" class="theme-btn" onclick="alternarTema()" id="theme_btn">
+    <img src="./img/sidebar/sun.svg" alt="" class="theme-btn" onclick="alternarTema(${initGraficos})" id="theme_btn">
 `
 
 const sidebar_btn = document.getElementById("sidebar_btn");
-const dashboard_section = document.getElementById("dashboard_section");
+const sections = document.getElementsByTagName("section");
 
 sidebar_btn.addEventListener("click", () => {
     sidebar.classList.toggle("closed");
-    dashboard_section.classList.toggle("opened");
+
+    for (let i = 0; i<sections.length; i++){
+        sections[i].classList.toggle("opened");
+    }
 });

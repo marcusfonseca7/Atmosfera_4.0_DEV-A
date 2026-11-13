@@ -99,7 +99,7 @@ section.dashboard{
         gap: 30px;
 
         div.graphic{
-            border: 5px solid var(--border-card);
+            border: 5px solid var(--border-graphic);
             background: var(--bg-graphic);
             display: flex;
             flex-direction: column;
@@ -110,12 +110,12 @@ section.dashboard{
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                border-bottom: 3px solid var(--border-card);
+                border-bottom: 3px solid var(--border-graphic);
                 padding: 20px 40px;
 
                 h3{
                     font-size: 22px;
-                    color: var(--text-card1);
+                    color: var(--title-graphic);
                 }
                 p{
                     color: var(--text-chart);
@@ -178,6 +178,7 @@ section.dashboard{
                     padding: 16px;
                     color: #4E4E4E;
                     font-weight: 450;
+                    background: var(--bg-table-item);
                 }
             }
         }
