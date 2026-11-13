@@ -4,6 +4,7 @@ import org.example.entity.Dispositivo;
 import org.example.entity.Registro;
 import org.example.service.json.TrataDataIn.TrataDataIn;
 
+import java.sql.Timestamp;
 import java.util.List;
 
 import static org.example.service.json.TrataDataIn.JsonSimples.extrairInt;
@@ -19,6 +20,10 @@ public class TrataJsonOut{
 
         r.setIdDispositivoFk(trataDataIn.extractDisp(
                 json, "idDispositivoFk", 1));
+
+        int intTemp = Integer.parseInt(extrairString(json, "time_stamp", ""));
+
+        r.setTimeStamp(new Timestamp(intTemp));
 
         r.setTemperatura(trataDataIn.extracFloat(
                 json, "temperatura"));

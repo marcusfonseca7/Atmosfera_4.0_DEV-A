@@ -1,4 +1,4 @@
-package org.example.service.dao;
+package org.example.application.dao;
 
 import org.example.entity.Atuadores;
 

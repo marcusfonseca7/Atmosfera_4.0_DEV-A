@@ -1,6 +1,6 @@
 package org.example.service.json.TrataDataIn;
 
-public class TrataDataIn implements TrataDataInRepository {
+public final class TrataDataIn implements TrataDataInRepository {
 
     @Override
     public Integer extractInt(String json, String key) {

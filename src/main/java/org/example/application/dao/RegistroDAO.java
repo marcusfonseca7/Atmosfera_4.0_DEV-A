@@ -1,4 +1,4 @@
-package org.example.service.dao;
+package org.example.application.dao;
 
 import org.example.infra.Conexao;
 import org.example.entity.Registro;
@@ -16,6 +16,8 @@ public class RegistroDAO {
 
         try (Connection conn = Conexao.getConexao();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            System.out.println(r.getTimeStamp());
 
             Timestamp time = r.getTimeStamp() != null ? r.getTimeStamp() : new Timestamp(System.currentTimeMillis());
 

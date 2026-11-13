@@ -1,4 +1,4 @@
-package org.example.service;
+package org.example.application.dao;
 
 import com.lowagie.text.*;
 import com.lowagie.text.pdf.PdfPCell;
@@ -7,7 +7,6 @@ import com.lowagie.text.pdf.PdfWriter;
 import org.example.entity.Registro;
 import org.example.infra.Conexao;
 
-import java.io.IOException;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -16,6 +15,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+
 public class RelatorioService {
 
     private static final DateTimeFormatter FORMATO_DATA =
@@ -28,20 +28,15 @@ public class RelatorioService {
 
         switch (periodo) {
             case "semana":
-                sql = "SELECT * FROM registros " +
-                        "WHERE time_stamp >= NOW() - INTERVAL 7 DAY " +
-                        "ORDER BY time_stamp DESC";
+                sql = "SELECT * FROM registros WHERE FROM_UNIXTIME(time_stamp) >= NOW() - INTERVAL 7 DAY;";
                 break;
 
             case "24h":
-                sql = "SELECT * FROM registros " +
-                        "WHERE time_stamp >= NOW() - INTERVAL 24 HOUR " +
-                        "ORDER BY time_stamp DESC";
+                sql = "SELECT * FROM registros WHERE FROM_UNIXTIME(time_stamp) >= NOW() - INTERVAL 24 HOUR;";
                 break;
 
             case "20":
-                sql = "SELECT * FROM registros " +
-                        "ORDER BY id_registro DESC LIMIT 20";
+                sql = "SELECT * FROM registros WHERE FROM_UNIXTIME(time_stamp) >= NOW() - INTERVAL 20 HOUR;";
                 break;
 
             default:
@@ -56,11 +51,12 @@ public class RelatorioService {
              PreparedStatement stmt = conexao.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
 
+
             while (rs.next()) {
                 Registro r = new Registro();
 
                 r.setIdRegistro(rs.getLong("id_registro"));
-                r.setTimeStamp(rs.getTimestamp("time_stamp"));
+                r.setTimeStamp(new Timestamp(Integer.parseInt(rs.getString("time_stamp"))));
                 r.setTemperatura(floatNulo(rs, "temperatura"));
                 r.setUmidade(floatNulo(rs, "umidade"));
                 r.setPressao(floatNulo(rs, "pressao"));
@@ -72,8 +68,16 @@ public class RelatorioService {
                 r.setIntensidadeWifi(intNulo(rs, "intensidade_wifi"));
                 r.setIdDispositivoFk(intNulo(rs, "id_dispositivo_fk"));
 
+                System.out.println(r.getIdRegistro() + " "+ r.getTimeStamp() + " "+ r.getTemperatura() + " " +
+                        r.getUmidade() + " " + r.getPressao() + " "+ r.getAltitude()
+                + " " + r.getLuminosidade() + " " + r.getVelocidadeVento() + " " + r.getDirecaoVento() + " " + r.getIntensidadeWifi() +
+                        " " + r.getIdDispositivoFk());
+
                 registros.add(r);
             }
+
+        }catch (RuntimeException e){
+            System.out.println(e.getMessage());
         }
 
         return registros;

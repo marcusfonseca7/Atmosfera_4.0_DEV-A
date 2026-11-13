@@ -5,20 +5,19 @@ import com.sun.net.httpserver.HttpServer;
 
 import com.sun.net.httpserver.HttpExchange;
 import org.example.entity.Dispositivo;
-import org.example.service.dao.DispositivoDAO;
-import org.example.service.dao.RegistroDAO;
+import org.example.application.dao.DispositivoDAO;
+import org.example.application.dao.RegistroDAO;
 import org.example.entity.Registro;
-import org.example.service.RelatorioService;
+import org.example.application.dao.RelatorioService;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.IOException;
 import java.net.InetSocketAddress;
-import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.List;
-
 import static org.example.service.json.TrataJsonOut.TrataJsonOut.*;
+import static org.example.service.relatorio.RelatorioExceptionHandler.tratarRelatorio;
 
 public class Main {
 
@@ -201,114 +200,7 @@ public class Main {
     }
 
 
-
-    // Processa as solicitações de CSV e PDF
-    private static void tratarRelatorio(
-            HttpExchange exchange,
-            RelatorioService service,
-            String formato) throws IOException {
-
-        try {
-            if (!"GET".equalsIgnoreCase(
-                    exchange.getRequestMethod())) {
-
-                responderRelatorio(
-                        exchange,
-                        405,
-                        "Método não permitido.".getBytes(
-                                StandardCharsets.UTF_8),
-                        "text/plain; charset=UTF-8",
-                        null);
-
-                return;
-            }
-
-            String periodo = obterParametro(
-                    exchange.getRequestURI().getRawQuery(),
-                    "periodo");
-
-            if (periodo == null || periodo.trim().isEmpty()) {
-                periodo = "semana";
-            }
-
-            byte[] arquivo;
-            String tipoConteudo;
-            String nomeArquivo;
-
-            if ("csv".equals(formato)) {
-
-                arquivo = service.gerarCsv(periodo);
-                tipoConteudo = "text/csv; charset=UTF-8";
-                nomeArquivo = "relatorio_atmosfera_4_0.csv";
-
-            } else {
-
-                arquivo = service.gerarPdf(periodo);
-                tipoConteudo = "application/pdf";
-                nomeArquivo = "relatorio_atmosfera_4_0.pdf";
-            }
-
-            responderRelatorio(
-                    exchange,
-                    200,
-                    arquivo,
-                    tipoConteudo,
-                    nomeArquivo);
-
-        } catch (IllegalArgumentException e) {
-
-            responderRelatorio(
-                    exchange,
-                    400,
-                    e.getMessage().getBytes(StandardCharsets.UTF_8),
-                    "text/plain; charset=UTF-8",
-                    null);
-
-        } catch (Exception e) {
-
-            e.printStackTrace();
-
-            responderRelatorio(
-                    exchange,
-                    500,
-                    "Erro ao gerar o relatório. Verifique o servidor e o banco de dados."
-                            .getBytes(StandardCharsets.UTF_8),
-                    "text/plain; charset=UTF-8",
-                    null);
-        }
-    }
-
-    // Obtém o período informado na URL
-    private static String obterParametro(
-            String query, String nome) throws IOException {
-
-        if (query == null || query.isEmpty()) {
-            return null;
-        }
-
-        for (String parte : query.split("&")) {
-
-            String[] campo = parte.split("=", 2);
-
-            String chave = URLDecoder.decode(
-                    campo[0], StandardCharsets.UTF_8.name());
-
-            if (nome.equals(chave)) {
-
-                if (campo.length < 2) {
-                    return "";
-                }
-
-                return URLDecoder.decode(
-                        campo[1], StandardCharsets.UTF_8.name());
-            }
-        }
-
-        return null;
-    }
-
-    // Envia o arquivo ou a mensagem de erro ao navegador
-    private static void responderRelatorio(
+    public static void responderRelatorio(
             HttpExchange exchange,
             int status,
             byte[] conteudo,
