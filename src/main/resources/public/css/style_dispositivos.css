@@ -1,0 +1,117 @@
+.deviceHeader {
+    width: 100%;
+
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: var(--bg-card);
+    color: var(--text-device-title);
+
+    font-weight: bold;
+    font-size: 32px;
+
+    box-shadow: 0px 4px 50px 0px #00000025;
+    ;
+}
+
+.cardsGrid {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 80px;
+
+    .card {
+        display: flex;
+        flex-direction: row;
+
+        justify-content: space-between;
+        align-items: center;
+
+        height: 250px;
+
+        box-shadow: var(--border-shadow);
+        background-color: var(--bg-card);
+
+        border: none;
+        border-radius: 15px;
+
+        .imagem {
+            width: 50%;
+            height: 100%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            .moldura {
+                width: 70%;
+                height: 70%;
+
+                display: flex;
+
+                align-items: center;
+                justify-content: center;
+
+                border: 8px solid #ccc;
+                border-radius: 50%;
+            }
+        }
+
+        .status {
+            width: 50%;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 48px;
+            color: #ccc;
+            font-weight: bold;
+
+            .nomeDisp {
+                font-size: 32px !important;
+                color: var(--text-device-title) !important;
+            }
+        }
+    }
+
+    .ativo {
+        .imagem {
+            .moldura {
+                border: 8px solid var(--border-disp-ativo) !important;
+            }
+        }
+
+
+        .status {
+            color: var(--text-device-ativo) !important;
+        }
+    }
+
+    .falha {
+        .moldura {
+            border: 8px solid var(--border-disp-falha) !important;
+        }
+
+        .status {
+            color: var(--text-device-falha) !important;
+        }
+    }
+
+    .offline {
+        .moldura {
+            border: 8px solid var(--border-disp-offline) !important;
+        }
+
+        .status {
+            color: var(--text-device-offline) !important;
+        }
+    }
+}

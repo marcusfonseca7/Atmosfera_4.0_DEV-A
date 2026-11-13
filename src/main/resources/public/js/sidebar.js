@@ -1,8 +1,72 @@
-const sidebar_btn = document.getElementById("sidebar_btn");
 const sidebar = document.getElementById("sidebar");
+
+sidebar.innerHTML = `
+    <div class="sidebar-header">
+        <a href="./dashboard.html">
+            <h1>Atmosfera 4.0</h1>
+        </a>
+        <img src="./img/sidebar/door.svg" alt="Door" id="sidebar_btn">
+    </div>
+
+    <div class="line"></div>
+
+    <div class="sidebar-body">
+    
+        <a href="./dashboard.html" class="sidebar-item">
+            <img src="./img/sidebar/home.svg" alt="Dashboard">
+            <p>Dashboard</p>
+        </a>
+
+        
+        <a href="#" class="sidebar-item">
+            <img src="./img/sidebar/bell.svg" alt="Alertas">
+            <p>Alertas</p>
+        </a>
+
+        <!-- DEVICES -->
+        <a href="./dispositivos.html" class="sidebar-item">
+            <img src="./img/sidebar/device.svg" alt="Dispositivos">
+            <p>Dispositivos</p>
+        </a>
+
+        <a href="#" class="sidebar-item">
+            <img src="./img/sidebar/location.svg" alt="Mapa">
+            <p>Mapa</p>
+        </a>
+
+        <a href="./robo.html" class="sidebar-item">
+            <img src="./img/sidebar/simulation.svg" alt="Simulador">
+            <p>Simulador</p>
+        </a>
+
+        <a href="./relatorios.html" class="sidebar-item">
+            <img src="./img/sidebar/report.svg" alt="Relatório">
+            <p>Relatórios</p>
+        </a>
+    </div>
+
+    <div class="line"></div>
+    
+    <div class="sidebar-footer">
+        <a href="#" class="footer-item">
+            <img src="./img/sidebar/profile.svg" alt="Perfil">
+            <p>Perfil</p>
+        </a>
+        <a href="#" class="footer-item">
+            <img src="./img/sidebar/config.svg" alt="Configurações">
+            <p>Configurações</p>
+        </a>
+    </div>
+
+    <div class="line"></div>
+
+    <img src="./img/sidebar/sun.svg" alt="" class="theme-btn" onclick="alternarTema()" id="theme_btn">
+`
+
+const sidebar_btn = document.getElementById("sidebar_btn");
 const dashboard_section = document.getElementById("dashboard_section");
 
-sidebar_btn.addEventListener("click", () =>{
+sidebar_btn.addEventListener("click", () => {
     sidebar.classList.toggle("closed");
     dashboard_section.classList.toggle("opened");
 });

@@ -1,0 +1,185 @@
+section.dashboard{
+
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    div.dashboard-header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        h2{
+            font-size: 34px;
+            color: var(--text-header);
+        }
+        img{
+            width: 80px;
+        }
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+
+        .card {
+            display: flex;
+            width: 100%;
+            gap: 16px;
+            padding: 40px 20px;
+            border: 5px solid var(--border-card);
+            border-radius: 30px;
+            flex-direction: column;
+            color: var(--text-card1);
+            font-size: 22px;
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.3s ease;
+
+            p{
+                font-size: 22px;
+                font-weight: 500;
+            }   
+
+            h2{
+                font-size: 40px;
+                font-weight: 750;
+            }
+        }
+        .card.c1{
+            background: var(--bg-card-1);
+
+            p{
+                color: var(--text-card1);
+            }
+
+            h2{
+                color: var(--title-card1);
+            }
+        }
+        .card.c2{
+            background: var(--bg-card-2);
+
+            p{
+                color: var(--text-card2);
+            }
+
+            h2{
+                color: var(--title-card2);
+            }
+        }   
+        .card.c3{
+            background: var(--bg-card-3);
+
+            p{
+                color: var(--text-card3);
+            }
+
+            h2{
+                color: var(--title-card3);
+            }
+        }   
+        .card.c4{
+            background: var(--bg-card-4);
+
+            p{
+                color: var(--text-card4);
+            }
+
+            h2{
+                color: var(--title-card4);
+            }
+        }
+    }
+
+    div.graphics-container{
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 30px;
+
+        div.graphic{
+            border: 5px solid var(--border-card);
+            background: var(--bg-graphic);
+            display: flex;
+            flex-direction: column;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            
+            div.graphic-header{
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 3px solid var(--border-card);
+                padding: 20px 40px;
+
+                h3{
+                    font-size: 22px;
+                    color: var(--text-card1);
+                }
+                p{
+                    color: var(--text-chart);
+                    font-weight: 550;
+                    font-size: 16px;
+                }
+            }
+            canvas{
+                padding: 30px 60px;
+                max-height: 350px;
+            }
+        }
+        div.graphic.temperature{
+            grid-column: span 3;
+        }
+        div.graphic.wifi{
+            grid-column: span 2;
+        }
+    }
+
+    div.table-container{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        h2{
+            font-size: 22px;
+            color: var(--text-header);
+        }
+        div.table{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-radius: 30px 30px 0 0;
+            border-top: 5px solid var(--border-card);
+            border-right: 5px solid var(--border-card);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+
+            div.table-header{
+                display: flex;
+                justify-content: space-between;
+                p{
+                    text-align: center;
+                    text-justify: center;
+                    width: 100%;
+                    padding: 16px;
+                    background: var(--bg-table-cell);
+                    color: var(--text-table-header);
+                    font-weight: 600;
+                }
+            }
+            div.line{
+                display: flex;
+                justify-content: space-between;
+                p.cell{
+                    width: 100%;
+                    text-align: center;
+                    text-justify: center;
+                    padding: 16px;
+                    color: #4E4E4E;
+                    font-weight: 450;
+                }
+            }
+        }
+    }
+}

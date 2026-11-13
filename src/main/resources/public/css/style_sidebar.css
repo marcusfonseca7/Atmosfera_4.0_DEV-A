@@ -6,7 +6,7 @@
     --sb-text: #ffffff;
     --sb-line: #3b6a93;
     --sb-hover: rgba(168, 204, 223, 0.18);
-    --sb-shadow: rgba(0, 0, 0, 0.45);
+    --sb-shadow: rgba(25, 47, 102, 0.250);
 }
 
 /* Light mode */
@@ -17,10 +17,9 @@ body.light-mode {
     --sb-text: #ffffff;
     --sb-line: #D87171;
     --sb-hover: #DB7677;
-    --sb-shadow: rgba(0, 0, 0, 0.25);
 }
 
-div.sidebar{
+.sidebar {
     --sidebar-speed: 0.45s;
     --sidebar-ease: cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -38,126 +37,134 @@ div.sidebar{
     justify-content: space-between;
     padding: 30px 0;
 
-    box-shadow: 10px 0 20px 0 var(--sb-shadow);
+    box-shadow: 0px 0px 50px 50px var(--sb-shadow);
     opacity: 0.95;
     overflow: hidden;
     transition: width var(--sidebar-speed) var(--sidebar-ease), opacity 0.3s ease;
-}
 
-div.sidebar div.sidebar-header{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 30px;
-}
-div.sidebar div.sidebar-header a{
-    text-decoration: none;
-    overflow: hidden;
-}
-div.sidebar div.sidebar-header a h1{
-    color: var(--sb-title);
-    font-size: 26px;
-    font-weight: 700;
-    white-space: nowrap;
-    max-width: 200px;
-    opacity: 1;
-    overflow: hidden;
-    transition: max-width var(--sidebar-speed) var(--sidebar-ease),
-                opacity 0.25s ease,
-                color 0.3s ease;
-}
-div.sidebar div.sidebar-header img{
-    width: 40px;
-    flex-shrink: 0;
-    cursor: pointer;
-    transform: rotate(0deg);
-    transition: 0.3s ease;
-}
+    .sidebar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 30px;
 
-div.sidebar div.line{
-    background: var(--sb-line);
-    width: 80%;
-    height: 1px;
-    margin-left: auto;
-    margin-right: auto;
-    border-radius: 50%;
-    transition: background 0.3s ease;
-}
+        a {
+            text-decoration: none;
+            overflow: hidden;
 
-div.sidebar div.sidebar-body{
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-div.sidebar div.sidebar-footer{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
+            h1 {
+                color: var(--sb-title);
+                font-size: 26px;
+                font-weight: 700;
+                white-space: nowrap;
+                max-width: 200px;
+                opacity: 1;
+                overflow: hidden;
+                transition: max-width var(--sidebar-speed) var(--sidebar-ease),
+                    opacity 0.25s ease,
+                    color 0.3s ease;
+            }
+        }
 
-div.sidebar a.sidebar-item,
-div.sidebar a.footer-item{
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 30px;
-    text-decoration: none;
-    padding: 12px 0 12px 45px;
-    border-radius: 16px 0 0 16px;
-    height: 60px;
-    overflow: hidden;
-    transition: background 0.25s ease,
-                padding var(--sidebar-speed) var(--sidebar-ease);
-}
-div.sidebar a.sidebar-item:hover,
-div.sidebar a.footer-item:hover{
-    background: var(--sb-hover);
-}
-div.sidebar a.sidebar-item img,
-div.sidebar a.footer-item img{
-    width: 30px;
-    flex-shrink: 0;
-}
-div.sidebar a.sidebar-item p,
-div.sidebar a.footer-item p{
-    color: var(--sb-text);
-    font-size: 20px;
-    font-weight: 370;
-    white-space: nowrap;
-    opacity: 1;
-    transform: translateX(0);
-    transition: opacity 0.25s ease,
+        img {
+            width: 40px;
+            flex-shrink: 0;
+            cursor: pointer;
+            transform: rotate(0deg);
+            transition: 0.3s ease;
+        }
+
+    }
+
+    .line {
+        background: var(--sb-line);
+        width: 80%;
+        height: 1px;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 50%;
+        transition: background 0.3s ease;
+    }
+
+    .sidebar-body {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .sidebar-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .sidebar-item,
+    .footer-item {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 30px;
+        text-decoration: none;
+        padding: 12px 0 12px 45px;
+        border-radius: 16px 0 0 16px;
+        height: 60px;
+        overflow: hidden;
+        transition: background 0.25s ease, padding var(--sidebar-speed) var(--sidebar-ease);
+
+        img {
+            width: 30px;
+            flex-shrink: 0;
+        }
+
+        p {
+            color: var(--sb-text);
+            font-size: 20px;
+            font-weight: 370;
+            white-space: nowrap;
+            opacity: 1;
+            transform: translateX(0);
+            transition: opacity 0.25s ease,
                 transform var(--sidebar-speed) var(--sidebar-ease);
-}
+        }
 
-div.sidebar img.theme-btn{
-    width: 30px;
-    cursor: pointer;
-    margin-left: auto;
-    margin-right: auto;
-}
+        &:hover {
+            background: var(--sb-hover);
+        }
+    }
 
-/* CLOSED */
-div.sidebar.closed{
-    width: 90px;
-}
+    .theme-btn {
+        width: 30px;
+        cursor: pointer;
+        margin-left: auto;
+        margin-right: auto;
+    }
 
-div.sidebar.closed div.sidebar-header a h1{
-    max-width: 0;
-    opacity: 0;
-}
+    /* CLOSED */
+    &.closed {
+        width: 90px;
 
-div.sidebar.closed div.sidebar-header img{
-    transform: rotate(180deg);
-}
+        .sidebar-header {
+            a {
+                h1 {
+                    max-width: 0;
+                    opacity: 0;
+                }
+            }
 
-div.sidebar.closed a.sidebar-item,
-div.sidebar.closed a.footer-item{
-    padding-left: 30px;
-}
-div.sidebar.closed a.sidebar-item p,
-div.sidebar.closed a.footer-item p{
-    opacity: 0;
-    transform: translateX(-12px);
-    pointer-events: none;
+            img {
+                transform: rotate(180deg);
+            }
+        }
+
+        .sidebar-item,
+        .footer-item {
+            padding-left: 30px;
+
+            p {
+                opacity: 0;
+                transform: translateX(-12px);
+                pointer-events: none;
+            }
+        }
+    }
 }

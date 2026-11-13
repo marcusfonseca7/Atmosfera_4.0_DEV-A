@@ -1,196 +1,113 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <title>Atmosfera 4.0 - Dashboard</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style_dashboard.css">
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="css/style_global.css">
 
     <!--SIDEBAR CSS - MENU-->
     <link rel="stylesheet" href="css/style_sidebar.css">
 
+
     <script src="js/tema.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
 
     <!-- SIDEBAR - MENU -->
-     <!-- by pizin gameplays :) -->
-    <div class="sidebar closed" id="sidebar">
-
-        <!-- HEADER -->
-        <div class="sidebar-header">
-            <a href="./dashboard.html">
-                <h1>Atmosfera 4.0</h1>
-            </a>
-            <img src="./img/sidebar/door.svg" alt="Door" id="sidebar_btn">
-        </div>
-
-        <div class="line"></div>
-
-        <!-- BODY -->
-        <div class="sidebar-body">
-            <!-- DASHBOARD -->
-            <a href="./dashboard.html" class="sidebar-item">
-                <img src="./img/sidebar/home.svg" alt="Dashboard">
-                <p>Dashboard</p>
-            </a>
-
-            <!-- ALERTS -->
-            <a href="" class="sidebar-item">
-                <img src="./img/sidebar/bell.svg" alt="Alertas">
-                <p>Alertas</p>
-            </a>
-
-            <!-- DEVICES -->
-            <a href="" class="sidebar-item">
-                <img src="./img/sidebar/device.svg" alt="Dispositivos">
-                <p>Dispositivos</p>
-            </a>
-
-            <!-- MAP -->
-            <a href="" class="sidebar-item">
-                <img src="./img/sidebar/location.svg" alt="Mapa">
-                <p>Mapa</p>
-            </a>
-
-            <!-- SIMULATION -->
-            <a href="./robo.html" class="sidebar-item">
-                <img src="./img/sidebar/simulation.svg" alt="Simulação">
-                <p>Simulador</p>
-            </a>
-
-            <!-- REPORT -->
-            <a href="./relatorios.html" class="sidebar-item">
-                <img src="./img/sidebar/report.svg" alt="Relatório">
-                <p>Relatórios</p>
-            </a>
-        </div>
-
-        <div class="line"></div>
-
-        <!-- FOOTER -->
-        <div class="sidebar-footer">
-            <!-- PROFILE -->
-            <a href="" class="footer-item">
-                <img src="./img/sidebar/profile.svg" alt="Perfil">
-                <p>Perfil</p>
-            </a>
-            <!-- CONFIG -->
-            <a href="" class="footer-item">
-                <img src="./img/sidebar/config.svg" alt="Configurações">
-                <p>Configurações</p>
-            </a>
-        </div>
-
-        <div class="line"></div>
-
-        <img src="./img/sidebar/sun.svg" alt="" class="theme-btn" onclick="alternarTema()" id="theme_btn">
-    </div>
+    <!-- by pizin gameplays :) -->
+    <aside class="sidebar closed" id="sidebar">
+        <!-- Dados serão renderizados via JS -->
+    </aside>
 
     <main class="container">
-        <section class="" id="dashboard_section">
+        <section id="dashboard_section" class="dashboard">
+
+            <div class="dashboard-header">
+                <h2>Dashboard</h2>
+                <img src="./img/senai.svg" alt="Senai">
+            </div>
+
             <div class="cards">
                 <!-- Card 1: Temperatura -->
-                <div class="card1">
-                    <div class="card-header">
-                        <div>
-                            <p>Temperatura</p>
-                            <h2 id="lblTemp">-- °C</h2>
-                        </div>
-                        <div class="icone1">
-                            <img src="img/icone1.png" alt="Ícone Temperatura">
-                        </div>
-                    </div>
-                    <p class="p2">Média Campus</p>
+                <div class="card c1">
+                    <p>Temperatura</p>
+                    <h2 id="lblTemp">-- °C</h2>
                 </div>
 
                 <!-- Card 2: Umidade -->
-                <div class="card2">
-                    <div class="card-header">
-                        <div>
-                            <p>Umidade</p>
-                            <h2 id="lblUmid">-- %</h2>
-                        </div>
-                        <div class="icone2">
-                            <img src="img/icone2.png" alt="Ícone Umidade">
-                        </div>
-                    </div>
-                    <p class="p2">Média Campus</p>
+                <div class="card c2">
+                    <p>Umidade</p>
+                    <h2 id="lblUmid">-- %</h2>
                 </div>
 
                 <!-- Card 3: Pressão Atmosférica -->
-                <div class="card3">
-                    <div class="card-header">
-                        <div>
-                            <p>Pressão Atmosférica</p>
-                            <h2 id="lblPressao">-- hPa</h2>
-                        </div>
-                        <div class="icone3">
-                            <img src="img/icone3.png" alt="Ícone Pressão">
-                        </div>
-                    </div>
-                    <p class="p2">Média Campus</p>
+                <div class="card c3">
+                    <p>Pressão Atmosférica</p>
+                    <h2 id="lblPressao">-- hPa</h2>
                 </div>
 
                 <!-- Card 4: Total de Dispositivos -->
-                <div class="card4">
-                    <div class="card-header">
-                        <div>
-                            <p>Total de Dispositivos</p>
-                            <h2 id="lblTotalDisp">1</h2>
-                        </div>
-                        <div class="icone4">
-                            <img src="img/icone4.png" alt="Ícone Dispositivo">
-                        </div>
-                    </div>
-                    <p class="p2">Todos Online</p>
+                <div class="card c4">
+                    <p>Total de Dispositivos</p>
+                    <h2 id="lblTotalDisp">1</h2>
                 </div>
             </div>
 
-            <div class="painel-graficos">
-                <!-- Gráfico de Linhas (Temperatura x Umidade) -->
-                <div class="grafico">
-                    <div style="display: flex; justify-content: space-between; width: 100%; padding-right: 18px;">
-                        <p>Temperatura e Umidade (Média)</p>
-                        <p class="p2">Últimas 3 horas</p>
+            <!-- GRAPHICS CONTAINER -->
+            <div class="graphics-container">
+                <!-- TEMPERATURE AND UMIDITY -->
+                <div class="graphic temperature">
+                    <div class="graphic-header">
+                        <h3>Temperatura e Umidade (Média)</h3>
+                        <p>Últimas 3 horas</p>
                     </div>
-                    <div class="chart-container">
-                        <canvas id="chartLinhas"></canvas>
-                    </div>
+                    <canvas id="chartLinhas"></canvas>
                 </div>
 
-                <!-- Medidor Semicircular de Sinal Wi-Fi -->
-                <div class="wifi">
-                    <p>Intensidade Wi-Fi</p>
-                    <div class="chart-container" style="height: 220px; margin-top: 10%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                        <canvas id="chartWifi"></canvas>
-                        <h3 id="txtWifiValor">--%</h3>
+                <!-- WIFI -->
+                <div class="graphic wifi">
+                    <div class="graphic-header">
+                        <h3>Intensidade WI-FI</h3>
                     </div>
+                    <canvas id="chartWifi"></canvas>
                 </div>
             </div>
 
-            <h2>Últimas Leituras Recebidas dos Dispositivos</h2>
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>ID Reg.</th>
-                        <th>ID Disp.</th>
-                        <th>Data/Hora</th>
-                        <th>Temp (°C)</th>
-                        <th>Umid (%)</th>
-                        <th>Pressão (hPa)</th>
-                        <th>Wi-Fi (dBm)</th>
-                    </tr>
-                </thead>
-                <tbody id="tabelaRegistros">
-                    <!-- Preenchido dinamicamente via JavaScript -->
-                </tbody>
-            </table>
+            <div class="table-container">
+                <h2>Últimas leituras recebidas</h2>
+                <div class="table">
+                    <div class="table-header">
+                        <p class="cell">ID Registro</p>
+                        <p class="cell">ID Dispositivo</p>
+                        <p class="cell">Data/hora</p>
+                        <p class="cell">Temperatura</p>
+                        <p class="cell">Umidade</p>
+                        <p class="cell">Pressão</p>
+                        <p class="cell">Wi-Fi</p>
+                    </div>
+                    <div class="line">
+                        <p class="cell">1</p>
+                        <p class="cell">1</p>
+                        <p class="cell">10/11/2026 09:41</p>
+                        <p class="cell">23 °C</p>
+                        <p class="cell">40%</p>
+                        <p class="cell">1094 hPa</p>
+                        <p class="cell">-60 dBm</p>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
 
     <script src="js/dashboard.js"></script>
     <script src="js/sidebar.js"></script>
 </body>
+
 </html>
