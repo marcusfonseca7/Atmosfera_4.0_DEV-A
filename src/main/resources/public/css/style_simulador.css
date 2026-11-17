@@ -5,12 +5,6 @@
     padding-left: 20px;
 }
 
-.container {
-    max-width: 1200px;
-    margin: 20px auto;
-    padding: 0 20px;
-}
-
 .grid-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -167,37 +161,6 @@ button {
 
 .btn-stop:hover {
     background-color: #a11414;
-}
-
-/* Variáveis no CSS */
-:root {
-    --bg-body: #1a3a5c;
-    --bg-header: #102133;
-    --bg-card: #1e4976;
-    --text-main: #ffffff;
-    --border-card: #a8ccdf;
-    --title: #a8ccdf;
-    --metric-box: #1a3a5c;
-    --metric-box-h3: #e2f1f8;
-    --input-bg: #bce0f3;
-    --input-border: #85abc0;
-    --input-focus-border: #fff;
-    --input-focus-bg: #d8effb;
-}
-
-body.light-mode {
-    --bg-body: #F5F5F5;
-    --bg-header: #A00202;
-    --bg-card: #e9e8e8;
-    --text-main: #1e293b;
-    --border-card: #cbd5e1;
-    --title: #1e293b;
-    --metric-box: #dbdbdb;
-    --metric-box-h3: #000;
-    --input-bg: #fff;
-    --input-border: #cbd5e1;
-    --input-focus-border: #aeb3b9;
-    --input-focus-bg: #e7ebf0;
 }
 
 /* Estado desabilitado dos botões */

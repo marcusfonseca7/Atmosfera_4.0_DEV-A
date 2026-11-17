@@ -10,24 +10,6 @@
     }
 }
 
-.mapaHeader {
-    width: 100%;
-
-    display: flex;
-    flex-direction: row;
-
-    align-items: center;
-    justify-content: space-between;
-
-    background-color: var(--bg-card);
-    color: var(--text-device-title);
-
-    font-weight: bold;
-    font-size: 32px;
-
-    box-shadow: 0px 4px 50px 0px #00000025;
-}
-
 .mapaContainer {
     width: 100%;
 
@@ -120,19 +102,17 @@
                 z-index: 4;
 
                 width: max-content;
-                /* Recomendo usar min-height ou height: auto no lugar de 100px fixo para o texto não sobrar */
                 height: auto;
                 padding: 12px 18px;
 
-                opacity: 1;
-                transform: translateY(-10px);
-                transition: 0.3s ease;
+                display: block;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(0px);
+                transition: all 0.3s ease;
 
-                /* Visual do balão */
                 background-color: var(--bg-card-start);
-                /* Mude para aqua se quiser testar com a sua cor */
                 border-radius: 16px 16px 0 16px;
-                /* O "0" no canto inferior direito conecta perfeitamente com o rabinho */
                 filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.2));
 
                 &::after {
@@ -140,12 +120,10 @@
                     position: absolute;
                     bottom: 0;
                     right: -18px;
-                    /* Empurra o rabinho para fora do balão (mesmo valor da largura) */
                     width: 18px;
                     height: 18px;
 
                     background-color: inherit;
-                    /* Puxa automaticamente a mesma cor do .tooltip (ex: aqua ou #f7f6f2) */
                     clip-path: path("M 0 0 Q 2 14 18 18 L 0 18 Z");
                 }
             }
@@ -161,9 +139,14 @@
                 border-radius: 50%;
             }
 
+            .on {
+                opacity: 1 !important;
+                visibility: visible !important;
+                transform: translateY(-10px);
+            }
+
             .off {
-                opacity: 0;
-                transform: translateY(0px);
+                display: none !important;
             }
         }
 

@@ -4,11 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <title>Mapa Interativo - Atmosfera 4.0</title>
 
+    <!-- CSS GLOBAL -->
     <link rel="stylesheet" href="./css/style_global.css">
+    <!-- CSS da Sidebar e Estilos Base -->
     <link rel="stylesheet" href="./css/style_sidebar.css">
+    <link rel="stylesheet" href="./css/style_header.css">
     <link rel="stylesheet" href="./css/style_mapa.css">
+
+    <script src="./js/tema.js"></script>
 </head>
 
 <body>
@@ -18,10 +24,8 @@
     </aside>
 
     <main>
-        <section class="mapaHeader">
-            <p>Plano de Conectividade</p>
-
-            <img src="./img/senai.svg" alt="logo_senai">
+        <section class="header" id="header">
+            <!-- Dados serão renderizados via JS -->
         </section>
 
         <section class="mapaContainer">
@@ -38,7 +42,7 @@
                     </div>
 
                     <div class="tooltip off">
-                        <p>Refeitório</p>
+                        <p>Corredor 1</p>
                         <p>Banana de pijama</p>
                     </div>
                 </div>
@@ -51,7 +55,7 @@
                     </div>
 
                     <div class="tooltip off">
-                        <p>Refeitório</p>
+                        <p>Lab Simulação</p>
                         <p>Banana de pijama</p>
                     </div>
                 </div>
@@ -64,7 +68,7 @@
                     </div>
 
                     <div class="tooltip off">
-                        <p>Refeitório</p>
+                        <p>Corredor 2</p>
                         <p>Banana de pijama</p>
                     </div>
                 </div>
@@ -77,7 +81,7 @@
                     </div>
 
                     <div class="tooltip off">
-                        <p>Refeitório</p>
+                        <p>Corredor 3</p>
                         <p>Banana de pijama</p>
                     </div>
                 </div>
@@ -90,7 +94,7 @@
                     </div>
 
                     <div class="tooltip off">
-                        <p>Refeitório</p>
+                        <p>Conectividade</p>
                         <p>Banana de pijama</p>
                     </div>
                 </div>
@@ -113,7 +117,7 @@
 
 </body>
 <script src="./js/sidebar.js"></script>
-<script src="./js/tema.js"></script>
+<script src="./js/header.js"></script>
 <script src="./js/mapa.js"></script>
 
 </html>

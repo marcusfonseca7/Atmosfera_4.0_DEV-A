@@ -1,220 +1,110 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.painel {
+    .card {
+        display: flex;
+        flex-direction: column;
+        margin: 40px auto;
+        background-color: #E0E0E0;
+        box-shadow: 10px 10px 4px 0 #00000025;
+        border-radius: 35px;
+        padding: 25px;
+        gap: 10px;
+        width: 952px;
+        min-height: 384px;
+
+        h2 {
+            padding-top: 5px;
+            text-align: center;
+            color: var(--title);
+            font-size: 24px;
+            font-weight: bolder;
+        }
+
+        p {
+            margin: auto;
+            width: 680px;
+            font-weight: 600;
+            font-size: 24px;
+            text-align: justify;
+        }
+
+        label {
+            margin: auto;
+            font-weight: 600;
+            font-size: 24px;
+            text-align: justify;
+        }
+
+        select {
+            height: 42px;
+            width: 706px;
+            background-color: #C4C4C4;
+            margin: auto;
+            text-align: center;
+            border: none;
+            border-radius: 0px;
+            padding: 0 12px;
+            font-size: 20px;
+            font-weight: lighter;
+            color: #5D5D5D;
+            outline: none;
+        }
+    }
+
+    .botoes {
+        width: 952px;
+
+        margin: auto;
+        padding-top: 20px;
+
+        display: flex;
+        justify-content: space-between;
+        
+        button {
+            width: 45%;
+            height: 55px;
+
+            color: #fff;
+            background-color: #408800;
+            
+            border: none;
+            border-radius: 50px;
+            
+            font-size: 16px;
+            font-weight: bold;
+            
+            cursor: pointer;
+            transition: all ease 0.3s;
+
+            &:hover {
+                transform: translateY(-5px);
+                background-color: #51ad00;
+                color: #fff;
+            }
+        }
+    }
+
+    .informacao {
+        margin-top: 4%;
+
+        color: var(--title);
+
+        h2 {
+            text-align: center;
+            font-size: 20px;
+            margin: 20px;
+        }
+
+        p {
+            font-size: 20px;
+            margin: 20px;
+            text-align: center;
+            opacity: 0.8;
+        }
+    }
 }
 
-body {
-    background-color: var(--bg-body);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: var(--text-main);
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-header {
-    position: relative;
-    display: flex;
-    height: 120px;
-    background-color: var(--bg-header);
-    align-items: center;
-    justify-content: space-between; /* Distribui logo na esquerda e nav na direita */
-    color: #fff;
-}
-
-header h1 {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    margin: 0;
-    font-size: 32px;
-    letter-spacing: 1px;
-}
-
-.logo-container {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding-left: 20px;
-}
-
-.logo-container p {
-    display: block;
-    text-align: center;
-    opacity: 0.6;
-    font-size: 14px;
-}  
-
-header img {
-    height: 60px;
-    width: 240px;
-}
-
-nav {
-    padding-right: 30px;
-    margin-top: 3%;
-}
-
-nav a{
-    margin-left: 20px;
-    color: var(--nav);
-    text-decoration: none;
-}
-
-nav a:hover {
-    color: var(--nav-hover);
-}
-
-.card {
-    margin: 40px auto;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-card);
-    border-radius: 10px;
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 50%;
-    max-width: 700px;
-    min-height: 320px;
-}
-
-.card h2 {
-    padding-top: 5px;
-    text-align: center;
-    color: var(--title);
-    font-size: 22px;
-}
-
-section p {
-    margin-top: 20px;
-}
-
-select {
-    height: 42px;
-    border-radius: 8px;
-    background-color: var(--select-bg);
-    border: 1px solid var(--select-border);
-    width: 100%;
-    padding: 0 12px;
-    font-size: 16px;
-    color: #102133;
-    outline: none;
-    transition: all 0.3s ease;
-}
-
-.botoes {
-    padding-top: 20px;
-    justify-content: center;
-    display: flex;
-    gap: 10px;
-}
-
-button {
-    background-color: var(--button-bg);
-    border: 1px solid var(--button-border);
-    color: #fff;
-    width: 25%;
-    height: 55px;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-button:hover {
-    background-color: var(--button-hover);
-    color: #fff;
-}
-
-h2 {
-    text-align: center;
-    margin: 20px;
-    color: var(--title);
-}
-
-.informacao {
-    margin-top: 4%;
-}
-
-.informacao p {
-    margin: 20px;
-    text-align: center;
-    opacity: 0.8;
-}
-
-footer {
-    margin-top: auto;
-    opacity: 0.6;
-    padding: 20px 0;
-    text-align: center;
-    background-color: var(--footer-bg);
-}
-
-footer p {
-    opacity: 0.6;
-    color: #fff;
-}
-
-/* Estado desabilitado dos botões */
-button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    filter: grayscale(80%);
-}
-
-.btn-theme-toggle {
-    position: absolute;
-    right: 20px;
-    height: 38px;
-    padding: 0 14px;
-    background-color: transparent;
-    border: 1px solid var(--border-card);
-    color: var(--text-main);
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: bold;
-    transition: all 0.3s ease;
-}
-
-.btn-theme-toggle:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-/* Variáveis no CSS */
-:root {
-    --bg-body: #1a3a5c;
-    --bg-header: #102133;
-    --bg-card: #1e4976;
-    --text-main: #ffffff;
-    --border-card: #a8ccdf;
-    --title: #a8ccdf;
-    --select-bg: #bce0f3;
-    --select-border: #85abc0;
-    --button-bg: #39ada4; 
-    --button-border: #27756f;
-    --button-hover: #37928a;
-    --footer-bg: #102133;
-    --nav: #2b558b;
-    --nav-hover: #4b78b4;
-}
-
-body.light-mode {
-    --bg-body: #F5F5F5;
-    --bg-header: #A00202;
-    --bg-card: #e9e8e8;
-    --text-main: #1e293b;
-    --border-card: #cbd5e1;
-    --title: #1e293b;
-    --select-bg: #fff;
-    --select-border: #cbd5e1;
-    --button-bg: #A00202;
-    --button-border: #bb2222;
-    --button-hover: #720909;
-    --footer-bg: #A00202;
-    --nav: #cf3131;
-    --nav-hover: #f57272;
+body.dark-mode {
+    .card {
+        background-color: #002747 !important;
+    }
 }
