@@ -1,8 +1,6 @@
-
 package org.example;
 
 import com.sun.net.httpserver.HttpServer;
-import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpExchange;
 
 import java.io.InputStream;
@@ -31,27 +29,20 @@ public class Main {
         // 1. API REST para os registros do Atmosfera 4.0
         server.createContext("/api/registros", exchange -> {
 
-            exchange.getResponseHeaders().set(
-                    "Access-Control-Allow-Origin", "*");
-
-            exchange.getResponseHeaders().set(
-                    "Content-Type", "application/json; charset=UTF-8");
+            // Habilita CORS para o front-end conseguir acessar de outra porta/origem
+            exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+            exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
 
             // Recebe os dados enviados pelo simulador
             if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {
 
                 try (InputStream is = exchange.getRequestBody()) {
-
-                    String body = new String(
-                            is.readAllBytes(),
-                            StandardCharsets.UTF_8);
+                    String body = new String(is.readAllBytes(), StandardCharsets.UTF_8);
 
                     Registro reg = extrairRegistroJson(body);
                     registroDAO.salvar(reg);
 
-                    byte[] resposta = "{\"status\":\"sucesso\"}"
-                            .getBytes(StandardCharsets.UTF_8);
-
+                    byte[] resposta = "{\"status\":\"sucesso\"}".getBytes(StandardCharsets.UTF_8);
                     exchange.sendResponseHeaders(201, resposta.length);
 
                     try (OutputStream os = exchange.getResponseBody()) {
@@ -60,14 +51,12 @@ public class Main {
                 }
 
                 // Consulta os registros para o dashboard
-            } else if ("GET".equalsIgnoreCase(
-                    exchange.getRequestMethod())) {
+            } else if ("GET".equalsIgnoreCase(exchange.getRequestMethod())) {
 
                 List<Registro> lista = registroDAO.listarUltimos();
                 String json = converterListaParaJson(lista);
 
                 byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
-
                 exchange.sendResponseHeaders(200, bytes.length);
 
                 try (OutputStream os = exchange.getResponseBody()) {
@@ -75,9 +64,7 @@ public class Main {
                 }
 
             } else {
-                byte[] resposta = "Método não permitido."
-                        .getBytes(StandardCharsets.UTF_8);
-
+                byte[] resposta = "Método não permitido.".getBytes(StandardCharsets.UTF_8);
                 exchange.sendResponseHeaders(405, resposta.length);
 
                 try (OutputStream os = exchange.getResponseBody()) {
@@ -88,98 +75,42 @@ public class Main {
 
         // 2. API de relatórios CSV e PDF
         server.createContext("/api/relatorios/csv",
-                exchange -> tratarRelatorio(
-                        exchange, relatorioService, "csv"));
+                exchange -> {
+                    exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+                    tratarRelatorio(exchange, relatorioService, "csv");
+                });
 
         server.createContext("/api/relatorios/pdf",
-                exchange -> tratarRelatorio(
-                        exchange, relatorioService, "pdf"));
+                exchange -> {
+                    exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+                    tratarRelatorio(exchange, relatorioService, "pdf");
+                });
 
-        // 3. Servidor de arquivos HTML, CSS e JavaScript
-        server.createContext("/", exchange -> {
-
-            String path = exchange.getRequestURI().getPath();
-
-            // A página inicial continua sendo o dashboard
-            if (path.equals("/")) {
-                path = "/dashboard.html";
-            }
-
-            // Busca os arquivos em resources/public/
-            String resourcePath = "/public" + path;
-
-            try (InputStream is =
-                         Main.class.getResourceAsStream(resourcePath)) {
-
-                if (is != null) {
-
-                    byte[] bytes = is.readAllBytes();
-
-                    if (path.endsWith(".html")) {
-                        exchange.getResponseHeaders().set(
-                                "Content-Type",
-                                "text/html; charset=UTF-8");
-
-                    } else if (path.endsWith(".css")) {
-                        exchange.getResponseHeaders().set(
-                                "Content-Type",
-                                "text/css; charset=UTF-8");
-
-                    } else if (path.endsWith(".js")) {
-                        exchange.getResponseHeaders().set(
-                                "Content-Type",
-                                "application/javascript; charset=UTF-8");
-                    }
-
-                    exchange.sendResponseHeaders(200, bytes.length);
-
-                    try (OutputStream os = exchange.getResponseBody()) {
-                        os.write(bytes);
-                    }
-
-                } else {
-                    byte[] resposta = "Página não encontrada."
-                            .getBytes(StandardCharsets.UTF_8);
-
-                    exchange.getResponseHeaders().set(
-                            "Content-Type",
-                            "text/plain; charset=UTF-8");
-
-                    exchange.sendResponseHeaders(404, resposta.length);
-
-                    try (OutputStream os = exchange.getResponseBody()) {
-                        os.write(resposta);
-                    }
-                }
-            }
-        });
-
+        // 3. API de Cadastro de Dispositivos
         server.createContext("/api/dispositivo", exchange -> {
-            exchange.getResponseHeaders().set(
-                    "Access-Control-Allow-Origin", "*");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+            exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
 
-            exchange.getResponseHeaders().set(
-                    "Content-Type", "application/json; charset=UTF-8");
             if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {
                 try (InputStream is = exchange.getRequestBody()) {
-
-                    String body = new String(
-                            is.readAllBytes(),
-                            StandardCharsets.UTF_8);
+                    String body = new String(is.readAllBytes(), StandardCharsets.UTF_8);
 
                     Dispositivo dispositivo = extrairDispJson(body);
                     dispositivoDAO.cadastrarDispostivos(dispositivo);
 
-                    byte[] resposta = "{\"status\":\"sucesso\"}"
-                            .getBytes(StandardCharsets.UTF_8);
-
+                    byte[] resposta = "{\"status\":\"sucesso\"}".getBytes(StandardCharsets.UTF_8);
                     exchange.sendResponseHeaders(201, resposta.length);
 
                     try (OutputStream os = exchange.getResponseBody()) {
                         os.write(resposta);
                     }
                 } catch (SQLException e) {
-                    String message = e.getMessage();
+                    String message = "{\"erro\":\"" + e.getMessage() + "\"}";
+                    byte[] resposta = message.getBytes(StandardCharsets.UTF_8);
+                    exchange.sendResponseHeaders(500, resposta.length);
+                    try (OutputStream os = exchange.getResponseBody()) {
+                        os.write(resposta);
+                    }
                 }
             }
         });
@@ -189,12 +120,12 @@ public class Main {
         server.start();
 
         System.out.println("==================================================");
-        System.out.println("Servidor Atmosfera 4.0 em execução!");
-        System.out.println("Simulador: http://localhost:8080/robo.html");
-        System.out.println("Dashboard: http://localhost:8080/dashboard.html");
-        System.out.println("Relatórios: http://localhost:8080/relatorios.html");
+        System.out.println("Servidor API Atmosfera 4.0 em execução na porta 8080!");
         System.out.println("==================================================");
     }
+
+    // (Mantenha aqui embaixo os mesmos métodos auxiliares que você já tinha:
+    // extrairRegistroJson, extrairDispJson, converterListaParaJson, tratarRelatorio, obterParametro, responderRelatorio)
 
     // Extrai os dados recebidos pelo simulador
     private static Registro extrairRegistroJson(String json) {

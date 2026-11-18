@@ -86,6 +86,15 @@ function classificarWifi(dbm) {
 // 1. INICIALIZAÇÃO DOS GRÁFICOS (Chart.js)
 // ==========================================================================
 function inicializarGraficos() {
+    if (chartLinhas) {
+        chartLinhas.destroy();
+        chartLinhas = null;
+    }
+    if (chartWifi) {
+        chartWifi.destroy();
+        chartWifi = null;
+    }
+
     // Obtém os estilos computados do <body> (lê o tema dark ou light-mode)
     const bodyStyle = getComputedStyle(document.body);
 
@@ -179,13 +188,16 @@ function inicializarGraficos() {
 // 2. BUSCA DE DADOS NA API JAVA E ATUALIZAÇÃO DA TELA
 // ==========================================================================
 function carregarRegistros() {
-    fetch('/api/registros')
+    fetch('http://localhost:8080/api/registros')
         .then(res => res.json())
         .then(data => {
             if (!data || data.length === 0) return;
 
             // --- A. Atualiza Cards Superiores (Última Leitura do MySQL) ---
             const ultimo = data[0];
+
+            console.log("Está workando")
+            alert("AHHHH")
 
             const lblTemp = document.getElementById('lblTemp');
             if (lblTemp) lblTemp.innerText = `${ultimo.temperatura} °C`;
