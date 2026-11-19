@@ -8,6 +8,8 @@ function gerarValorAleatorio(min, max, decimais = 1) {
 function enviarLeitura() {
     // 1. Captura os valores configurados na tela
     const idDispositivo = parseInt(document.getElementById('dispositivoId').value) || 1;
+    const dataAtual = new Date().toLocaleString('sv-SE')
+
     const tempMin = parseFloat(document.getElementById('tempMin').value) || 18;
     const tempMax = parseFloat(document.getElementById('tempMax').value) || 32;
     const umidMin = parseFloat(document.getElementById('umidMin').value) || 40;
@@ -25,15 +27,16 @@ function enviarLeitura() {
 
     // 3. Monta o payload JSON completo para o Java
     const payload = {
-        idDispositivoFk: idDispositivo,
+        time_stamp: dataAtual,
         temperatura: temperatura,
         umidade: umidade,
         pressao: pressao,
         altitude: altitude,
         luminosidade: luminosidade,
-        velocidadeVento: velocidadeVento,
-        direcaoVento: direcaoVento,
-        intensidadeWifi: intensidadeWifi
+        velocidade_vento: velocidadeVento,
+        direcao_vento: direcaoVento,
+        intensidade_wifi: intensidadeWifi,
+        id_dispositivo_fk: idDispositivo
     };
 
     // 4. Envia o POST para a API Java (`/api/registros`)

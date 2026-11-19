@@ -196,9 +196,6 @@ function carregarRegistros() {
             // --- A. Atualiza Cards Superiores (Última Leitura do MySQL) ---
             const ultimo = data[0];
 
-            console.log("Está workando")
-            alert("AHHHH")
-
             const lblTemp = document.getElementById('lblTemp');
             if (lblTemp) lblTemp.innerText = `${ultimo.temperatura} °C`;
 

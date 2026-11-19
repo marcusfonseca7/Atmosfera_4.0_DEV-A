@@ -31,7 +31,14 @@ public class Main {
 
             // Habilita CORS para o front-end conseguir acessar de outra porta/origem
             exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
             exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
+
+            if ("OPTIONS".equalsIgnoreCase(exchange.getRequestMethod())) {
+                exchange.sendResponseHeaders(204, -1);
+                return;
+            }
 
             // Recebe os dados enviados pelo simulador
             if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {

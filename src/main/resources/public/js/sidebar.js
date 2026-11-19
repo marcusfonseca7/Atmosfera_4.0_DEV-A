@@ -23,12 +23,6 @@ if (sidebar) {
                 <p>Dashboard</p>
             </a>
 
-            
-            <a href="#" class="sidebar-item">
-                <img src="./img/sidebar/bell.svg" alt="Alertas">
-                <p>Alertas</p>
-            </a>
-
             <!-- DEVICES -->
             <a href="./dispositivos.html" class="sidebar-item">
                 <img src="./img/sidebar/device.svg" alt="Dispositivos">
@@ -57,10 +51,6 @@ if (sidebar) {
             <a href="#" class="footer-item">
                 <img src="./img/sidebar/profile.svg" alt="Perfil">
                 <p>Perfil</p>
-            </a>
-            <a href="#" class="footer-item">
-                <img src="./img/sidebar/config.svg" alt="Configurações">
-                <p>Configurações</p>
             </a>
         </div>
 
