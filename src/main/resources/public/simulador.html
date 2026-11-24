@@ -29,13 +29,13 @@
             <!-- Dados serão renderizados via JS -->
         </section>
 
-        <section class="grid-2">
+        <section class="grid">
             <!-- Configuração -->
-            <section class="card">
+            <div class="card">
                 <h2>CONFIGURAÇÃO DO DISPOSITIVO SIMULADO</h2>
 
                 <div class="form-group">
-                    <label>Nome do Dispositivo:</label>
+                    <label>ID do Dispositivo:</label>
                     <input type="number" id="dispositivoId" value="1">
                 </div>
 
@@ -65,15 +65,17 @@
                     <label>Frequência de Envio (segundos):</label>
                     <input type="number" id="frequencia" value="5">
                 </div>
-            </section>
+            </div>
 
 
-            <section class="card">
+            <div class="card">
                 <h2>DETALHES DO ÚLTIMO REGISTRO ENVIADO</h2>
+
                 <div class="datahora">
                     <p><strong>Data Envio:</strong> <span id="lblData">--/--/----</span></p>
                     <p><strong>Hora Envio:</strong> <span id="lblHora">--:--:--</span></p>
                 </div>
+                
                 <div class="metrics-grid">
                     <div class="metric-box">
                         <span>Temperatura</span>
@@ -92,13 +94,13 @@
                         <h3 id="lblWifi">-- dBm</h3>
                     </div>
                 </div>
-            </section>
+            </div>
         </section>
 
-        <div class="btn-group">
+        <section class="btn-group">
             <button id="btnIniciar" class="btn-start" onclick="iniciarSimulacao()">▷ INICIAR SIMULAÇÃO</button>
             <button id="btnParar" class="btn-stop" onclick="pararSimulacao()" disabled>⏹ PARAR SIMULAÇÃO</button>
-        </div>
+        </section>
     </main>
 
 </body>
