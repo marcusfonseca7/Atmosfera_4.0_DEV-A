@@ -96,6 +96,8 @@ public class Main {
         // 3. API de Cadastro de Dispositivos
         server.createContext("/api/dispositivo", exchange -> {
             exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "GET, OPTIONS");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
             exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
 
             if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {

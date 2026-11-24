@@ -24,24 +24,70 @@ pins.forEach((pin) => {
     });
 });
 
-function carregarTooltip() {
-    const infoTooltip = document.querySelectorAll("#dados-")
+async function carregarTooltip() {
+    const tooltip = document.querySelectorAll(".dados-tooltip")
 
-    if(!infoTooltip || infoTooltip.length === 0) {
+    if (!tooltip || tooltip.length === 0) {
         console.error("Tooltips não localizados");
         return;
     }
 
-    fetch("http://localhost:8080/api/registros")
-        .then(res => res.json())
-        .then(data => {
-            if(!data || data.length === 0) return;
+    try {
+        const [regDados, dispDados] = await Promise.all([
+            carregarDados("registros"),
+            carregarDados("dispositivos")
+        ])
 
-            const dados = data.
+        if(!regDados || !dispDados) return;
 
-            
-        })
-        .catch(err => console.error("Erro ao requisitar registros: ", err))
+        tooltip.forEach(t => {
+            const idPino = t.dataset.dispositivoId
+
+            const disp = dispDados.find(
+                d => String(d.id_dispositivo) === String(idPino)
+            )
+
+            const regPino = regDados.filter(
+                reg => String(reg.idDispositivoFk) === String(idPino)
+            )
+
+            if (regPino.length > 0) {
+                const regRecente = regPino[regPino.length - 1]
+
+                t.innerHTML = `
+                        <p>Nome: ${disp.nome_dispositivo}</p>
+                        <p>Temperatura: ${regPino.temperatura}</p>
+                        <p>Umidade: ${regPino.umidade}</p>
+                        <p>Pressão: ${regPino.pressao}</p>
+                        <p>Altitude: ${regPino.altitude}</p>
+                        <p>Luminosidade: ${regPino.luminosidade}</p>
+                        <p>Velocidade do vento: ${regPino.velocidadeVento}</p>
+                        <p>Direção do vento: ${regPino.direcaoVento}</p>
+                        <p>Intensidade do Wifi: ${regPino.intensidadeWifi}</p>
+                    `
+            } else {
+                console.warn("Sem dados recentes.")
+                tooltip.innerHTML = "Sem dados recentes..."
+            }
+        })  
+    } catch (error) {
+        console.error("Erro ao requisitar dados: " + error)
+    }
+}
+
+async function carregarDados(tabela) {
+    if (tabela == "registros") {
+        const regDados = await fetch("http://localhost:8080/api/registros")
+        const respDados = await regDados.json()
+        return respDados;
+    } else if (tabela == "dispositivos") {
+        const dispDados = await fetch("http://localhost:8080/api/dispositivo")
+        const respDados = await dispDados.json()
+        return respDados;
+    } else {
+        console.error("Requisição não reconhecida.")
+        return null;
+    }
 }
 
 // ==========================================================================
