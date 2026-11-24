@@ -46,6 +46,7 @@ public class Main {
             exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
             exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
 
+
             if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {
 
                     InputStream is = exchange.getRequestBody();
