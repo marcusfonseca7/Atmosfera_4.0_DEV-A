@@ -15,8 +15,6 @@ public class DispositivoDAO {
                 """
            INSERT INTO dispositivos(nome_dispositivo, localizacao, tipo_dispositivo, gateway_pai_fk) VALUES (?,?,?,?)
            """;
-
-
         try (Connection connection = Conexao.abrir();
              PreparedStatement comando = connection.prepareStatement(sql)){
 
@@ -28,6 +26,27 @@ public class DispositivoDAO {
             comando.executeUpdate();
         }
     }
+
+public List<Dispositivo> listarLocalizacao()throws SQLException{
+        String sql = """
+                SELECT idDispositivo, nome_dispositivo, tipo_dispositivo, gateway_pai_fk, localizacao FROM dispositivos ORDER BY idDispositivo DESC """;
+                List<Dispositivo> dispositivos = new ArrayList<>();
+                 try(Connection connection  = Conexao.abrir();
+                 PreparedStatement comando = connection.prepareStatement(sql);
+                ResultSet resultado = comando.executeQuery()) {
+
+            while (resultado.next()){
+                Dispositivo dispositivo = new Dispositivo(
+                resultado.getInt("idDispositivo"),
+                resultado.getString("nome_dispositivo"),
+                resultado.getString("tipo_dispositivo"),
+                resultado.getInt("gateway_pai_fk"),
+                resultado.getString("localizacao")
+            );
+                dispositivos.add(dispositivo);
+            }
+        }
+}
 
     //
 }

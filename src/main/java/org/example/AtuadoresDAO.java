@@ -23,7 +23,6 @@ public class AtuadoresDAO {
             comando.executeUpdate();
         }
     }
-
     public List<Atuadores> listar() throws SQLException {
         String sql = """
                 
