@@ -1,4 +1,57 @@
 package org.api.application.controller;
 
+import com.sun.net.httpserver.HttpContext;
+import com.sun.net.httpserver.HttpServer;
+import org.api.entity.Dispositivo;
+import org.api.entity.dao.DispositivoDAO;
+import org.api.infra.web.Exception.ResourceNotFoundException;
+
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.sql.SQLException;
+
+import static org.api.service.json.TrataJsonOut.TrataJsonOut.extrairDispJson;
+
 public class DispositivoController {
+    public static HttpContext dispositivo(HttpServer server, DispositivoDAO dispositivoDAO) {
+        return server.createContext("/api/dispositivo", exchange -> {
+            exchange.getResponseHeaders().set(
+                    "Access-Control-Allow-Origin", "*");
+
+            exchange.getResponseHeaders().set(
+                    "Content-Type", "application/json; charset=UTF-8");
+
+            String path = exchange.getHttpContext().getPath();
+            String requestPath = exchange.getRequestURI().getPath();
+
+            if (!requestPath.equals(path))
+                throw new ResourceNotFoundException("O caminho não foi encontrado na api", "path");
+
+            if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+
+                try (InputStream is = exchange.getRequestBody()) {
+
+                    String body = new String(
+                            is.readAllBytes(),
+                            StandardCharsets.UTF_8);
+
+                    Dispositivo dispositivo = extrairDispJson(body);
+                    dispositivoDAO.setExchage(exchange);
+                    dispositivoDAO.cadastrarDispostivos(dispositivo);
+                    byte[] resposta = "{\"status\":\"sucesso\"}"
+                            .getBytes(StandardCharsets.UTF_8);
+
+                    exchange.sendResponseHeaders(201, resposta.length);
+
+                    try (OutputStream os = exchange.getResponseBody()) {
+                        os.write(resposta);
+                    }
+                } catch (SQLException e) {
+                    System.out.println(e.getMessage());
+                    throw new RuntimeException(e);
+                }
+            }
+        });
+    }
 }
