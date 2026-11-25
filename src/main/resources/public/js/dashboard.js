@@ -179,7 +179,7 @@ function inicializarGraficos() {
 // 2. BUSCA DE DADOS NA API JAVA E ATUALIZAÇÃO DA TELA
 // ==========================================================================
 function carregarRegistros() {
-    fetch('/api/registros')
+    fetch('http://localhost:8080/api/registros')
         .then(res => res.json())
         .then(data => {
             if (!data || data.length === 0) return;

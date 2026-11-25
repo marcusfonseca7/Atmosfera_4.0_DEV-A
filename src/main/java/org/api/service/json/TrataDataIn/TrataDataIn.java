@@ -39,6 +39,34 @@ public final class TrataDataIn implements TrataDataInRepository {
     }
 
     @Override
+    public int extractIntNotNull(String json, String key) {
+        try {
+            Map<String, String> newJson = ExtracJson.process(json);
+            String value = newJson.get(key);
+            if (value == null) throw new BusinessException(String.format("O tipo '%s' é obrigatório", key), key, "int");
+
+            return Integer.parseInt(value);
+        }catch (ValidationException e){
+            throw new ValidationException("Dado com chave '"+key+"' não é um número");
+        }
+    }
+
+    @Override
+    public float extractFloatNotNull(String json, String key) {
+        System.out.println("Chave: "  +key);
+        try {
+            Map<String, String> newJson = ExtracJson.process(json);
+            String value = newJson.get(key);
+            if (value == null) throw new BusinessException(String.format("O tipo '%s' é obrigatório", key), key, "int");
+
+            return Float.parseFloat(value);
+
+        }catch (IllegalArgumentException e){
+            throw new IllegalArgumentException(String.format("Dado com chave '%s' não é um número", key));
+        }
+    }
+
+    @Override
     public int extractDisp(
             String json, String key, int padrao) {
 

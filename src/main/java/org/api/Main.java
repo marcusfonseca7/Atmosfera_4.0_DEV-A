@@ -44,6 +44,8 @@ public class Main {
         // /api/registros
         HttpContext registro = server.createContext("/api/registros", exchange -> {
             exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
             exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
 
             String path = exchange.getHttpContext().getPath();
@@ -85,6 +87,8 @@ public class Main {
 
         // 3. Servidor de arquivos HTML, CSS e JavaScript
         HttpContext dash = server.createContext("/", exchange -> {
+            exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
 
             String path = exchange.getRequestURI().getPath();
 
@@ -131,11 +135,10 @@ public class Main {
         dash.getFilters().add(handler);
 
         HttpContext disposito = server.createContext("/api/dispositivo", exchange -> {
-            exchange.getResponseHeaders().set(
-                    "Access-Control-Allow-Origin", "*");
-
-            exchange.getResponseHeaders().set(
-                    "Content-Type", "application/json; charset=UTF-8");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
+            exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
 
             String path = exchange.getHttpContext().getPath();
             String requestPath = exchange.getRequestURI().getPath();
@@ -170,6 +173,10 @@ public class Main {
         disposito.getFilters().add(handler);
 
         HttpContext atuadores = server.createContext("/api/teste/atudores", exchange -> {
+            exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
+            exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
 
             String path = exchange.getHttpContext().getPath();
             String requestPath = exchange.getRequestURI().getPath();
@@ -186,12 +193,9 @@ public class Main {
         server.setExecutor(null);
         server.start();
 
-        System.out.println("==================================================");
-        System.out.println("Servidor Atmosfera 4.0 em execução!");
-        System.out.println("Simulador: http://localhost:8080/robo.html");
-        System.out.println("Dashboard: http://localhost:8080/dashboard.html");
-        System.out.println("Relatórios: http://localhost:8080/relatorios.html");
-        System.out.println("==================================================");
+        System.out.println("=======================================================");
+        System.out.println("\t\t\t\t\tATMOSFERA 4.0");
+        System.out.println("=======================================================");
     }
 
 

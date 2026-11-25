@@ -276,8 +276,7 @@
               "example": {
                 "nome": "Sensor de Luminosidade",
                 "tipo": "Módulo de Sensores",
-                "latitude": -23.5912,
-                "longitude": -46.645,
+                "localizacao": "-46.645 -46.645",
                 "gatewayPaiFk": 1
               }
             }
@@ -296,8 +295,7 @@
                   "nome": "Sensor de Luminosidade",
                   "tipo": "Módulo de Sensores",
                   "gatewayPaiFk": 1,
-                  "latitude": -23.5912,
-                  "longitude": -46.645
+                  "localizacao": "-46.645 -46.645",
                 }
               }
             }
