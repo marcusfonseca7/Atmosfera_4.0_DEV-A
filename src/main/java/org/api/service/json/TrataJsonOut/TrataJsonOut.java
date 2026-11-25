@@ -2,11 +2,14 @@ package org.api.service.json.TrataJsonOut;
 
 import org.api.entity.Dispositivo;
 import org.api.entity.Registro;
-import org.api.infra.web.Exception.ValidationException;
+import org.api.service.json.TrataDataIn.ExtracJson;
 import org.api.service.json.TrataDataIn.TrataDataIn;
+import org.api.service.json.TrataDataIn.TypeObject;
 
 import java.sql.Timestamp;
+import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 
 import static org.api.service.json.TrataDataIn.JsonSimples.extrairIntDisp;
 import static org.api.service.json.TrataDataIn.JsonSimples.extrairString;
@@ -16,16 +19,17 @@ public class TrataJsonOut{
 
     public static Registro extrairRegistroJson(String json) {
 
-        System.out.println(json);
+        if (!ExtracJson.checks(json, TypeObject.REGISTROS)){
+            throw new IllegalArgumentException("Os parametros do json não estão no formato esperado.");
+        }
 
         Registro r = new Registro();
 
-        r.setIdDispositivoFk(trataDataIn.extractDisp(
-                json, "idDispositivoFk", 1));
+        r.setIdDispositivoFk(trataDataIn.extractDisp(json, "idDispositivoFk", 1));
 
-        int intTemp = Integer.parseInt(extrairString(json, "time_stamp", ""));
+        Integer intTemp = trataDataIn.extractInt(json, "time_stamp");
 
-        r.setTimeStamp(new Timestamp(intTemp));
+        r.setTimeStamp(intTemp == null ? Timestamp.from(Instant.now()) : new Timestamp(intTemp));
         r.setTemperatura(trataDataIn.extracFloat(json, "temperatura"));
         r.setUmidade(trataDataIn.extracFloat(json, "umidade"));
         r.setPressao(trataDataIn.extracFloat(json, "pressao"));
@@ -84,6 +88,11 @@ public class TrataJsonOut{
     }
 
     public static Dispositivo extrairDispJson(String json) {
+
+        if (!ExtracJson.checks(json, TypeObject.DISPOSITIVOS)){
+            throw new IllegalArgumentException("Os parametros do json não estão no formato esperado.");
+        }
+
         Dispositivo d = new Dispositivo();
 
         d.setIdDispotivo(extrairIntDisp(

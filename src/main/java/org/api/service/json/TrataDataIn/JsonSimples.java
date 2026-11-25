@@ -74,7 +74,7 @@ public final class JsonSimples {
             return Integer.parseInt(extrairValor(json, chave));
         }
         catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("dispositivo é obrigatório.");
+            throw new IllegalArgumentException("Dispositivo é obrigatório.");
         }
     }
 

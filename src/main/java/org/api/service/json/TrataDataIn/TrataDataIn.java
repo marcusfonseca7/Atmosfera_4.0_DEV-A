@@ -1,28 +1,21 @@
 package org.api.service.json.TrataDataIn;
 
 import org.api.infra.web.Exception.BadRequestStatusException;
+import org.api.infra.web.Exception.BusinessException;
 import org.api.infra.web.Exception.ValidationException;
+
+import java.util.Map;
 
 public final class TrataDataIn implements TrataDataInRepository {
 
     @Override
     public Integer extractInt(String json, String key) {
         try {
-            String busca = "\"" + key + "\":";
-            int posicao = json.indexOf(busca);
+            Map<String, String> newJson = ExtracJson.process(json);
+            String value = newJson.get(key);
+            if (value == null) return null;
 
-            if (posicao < 0) {
-                return null;
-            }
-
-            int inicio = posicao + busca.length();
-            int fim = json.indexOf(",", inicio);
-
-            if (fim == -1) {
-                fim = json.indexOf("}", inicio);
-            }
-
-            return Integer.parseInt(json.substring(inicio, fim).trim());
+            return Integer.parseInt(value);
         }catch (ValidationException e){
             throw new ValidationException("Dado com chave '"+key+"' não é um número");
         }
@@ -31,22 +24,14 @@ public final class TrataDataIn implements TrataDataInRepository {
 
     @Override
     public Float extracFloat(String json, String key) {
+        System.out.println("Chave: "  +key);
         try {
-            String busca = "\"" + key + "\":";
-            int posicao = json.indexOf(busca);
+            Map<String, String> newJson = ExtracJson.process(json);
+            String value = newJson.get(key);
+            if (value == null) return null;
 
-            if (posicao < 0) {
-                return null;
-            }
+            return Float.parseFloat(value);
 
-            int inicio = posicao + busca.length();
-            int fim = json.indexOf(",", inicio);
-
-            if (fim == -1) {
-                fim = json.indexOf("}", inicio);
-            }
-
-            return Float.parseFloat(json.substring(inicio, fim).trim());
         }catch (IllegalArgumentException e){
             throw new IllegalArgumentException(String.format("Dado com chave '%s' não é um número", key));
         }
@@ -55,28 +40,17 @@ public final class TrataDataIn implements TrataDataInRepository {
 
     @Override
     public int extractDisp(
-            String json, String chave, int padrao) {
+            String json, String key, int padrao) {
 
         try {
-            String busca = "\"" + chave + "\":";
-            int posicao = json.indexOf(busca);
+            Map<String, String> newJson = ExtracJson.process(json);
+            String value = newJson.get(key);
+            if (value == null) throw new IllegalAccessException("'id_dispositivo' é obrigatório");
 
-            if (posicao < 0) {
-                return padrao;
-            }
-
-            int inicio = posicao + busca.length();
-            int fim = json.indexOf(",", inicio);
-
-            if (fim == -1) {
-                fim = json.indexOf("}", inicio);
-            }
-
-            return Integer.parseInt(
-                    json.substring(inicio, fim).trim());
+            return Integer.parseInt(value);
 
         } catch (Exception e) {
-            return padrao;
+            throw new BusinessException("O parametro 'idDispositivoFk' não é do tipo 'int'", "idDispositivoFk", "int");
         }
     }
 }

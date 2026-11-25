@@ -46,6 +46,11 @@ public class Main {
             exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
             exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
 
+            String path = exchange.getHttpContext().getPath();
+            String requestPath = exchange.getRequestURI().getPath();
+
+            if (!requestPath.equals(path)) throw new ResourceNotFoundException( "O caminho não foi encontrado na api", "path");
+
             if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {
 
                     InputStream is = exchange.getRequestBody();
@@ -131,6 +136,12 @@ public class Main {
 
             exchange.getResponseHeaders().set(
                     "Content-Type", "application/json; charset=UTF-8");
+
+            String path = exchange.getHttpContext().getPath();
+            String requestPath = exchange.getRequestURI().getPath();
+
+            if (!requestPath.equals(path)) throw new ResourceNotFoundException( "O caminho não foi encontrado na api", "path");
+
             if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {
 
                 try (InputStream is = exchange.getRequestBody()) {
@@ -150,7 +161,6 @@ public class Main {
                     try (OutputStream os = exchange.getResponseBody()) {
                         os.write(resposta);
                     }
-                    //ProblemDetails.buildProblem(exchange, Status.OK, null, body);
                 } catch (SQLException e) {
                     System.out.println(e.getMessage());
                     throw new RuntimeException(e);
@@ -160,6 +170,12 @@ public class Main {
         disposito.getFilters().add(handler);
 
         HttpContext atuadores = server.createContext("/api/teste/atudores", exchange -> {
+
+            String path = exchange.getHttpContext().getPath();
+            String requestPath = exchange.getRequestURI().getPath();
+
+            if (!requestPath.equals(path)) throw new ResourceNotFoundException( "O caminho não foi encontrado na api", "path");
+
             AtuadoresDAO atuadoresDAO = new AtuadoresDAO();
             atuadoresDAO.cadastrarAtudores(new Atuadores(3,"nome",
                     true, LocalDateTime.of(2026, 11, 14, 22, 0,  1 ), 1), exchange);
