@@ -9,9 +9,7 @@ import org.api.service.json.TrataDataIn.TypeObject;
 import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.List;
-import java.util.Map;
 
-import static org.api.service.json.TrataDataIn.JsonSimples.extrairIntDisp;
 import static org.api.service.json.TrataDataIn.JsonSimples.extrairString;
 
 public class TrataJsonOut{
@@ -43,7 +41,7 @@ public class TrataJsonOut{
     }
 
     // Converte a lista de registros para JSON
-    public static String converterListaParaJson(
+    public static String registroConvertToListJson(
             List<Registro> lista) {
 
         StringBuilder sb = new StringBuilder("[");
@@ -86,6 +84,43 @@ public class TrataJsonOut{
         sb.append("]");
         return sb.toString();
     }
+
+    public static String dispositivoConvertToListJson(
+            List<Dispositivo> lista) {
+
+        StringBuilder sb = new StringBuilder("[");
+
+        for (int i = 0; i < lista.size(); i++) {
+
+            Dispositivo r = lista.get(i);
+
+            sb.append("{")
+                    .append("\"idDispositivo\":")
+                    .append(r.getIdDispotivo()).append(",")
+
+                    .append("\"nome\":")
+                    .append(r.getNomeDispositivo()).append(",")
+
+                    .append("\"tipo\":")
+                    .append(r.getTipoDispositivo()).append(",")
+
+                    .append("\"gatewayPaiFk\":")
+                    .append(r.getGatewayPaiFk()).append(",")
+
+                    .append("\"localizacao\":")
+                    .append(r.getLocalizacao()).append(",")
+
+                    .append("}");
+
+            if (i < lista.size() - 1) {
+                sb.append(",");
+            }
+        }
+
+        sb.append("]");
+        return sb.toString();
+    }
+
 
     public static Dispositivo extrairDispJson(String json) {
 

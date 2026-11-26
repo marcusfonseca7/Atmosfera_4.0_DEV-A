@@ -7,12 +7,13 @@ import org.api.entity.dao.RegistroDAO;
 import org.api.infra.web.Exception.ResourceNotFoundException;
 import org.api.infra.web.ProblemDetails;
 import org.api.infra.web.statusCode.Status;
+import org.api.service.json.TrataJsonOut.TrataJsonOut;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-import static org.api.service.json.TrataJsonOut.TrataJsonOut.converterListaParaJson;
+import static org.api.service.json.TrataJsonOut.TrataJsonOut.registroConvertToListJson;
 import static org.api.service.json.TrataJsonOut.TrataJsonOut.extrairRegistroJson;
 
 public class RegistroController {
@@ -42,11 +43,11 @@ public class RegistroController {
             } else if ("GET".equalsIgnoreCase(exchange.getRequestMethod())) {
 
                 List<Registro> lista = RegistroDAO.listarUltimos();
-                String json = converterListaParaJson(lista);
+                String json = TrataJsonOut.registroConvertToListJson(lista);
 
                 ProblemDetails.buildProblem(exchange, Status.OK, null, json, null);
             } else {
-                throw new ResourceNotFoundException(String.format("Aplicação não encontrou nenhum endpoint '%s'", exchange.getRequestMethod()), "página");
+                throw new ResourceNotFoundException(String.format("Aplicação não encontrou nenhum endpoint '%s'", exchange.getRequestMethod()), "endpoint");
             }
         });
     }

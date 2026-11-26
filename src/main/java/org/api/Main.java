@@ -50,6 +50,8 @@ public class Main {
         RegistroController.registro(server, registroDAO).getFilters().add(handler);
         // /api/dispositivo
         DispositivoController.dispositivo(server, dispositivoDAO).getFilters().add(handler);
+        // /api/localizacao
+        DispositivoController.localizacao(server).getFilters().add(handler);
         // /api/teste/atuadores
         AtuadoresController.atuador(server, atuadoresDAO).getFilters().add(handler);
 
@@ -61,6 +63,7 @@ public class Main {
         HttpContext relatorioPdf = server.createContext("/api/relatorios/pdf",
                 exchange -> tratarRelatorio(exchange, relatorioService, "pdf"));
         //relatorioPdf.getFilters().add(handler);
+
 
         // 3. Servidor de arquivos HTML, CSS e JavaScript
         HttpContext dash = server.createContext("/", exchange -> {
