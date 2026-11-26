@@ -95,14 +95,10 @@ public class TrataJsonOut{
 
         Dispositivo d = new Dispositivo();
 
-        d.setIdDispotivo(trataDataIn.extractDisp(json, "idDispositivoFk"));
-
+        //d.setIdDispotivo(trataDataIn.extractDisp(json, "idDispositivoFk"));
         d.setNomeDispositivo(extrairString(json, "nome", ""));
-
         d.setLocalizacao(extrairString(json, "localizacao", ""));
-
         d.setTipoDispositivo(extrairString(json, "tipo", ""));
-
         d.setGatewayPaiFk(trataDataIn.extractInt(json, "gatewayPaiFk"));
         return d;
     }

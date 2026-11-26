@@ -7,8 +7,8 @@ public enum TypeObject {
                             "intensidadeWifi"
 
     ),
-    DISPOSITIVOS("id_dispositivo", "nome", "latitude",
-            "longitude", "tipo", "gatewayPaiFk");
+    DISPOSITIVOS("id_dispositivo", "nome", "localizacao",
+            "tipo", "gatewayPaiFk");
 
     private final String[] atributos;
 

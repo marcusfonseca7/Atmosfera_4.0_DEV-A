@@ -73,11 +73,13 @@ public final class TrataDataIn implements TrataDataInRepository {
         try {
             Map<String, String> newJson = ExtracJson.process(json);
             String value = newJson.get(key);
+            System.out.println(value);
             if (value == null) throw new IllegalAccessException("'id_dispositivo' é obrigatório");
 
             return Integer.parseInt(value);
 
         } catch (Exception e) {
+            System.out.println("Teste");
             throw new BusinessException("O parametro 'idDispositivoFk' não é do tipo 'int'", "idDispositivoFk", "int");
         }
     }
@@ -95,6 +97,7 @@ public final class TrataDataIn implements TrataDataInRepository {
         Map<String, String> newJson = ExtracJson.process(json);
         String value = newJson.get(key);
 
+        System.out.printf("Extraindo %d\n", key);
         if(value == null) throw new BusinessException(String.format("'%s' é obrigatório", key), key, "String");
 
         return value;

@@ -23,6 +23,10 @@ public class AtuadoresController {
 
     public static HttpContext atuador(HttpServer server, AtuadoresDAO atuadoresDAO) {
         return server.createContext("/api/teste/atudores", exchange -> {
+            exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
+            exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
 
             String path = exchange.getHttpContext().getPath();
             String requestPath = exchange.getRequestURI().getPath();
