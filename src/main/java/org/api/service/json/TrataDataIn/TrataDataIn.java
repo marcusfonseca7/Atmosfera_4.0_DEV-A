@@ -4,6 +4,7 @@ import org.api.infra.web.Exception.BadRequestStatusException;
 import org.api.infra.web.Exception.BusinessException;
 import org.api.infra.web.Exception.ValidationException;
 
+import javax.swing.*;
 import java.util.Map;
 
 public final class TrataDataIn implements TrataDataInRepository {
@@ -67,8 +68,7 @@ public final class TrataDataIn implements TrataDataInRepository {
     }
 
     @Override
-    public int extractDisp(
-            String json, String key, int padrao) {
+    public int extractDisp(String json, String key) {
 
         try {
             Map<String, String> newJson = ExtracJson.process(json);
@@ -80,5 +80,23 @@ public final class TrataDataIn implements TrataDataInRepository {
         } catch (Exception e) {
             throw new BusinessException("O parametro 'idDispositivoFk' não é do tipo 'int'", "idDispositivoFk", "int");
         }
+    }
+
+    @Override
+    public String extractString(String json, String key) {
+        Map<String, String> newJson = ExtracJson.process(json);
+        String value = newJson.get(key);
+
+        return value;
+    }
+
+    @Override
+    public String extractStringNotNull(String json, String key) {
+        Map<String, String> newJson = ExtracJson.process(json);
+        String value = newJson.get(key);
+
+        if(value == null) throw new BusinessException(String.format("'%s' é obrigatório", key), key, "String");
+
+        return value;
     }
 }

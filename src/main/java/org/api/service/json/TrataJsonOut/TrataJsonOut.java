@@ -25,7 +25,7 @@ public class TrataJsonOut{
 
         Registro r = new Registro();
 
-        r.setIdDispositivoFk(trataDataIn.extractDisp(json, "idDispositivoFk", 1));
+        r.setIdDispositivoFk(trataDataIn.extractDisp(json, "idDispositivoFk"));
 
         Integer intTemp = trataDataIn.extractInt(json, "time_stamp");
 
@@ -95,8 +95,7 @@ public class TrataJsonOut{
 
         Dispositivo d = new Dispositivo();
 
-        d.setIdDispotivo(extrairIntDisp(
-                json, "id_dispositivo", 1));
+        d.setIdDispotivo(trataDataIn.extractDisp(json, "idDispositivoFk"));
 
         d.setNomeDispositivo(extrairString(json, "nome", ""));
 
