@@ -12,14 +12,17 @@
         gap: 30px;
 
         .card {
-            display: flex;
             width: 100%;
-            gap: 16px;
+
             padding: 40px 20px;
+
+            display: flex;
+
+            flex-direction: column;
+            gap: 16px;
+
             border: 5px solid var(--border-card);
             border-radius: 30px;
-            flex-direction: column;
-            color: var(--text-card1);
             font-size: 22px;
             box-shadow: var(--shadow);
             transition: box-shadow 0.3s ease;
@@ -33,25 +36,27 @@
                 font-size: 40px;
                 font-weight: 750;
             }
+
+
         }
 
-        .card.c1 {
-            background: var(--bg-card-1);
+        .c1 {
+            background: var(--bg-card-1) !important;
 
             p {
-                color: var(--text-card1);
+                color: var(--text-card1) !important;
             }
 
             h2 {
-                color: var(--title-card1);
+                color: var(--title-card1) !important;
             }
         }
 
-        .card.c2 {
+        .c2 {
             background: var(--bg-card-2);
 
             p {
-                color: var(--text-card2);
+                color: var(--text-card);
             }
 
             h2 {
@@ -59,7 +64,7 @@
             }
         }
 
-        .card.c3 {
+        .c3 {
             background: var(--bg-card-3);
 
             p {
@@ -71,7 +76,7 @@
             }
         }
 
-        .card.c4 {
+        .c4 {
             background: var(--bg-card-4);
 
             p {
