@@ -95,20 +95,20 @@ public class TrataJsonOut{
             Dispositivo r = lista.get(i);
 
             sb.append("{")
-                    .append("\"idDispositivo\":")
+                    .append("\"idDispositivo\": ")
                     .append(r.getIdDispotivo()).append(",")
 
-                    .append("\"nome\":")
-                    .append(r.getNomeDispositivo()).append(",")
+                    .append("\"nome\": ")
+                    .append(String.format("\"%s\"",r.getNomeDispositivo())).append(",")
 
-                    .append("\"tipo\":")
-                    .append(r.getTipoDispositivo()).append(",")
+                    .append("\"tipo\": ")
+                    .append(String.format("\"%s\"", r.getTipoDispositivo())).append(",")
 
-                    .append("\"gatewayPaiFk\":")
+                    .append("\"gatewayPaiFk\": ")
                     .append(r.getGatewayPaiFk()).append(",")
 
                     .append("\"localizacao\":")
-                    .append(r.getLocalizacao()).append(",")
+                    .append(String.format("\"%s\"", r.getLocalizacao())).append(",")
 
                     .append("}");
 
