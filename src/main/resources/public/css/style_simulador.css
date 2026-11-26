@@ -88,7 +88,7 @@
             display: flex;
             justify-content: space-around;
 
-            background-color: var(--bg-input);
+            background-color: var(--bg-box);
             border-radius: 6px;
 
             font-size: 15px;
@@ -121,7 +121,7 @@
 
                 text-align: center;
 
-                background-color: var(--bg-input) !important;
+                background-color: var(--bg-box) !important;
                 border-radius: 8px;
 
                 span {

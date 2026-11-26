@@ -8,7 +8,7 @@ function gerarValorAleatorio(min, max, decimais = 1) {
 function enviarLeitura() {
     // 1. Captura os valores configurados na tela
     const idDispositivo = parseInt(document.getElementById('dispositivoId').value) || 1;
-    const dataAtual = new Date().toLocaleString('sv-SE')
+    const dataAtual = Math.floor(Date.now() / 1000) // Pega o timeStamp atual em segundos
 
     const tempMin = parseFloat(document.getElementById('tempMin').value) || 18;
     const tempMax = parseFloat(document.getElementById('tempMax').value) || 32;
@@ -27,20 +27,22 @@ function enviarLeitura() {
 
     // 3. Monta o payload JSON completo para o Java
     const payload = {
-        time_stamp: dataAtual,
-        temperatura: temperatura,
-        umidade: umidade,
-        pressao: pressao,
-        altitude: altitude,
-        luminosidade: luminosidade,
-        velocidade_vento: velocidadeVento,
-        direcao_vento: direcaoVento,
-        intensidade_wifi: intensidadeWifi,
-        id_dispositivo_fk: idDispositivo
+        "time_stamp": dataAtual,
+        "temperatura": temperatura,
+        "umidade": umidade,
+        "pressao": pressao,
+        "altitude": altitude,
+        "luminosidade": luminosidade,
+        "velocidadeVento": velocidadeVento,
+        "direcaoVento": direcaoVento,
+        "intensidadeWifi": intensidadeWifi,
+        "idDispositivoFk": idDispositivo
     };
 
     // 4. Envia o POST para a API Java (`/api/registros`)
-    fetch('http://localhost:8080/api/registros', {
+    // TESTE COM OUTRA MÁQUINA
+    fetch('http://10.83.139.33:8080/api/registros', {
+    // fetch('http://localhost:8080/api/registros', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

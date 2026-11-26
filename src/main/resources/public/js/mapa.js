@@ -77,7 +77,9 @@ async function carregarTooltip() {
 
 async function carregarDados(tabela) {
     if (tabela == "registros") {
-        const regDados = await fetch("http://localhost:8080/api/registros")
+        // TESTE USANDO OUTRA MÁQUINA
+        // const regDados = await fetch('http://10.83.139.33:8080/api/registros')
+         const regDados = await fetch("http://localhost:8080/api/registros")
         const respDados = await regDados.json()
         return respDados;
     } else if (tabela == "dispositivos") {
