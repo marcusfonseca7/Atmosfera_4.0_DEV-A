@@ -1,4 +1,4 @@
-package org.api.service.json.TrataDataIn;
+package org.api.application.service.json.TrataDataIn;
 
 public enum TypeObject {
     REGISTROS(

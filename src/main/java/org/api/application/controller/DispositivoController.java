@@ -7,7 +7,7 @@ import org.api.entity.dao.DispositivoDAO;
 import org.api.infra.web.Exception.ResourceNotFoundException;
 import org.api.infra.web.ProblemDetails;
 import org.api.infra.web.statusCode.Status;
-import org.api.service.json.TrataJsonOut.TrataJsonOut;
+import org.api.application.service.json.TrataJsonOut.TrataJsonOut;
 
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -15,8 +15,7 @@ import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.List;
 
-import static org.api.service.json.TrataJsonOut.TrataJsonOut.registroConvertToListJson;
-import static org.api.service.json.TrataJsonOut.TrataJsonOut.extrairDispJson;
+import static org.api.application.service.json.TrataJsonOut.TrataJsonOut.extrairDispJson;
 
 public class DispositivoController {
     public static HttpContext dispositivo(HttpServer server, DispositivoDAO dispositivoDAO) {

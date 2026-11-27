@@ -1,9 +1,8 @@
-package org.api.service.json.TrataDataIn;
+package org.api.application.service.json.TrataDataIn;
 
 
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 

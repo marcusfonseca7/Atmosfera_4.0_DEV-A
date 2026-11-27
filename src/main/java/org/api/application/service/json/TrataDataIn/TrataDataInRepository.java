@@ -1,6 +1,4 @@
-package org.api.service.json.TrataDataIn;
-
-import javax.swing.*;
+package org.api.application.service.json.TrataDataIn;
 
 public interface TrataDataInRepository {
     Integer extractInt(String json, String key);

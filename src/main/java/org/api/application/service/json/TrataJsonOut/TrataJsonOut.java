@@ -1,16 +1,16 @@
-package org.api.service.json.TrataJsonOut;
+package org.api.application.service.json.TrataJsonOut;
 
 import org.api.entity.Dispositivo;
 import org.api.entity.Registro;
-import org.api.service.json.TrataDataIn.ExtracJson;
-import org.api.service.json.TrataDataIn.TrataDataIn;
-import org.api.service.json.TrataDataIn.TypeObject;
+import org.api.application.service.json.TrataDataIn.ExtracJson;
+import org.api.application.service.json.TrataDataIn.TrataDataIn;
+import org.api.application.service.json.TrataDataIn.TypeObject;
 
 import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.List;
 
-import static org.api.service.json.TrataDataIn.JsonSimples.extrairString;
+import static org.api.application.service.json.TrataDataIn.JsonSimples.extrairString;
 
 public class TrataJsonOut{
     private static final TrataDataIn trataDataIn = new  TrataDataIn();
@@ -26,10 +26,6 @@ public class TrataJsonOut{
         r.setIdDispositivoFk(trataDataIn.extractDisp(json, "idDispositivoFk"));
 
         Integer intTemp = trataDataIn.extractInt(json, "time_stamp");
-
-        System.out.println(intTemp);
-
-        System.out.println(new Timestamp(intTemp));
 
         r.setTimeStamp(intTemp == null ? Timestamp.from(Instant.now()) : Timestamp.from(Instant.ofEpochSecond(Integer.toUnsignedLong(intTemp))));
         r.setTemperatura(trataDataIn.extracFloat(json, "temperatura"));

@@ -7,14 +7,13 @@ import org.api.entity.dao.RegistroDAO;
 import org.api.infra.web.Exception.ResourceNotFoundException;
 import org.api.infra.web.ProblemDetails;
 import org.api.infra.web.statusCode.Status;
-import org.api.service.json.TrataJsonOut.TrataJsonOut;
+import org.api.application.service.json.TrataJsonOut.TrataJsonOut;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-import static org.api.service.json.TrataJsonOut.TrataJsonOut.registroConvertToListJson;
-import static org.api.service.json.TrataJsonOut.TrataJsonOut.extrairRegistroJson;
+import static org.api.application.service.json.TrataJsonOut.TrataJsonOut.extrairRegistroJson;
 
 public class RegistroController {
     public static HttpContext registro(HttpServer server, RegistroDAO registroDAO) {

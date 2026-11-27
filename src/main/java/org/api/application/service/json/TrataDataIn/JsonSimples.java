@@ -1,6 +1,4 @@
-package org.api.service.json.TrataDataIn;
-
-import org.api.infra.web.Exception.ValidationException;
+package org.api.application.service.json.TrataDataIn;
 
 public final class JsonSimples {
 

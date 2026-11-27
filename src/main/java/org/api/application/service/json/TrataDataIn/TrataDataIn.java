@@ -1,10 +1,8 @@
-package org.api.service.json.TrataDataIn;
+package org.api.application.service.json.TrataDataIn;
 
-import org.api.infra.web.Exception.BadRequestStatusException;
 import org.api.infra.web.Exception.BusinessException;
 import org.api.infra.web.Exception.ValidationException;
 
-import javax.swing.*;
 import java.util.Map;
 
 public final class TrataDataIn implements TrataDataInRepository {
