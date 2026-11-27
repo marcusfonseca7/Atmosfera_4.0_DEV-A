@@ -27,7 +27,11 @@ public class TrataJsonOut{
 
         Integer intTemp = trataDataIn.extractInt(json, "time_stamp");
 
-        r.setTimeStamp(intTemp == null ? Timestamp.from(Instant.now()) : new Timestamp(intTemp));
+        System.out.println(intTemp);
+
+        System.out.println(new Timestamp(intTemp));
+
+        r.setTimeStamp(intTemp == null ? Timestamp.from(Instant.now()) : Timestamp.from(Instant.ofEpochSecond(Integer.toUnsignedLong(intTemp))));
         r.setTemperatura(trataDataIn.extracFloat(json, "temperatura"));
         r.setUmidade(trataDataIn.extracFloat(json, "umidade"));
         r.setPressao(trataDataIn.extracFloat(json, "pressao"));
