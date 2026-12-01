@@ -108,7 +108,7 @@ public class TrataJsonOut{
                     .append(r.getGatewayPaiFk()).append(",")
 
                     .append("\"localizacao\":")
-                    .append(String.format("\"%s\"", r.getLocalizacao())).append(",")
+                    .append(String.format("\"%s\"", r.getLocalizacao()))
 
                     .append("}");
 

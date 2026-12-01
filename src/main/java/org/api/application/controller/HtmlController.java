@@ -15,6 +15,7 @@ public class HtmlController {
         return server.createContext("/", exchange -> {
 
             String path = exchange.getRequestURI().getPath();
+            System.out.println(path);
 
             if (path.equals("/")) {
                 path = "/dashboard.html";
@@ -52,7 +53,7 @@ public class HtmlController {
                     }
                 } else {
                     throw new ResourceNotFoundException(
-                            String.format("Aplicação não encontrou nenhum endpoint '%s'", resourcePath),
+                            String.format("Aplicação não encontrou nenhum endpoint '%s'", path),
                             "página"
                     );
                 }

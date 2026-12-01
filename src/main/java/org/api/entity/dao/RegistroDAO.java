@@ -20,6 +20,7 @@ public class RegistroDAO {
     }
 
     public static void salvar(Registro r) throws IOException {
+        System.out.println("salvando");
         String sql = "INSERT INTO registros (time_stamp, temperatura, umidade, pressao, altitude, " +
                 "luminosidade, velocidade_vento, direcao_vento, intensidade_wifi, id_dispositivo_fk) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
