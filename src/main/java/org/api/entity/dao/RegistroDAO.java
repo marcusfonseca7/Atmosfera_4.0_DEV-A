@@ -8,6 +8,7 @@ import org.api.infra.web.statusCode.Status;
 
 import java.io.IOException;
 import java.sql.*;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,6 +21,7 @@ public class RegistroDAO {
     }
 
     public static void salvar(Registro r) throws IOException {
+        System.out.println("salvando");
         String sql = "INSERT INTO registros (time_stamp, temperatura, umidade, pressao, altitude, " +
                 "luminosidade, velocidade_vento, direcao_vento, intensidade_wifi, id_dispositivo_fk) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
@@ -50,7 +52,7 @@ public class RegistroDAO {
                     null,
                     String.format("{" +
                                     "\n\"idRegistro\": %d," +
-                                    "\n\"timeStamp\": %s," +
+                                    "\n\"timeStamp\": \"%s\"," +
                                     "\n\"temperatura\": %f,"+
                                     "\n\"umidade\": %f,"+
                                     "\n\"pressao\": %f,"+
@@ -58,8 +60,8 @@ public class RegistroDAO {
                                     "\n\"luminosidade\": %f,"+
                                     "\n\"velocidadeVento\": %f,"+
                                     "\n\"direcaoVento\": %d," +
-                                    "\n\"intesidadeWifi\": %d," +
-                                    "\n\"idDispositivoFk\": %d," +
+                                    "\n\"intensidadeWifi\": %d," +
+                                    "\n\"idDispositivoFk\": %d" +
                                     "}",
                     lastId(), r.getTimeStamp().toString(), r.getTemperatura(),
                     r.getUmidade(), r.getPressao(), r.getAltitude(), r.getLuminosidade(),
@@ -87,7 +89,11 @@ public class RegistroDAO {
             while (rs.next()) {
                 Registro r = new Registro();
                 r.setIdRegistro(rs.getLong("id_registro"));
-                r.setTimeStamp(new Timestamp(Integer.parseInt(rs.getString("time_stamp"))));
+
+                int intTemp = Integer.parseInt(rs.getString("time_stamp"));
+                //System.out.println(Timestamp.from(Instant.ofEpochSecond(Integer.toUnsignedLong(intTemp))));
+
+                r.setTimeStamp(Timestamp.from(Instant.ofEpochSecond(Integer.toUnsignedLong(intTemp))));
                 r.setTemperatura(rs.getFloat("temperatura"));
                 r.setUmidade(rs.getFloat("umidade"));
                 r.setPressao(rs.getFloat("pressao"));

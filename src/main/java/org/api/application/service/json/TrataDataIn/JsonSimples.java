@@ -1,6 +1,4 @@
-package org.api.service.json.TrataDataIn;
-
-import org.api.infra.web.Exception.ValidationException;
+package org.api.application.service.json.TrataDataIn;
 
 public final class JsonSimples {
 
@@ -74,7 +72,7 @@ public final class JsonSimples {
             return Integer.parseInt(extrairValor(json, chave));
         }
         catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("dispositivo é obrigatório.");
+            throw new IllegalArgumentException("Dispositivo é obrigatório.");
         }
     }
 

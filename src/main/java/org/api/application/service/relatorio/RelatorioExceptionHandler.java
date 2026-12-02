@@ -1,7 +1,6 @@
-package org.api.service.relatorio;
+package org.api.application.service.relatorio;
 
 import com.sun.net.httpserver.HttpExchange;
-import jakarta.servlet.ServletOutputStream;
 import org.api.entity.dao.RelatorioService;
 import org.api.infra.web.ProblemDetails;
 import org.api.infra.web.statusCode.Status;
@@ -10,7 +9,6 @@ import java.io.IOException;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
-import java.util.Optional;
 
 public final class RelatorioExceptionHandler {
 

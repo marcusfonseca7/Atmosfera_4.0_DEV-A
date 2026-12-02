@@ -30,7 +30,7 @@ public class GlobalExceptionHadler extends Filter {
                 ProblemDetails.buildProblem(exchange, Status.UNPROCESSABLE_ENTITY, "Violação da regra de negócio", String.format("Valor '%s' não condiz com o necessaŕio do tipo '%s'", ((BusinessException) cause).getValue(), ((BusinessException) cause).getType()), null);
             }
             else if (cause instanceof IllegalArgumentException) {
-                ProblemDetails.buildProblem(exchange, Status.BAD_REQUEST, "Dados de envio inválidos", ((IllegalArgumentException) cause).getMessage(), null);
+                ProblemDetails.buildProblem(exchange, Status.BAD_REQUEST, "Dados de envio inválidos.", ((IllegalArgumentException) cause).getMessage(), null);
             }
             else if (cause instanceof BadRequestStatusException) {
                 ProblemDetails.buildProblem(exchange, Status.BAD_REQUEST, "Dados de envio inválidos", "O request não pode ser interpretado.", null);

@@ -58,7 +58,7 @@ public class DispositivoDAO {
     }
 
     public static List<Dispositivo> getDispostivos() throws SQLException, IOException {
-        String sql = "SELECT * FROM dispositivos";
+        String sql = "SELECT * FROM dispositivos LIMIT 7";
             List<Dispositivo> dispositivos = new ArrayList<>();
 
         try(Connection conn = Conexao.getConexao();

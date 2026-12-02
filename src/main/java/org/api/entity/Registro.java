@@ -65,4 +65,6 @@ public class Registro {
 
     public Integer getIdDispositivoFk() { return idDispositivoFk; }
     public void setIdDispositivoFk(Integer idDispositivoFk) { this.idDispositivoFk = idDispositivoFk; }
+
+
 }
