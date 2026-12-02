@@ -21,14 +21,21 @@ public class RegistroController {
             exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
             exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
             exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
-            exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
 
+            if ("OPTIONS".equalsIgnoreCase(exchange.getRequestMethod())) {
+                exchange.sendResponseHeaders(204, -1);
+                exchange.close();
+                return;
+            }
+
+            exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
 
             String path = exchange.getHttpContext().getPath();
             String requestPath = exchange.getRequestURI().getPath();
 
-            if (!requestPath.equals(path))
+            if (!requestPath.equals(path)) {
                 throw new ResourceNotFoundException("O caminho não foi encontrado na api", "path");
+            }
 
             if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {
 
@@ -43,10 +50,15 @@ public class RegistroController {
 
                 List<Registro> lista = RegistroDAO.listarUltimos();
                 String json = TrataJsonOut.registroConvertToListJson(lista);
+                System.out.println(json);
 
                 ProblemDetails.buildProblem(exchange, Status.OK, null, json, null);
+
             } else {
-                throw new ResourceNotFoundException(String.format("Aplicação não encontrou nenhum endpoint '%s'", exchange.getRequestMethod()), "endpoint");
+                throw new ResourceNotFoundException(
+                        String.format("Aplicação não encontrou nenhum endpoint '%s'", exchange.getRequestMethod()),
+                        "endpoint"
+                );
             }
         });
     }

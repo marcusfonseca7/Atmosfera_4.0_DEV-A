@@ -50,31 +50,30 @@ public class TrataJsonOut{
 
             Registro r = lista.get(i);
 
-            sb.append("{")
-                    .append("\"idRegistro\":")
-                    .append(r.getIdRegistro()).append(",")
+            String element = String.format(
+                    """
+                    {
+                        "idRegistro": %d,
+                        "timeStamp": "%s",
+                        "temperatura": %.2f,
+                        "umidade": %.2f,
+                        "pressao": %.2f,
+                        "altitude": %.2f,
+                        "luminosidade": %.2f,
+                        "velocidadeVento": %.2f,
+                        "direcaoVento": %d,
+                        "intensidadeWifi": %d,
+                        "idDispositivoFk": %d
+                    }      
+                    """,
+                    r.getIdRegistro(), r.getTimeStamp(), r.getTemperatura(), r.getUmidade(),
+                    r.getPressao(), r.getAltitude(), r.getLuminosidade(), r.getVelocidadeVento(),
+                    r.getDirecaoVento(), r.getIntensidadeWifi(), r.getIdDispositivoFk()
+            );
 
-                    .append("\"idDispositivoFk\":")
-                    .append(r.getIdDispositivoFk()).append(",")
+            //System.out.println(element);
 
-                    .append("\"temperatura\":")
-                    .append(r.getTemperatura()).append(",")
-
-                    .append("\"umidade\":")
-                    .append(r.getUmidade()).append(",")
-
-                    .append("\"pressao\":")
-                    .append(r.getPressao()).append(",")
-
-                    .append("\"intensidadeWifi\":")
-                    .append(r.getIntensidadeWifi()).append(",")
-
-                    .append("\"timeStamp\":")
-                    .append(r.getTimeStamp() != null
-                            ? r.getTimeStamp().getTime()
-                            : System.currentTimeMillis())
-
-                    .append("}");
+            sb.append(element);
 
             if (i < lista.size() - 1) {
                 sb.append(",");
@@ -82,6 +81,8 @@ public class TrataJsonOut{
         }
 
         sb.append("]");
+
+        System.out.println(sb);
         return sb.toString();
     }
 

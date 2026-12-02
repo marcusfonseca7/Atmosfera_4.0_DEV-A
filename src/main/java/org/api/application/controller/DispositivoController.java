@@ -60,7 +60,7 @@ public class DispositivoController {
         });
     }
     public static HttpContext localizacao(HttpServer server) {
-        return server.createContext("/api/localizacao", exchange -> {
+        return server.createContext("/api/dispositivos", exchange -> {
             exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
             exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
             exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
