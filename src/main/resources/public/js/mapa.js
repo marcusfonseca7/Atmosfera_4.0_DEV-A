@@ -38,13 +38,13 @@ async function carregarTooltip() {
             carregarDados("dispositivos")
         ])
 
-        if(!regDados || !dispDados) return;
+        if (!Array.isArray(regDados) || !Array.isArray(dispDados)) return;
 
         tooltip.forEach(t => {
             const idPino = t.dataset.dispositivoId
 
             const disp = dispDados.find(
-                d => String(d.id_dispositivo) === String(idPino)
+                d => String(d.idDispositivo) === String(idPino)
             )
 
             const regPino = regDados.filter(
@@ -54,50 +54,63 @@ async function carregarTooltip() {
             if (regPino.length > 0) {
                 const regRecente = regPino[regPino.length - 1]
 
+                console.log(regRecente)
+
                 t.innerHTML = `
-                        <p>Nome: ${disp.nome_dispositivo}</p>
-                        <p>Temperatura: ${regPino.temperatura}</p>
-                        <p>Umidade: ${regPino.umidade}</p>
-                        <p>Pressão: ${regPino.pressao}</p>
-                        <p>Altitude: ${regPino.altitude}</p>
-                        <p>Luminosidade: ${regPino.luminosidade}</p>
-                        <p>Velocidade do vento: ${regPino.velocidadeVento}</p>
-                        <p>Direção do vento: ${regPino.direcaoVento}</p>
-                        <p>Intensidade do Wifi: ${regPino.intensidadeWifi}</p>
+                        <p><b>Nome:</b> ${disp.nome}</p>
+                        <p><b>Temperatura:</b> ${regRecente.temperatura}</p>
+                        <p><b>Umidade:</b> ${regRecente.umidade}</p>
+                        <p><b>Pressão:</b> ${regRecente.pressao}</p>
+                        <p><b>Altitude:</b> ${regRecente.altitude}</p>
+                        <p><b>Luminosidade:</b> ${regRecente.luminosidade}</p>
+                        <p><b>Velocidade do vento:</b> ${regRecente.velocidadeVento}</p>
+                        <p><b>Direção do vento:</b> ${regRecente.direcaoVento}</p>
+                        <p><b>Intensidade do Wifi:</b> ${regRecente.intensidadeWifi}</p>
                     `
             } else {
                 console.warn("Sem dados recentes.")
-                tooltip.innerHTML = "Sem dados recentes..."
+                t.innerHTML = "Sem dados recentes..."
             }
-        })  
+        })
     } catch (error) {
         console.error("Erro ao requisitar dados: " + error)
     }
 }
 
 async function carregarDados(tabela) {
-    if (tabela == "registros") {
-        // TESTE USANDO OUTRA MÁQUINA
-        // const regDados = await fetch('http://10.83.139.33:8080/api/registros')
-         const regDados = await fetch("http://localhost:8080/api/registros")
-        const respDados = await regDados.json()
-        return respDados;
-    } else if (tabela == "dispositivos") {
-        const dispDados = await fetch("http://localhost:8080/api/dispositivo")
-        const respDados = await dispDados.json()
-        return respDados;
-    } else {
-        console.error("Requisição não reconhecida.")
-        return null;
+    switch (tabela) {
+        case "registros":
+            // TESTE USANDO OUTRA MÁQUINA
+            let regDados = await fetch('http://10.83.138.31:8080/api/registros')
+            // const regDados = await fetch("http://localhost:8080/api/registros")
+            let respReg = await regDados.json()
+            // console.log(respReg)
+            return respReg;
+            break;
+
+        case "dispositivos":
+            // TESTE USANDO OUTRA MÁQUINA
+            let dispDados = await fetch('http://10.83.138.31:8080/api/dispositivos')
+            // const dispDados = await fetch("http://localhost:8080/api/dispositivos")
+            let respDisp = await dispDados.json()
+            console.log(respDisp)
+            return respDisp;
+            break;
+
+        default:
+            console.error("Requisição não reconhecida.")
+            return null;
+            break;
     }
 }
 
 // ==========================================================================
 // 3. INICIALIZAÇÃO AUTOMÁTICA
 // ==========================================================================
-window.onload = () => {
-    carregarTooltip();
+async function atualizar() {
+    await carregarTooltip()
 
-    // Atualiza a cada 3 segundos em tempo real
-    setInterval(carregarTooltip, 3000);
-};
+    setTimeout(carregarTooltip, 3000)
+}
+
+window.addEventListener("load", atualizar)

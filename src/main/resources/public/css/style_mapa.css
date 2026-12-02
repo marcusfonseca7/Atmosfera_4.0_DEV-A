@@ -76,34 +76,14 @@
                 animation: pulse 1.2s infinite;
             }
 
-            /* .tooltip {
-                position: absolute;
-                top: -50px;
-                left: -100px;
-                z-index: 4;
-
-                width: max-content;
-                height: 100px;
-                padding: 10px;
-
-                opacity: 1;
-
-                transform: translateY(-10px);   
-            
-                border-radius: 10px 10px 0 10px;
-                background-color: aqua;
-                transition: 0.3s ease;
-            } */
-
             .tooltip {
                 position: absolute;
-                top: -10px;
-                left: -180%;
+                bottom: 50%;
+                right: 100%;
                 z-index: 4;
 
-                width: max-content;
+                width: 350px;
                 height: auto;
-                padding: 12px 18px;
 
                 display: block;
                 opacity: 0;
@@ -115,7 +95,26 @@
                 border-radius: 16px 16px 0 16px;
                 filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.2));
 
-                &::after {
+                .dados-tooltip {
+                    width: 100%;
+
+                    padding: 10px;
+                    background: linear-gradient(to right, var(--bg-card-start), var(--bg-card-end));
+                    border-radius: inherit;
+
+                    p {
+                        padding-left: 2px;
+                        border-bottom: 1px solid var(--text-sub);
+                        color: var(--text-main);
+
+                        b {
+                            color: var(--text-title) !important;
+                        }
+                    }
+                }
+
+                /* Rabinho do tooltip */
+                /* &::after {
                     content: "";
                     position: absolute;
                     bottom: 0;
@@ -125,7 +124,7 @@
 
                     background-color: inherit;
                     clip-path: path("M 0 0 Q 2 14 18 18 L 0 18 Z");
-                }
+                } */
             }
 
             .pin {

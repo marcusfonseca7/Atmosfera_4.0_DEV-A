@@ -41,7 +41,7 @@ function enviarLeitura() {
 
     // 4. Envia o POST para a API Java (`/api/registros`)
     // TESTE COM OUTRA MÁQUINA
-    fetch('http://10.83.139.33:8080/api/registros', {
+    fetch('http://10.83.138.31:8080/api/registros', {
     // fetch('http://localhost:8080/api/registros', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

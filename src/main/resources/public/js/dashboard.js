@@ -189,7 +189,7 @@ function inicializarGraficos() {
 // ==========================================================================
 function carregarRegistros() {
     // TESTE USANDO OUTRA MÁQUINA
-    fetch('http://10.83.139.33:8080/api/registros')
+    fetch('http://10.83.138.31:8080/api/registros')
         // fetch('http://localhost:8080/api/registros')
         .then(res => res.json())
         .then(data => {
