@@ -24,52 +24,72 @@ pins.forEach((pin) => {
     });
 });
 
-async function carregarTooltip() {
-    const tooltip = document.querySelectorAll(".dados-tooltip")
+// Campos monitorados: se algum vier vazio no último registro, o tooltip indica a falha
+const CAMPOS_MONITORADOS = [
+    { chave: 'temperatura', nome: 'temperatura', rotulo: 'Temperatura', unidade: '°C' },
+    { chave: 'umidade', nome: 'umidade', rotulo: 'Umidade', unidade: '%' },
+    { chave: 'pressao', nome: 'pressão', rotulo: 'Pressão', unidade: 'hPa' },
+    { chave: 'intensidadeWifi', nome: 'Wi-Fi', rotulo: 'Wi-Fi', unidade: 'dBm' }
+];
 
-    if (!tooltip || tooltip.length === 0) {
+function montarTooltip(id, registro) {
+    // Sem nenhum registro: dispositivo offline
+    if (!registro) {
+        return `
+            <p class="tt-titulo">Dispositivo ${id} <span class="tt-status">(Offline)</span></p>
+            <p class="tt-info">Sem dados recentes</p>
+        `;
+    }
+
+    const falhas = CAMPOS_MONITORADOS
+        .filter(campo => registro[campo.chave] === null || registro[campo.chave] === undefined)
+        .map(campo => campo.nome);
+
+    if (falhas.length > 0) {
+        return `
+            <p class="tt-titulo">Dispositivo ${id} <span class="tt-status">(Ativo)</span></p>
+            <p class="tt-erro">Falha no envio de dado de ${falhas.join(', ')}</p>
+        `;
+    }
+
+    const leituras = CAMPOS_MONITORADOS
+        .map(campo => `<p class="tt-info">${campo.rotulo}: ${registro[campo.chave]} ${campo.unidade}</p>`)
+        .join('');
+
+    return `
+        <p class="tt-titulo">Dispositivo ${id} <span class="tt-status">(Ativo)</span></p>
+        ${leituras}
+    `;
+}
+
+async function carregarTooltip() {
+    const tooltips = document.querySelectorAll(".dados-tooltip")
+
+    if (!tooltips || tooltips.length === 0) {
         console.error("Tooltips não localizados");
         return;
     }
 
     try {
-        const [regDados, dispDados] = await Promise.all([
-            carregarDados("registros"),
-            carregarDados("dispositivos")
-        ])
+        const regDados = await carregarDados("registros")
 
-        if(!regDados || !dispDados) return;
+        if (!regDados) return;
 
-        tooltip.forEach(t => {
+        tooltips.forEach(t => {
             const idPino = t.dataset.dispositivoId
-
-            const disp = dispDados.find(
-                d => String(d.id_dispositivo) === String(idPino)
-            )
 
             const regPino = regDados.filter(
                 reg => String(reg.idDispositivoFk) === String(idPino)
             )
 
-            if (regPino.length > 0) {
-                const regRecente = regPino[regPino.length - 1]
+            // Registro mais recente do dispositivo (maior timeStamp)
+            const regRecente = regPino.reduce(
+                (maisNovo, reg) => (!maisNovo || reg.timeStamp > maisNovo.timeStamp) ? reg : maisNovo,
+                null
+            )
 
-                t.innerHTML = `
-                        <p>Nome: ${disp.nome_dispositivo}</p>
-                        <p>Temperatura: ${regPino.temperatura}</p>
-                        <p>Umidade: ${regPino.umidade}</p>
-                        <p>Pressão: ${regPino.pressao}</p>
-                        <p>Altitude: ${regPino.altitude}</p>
-                        <p>Luminosidade: ${regPino.luminosidade}</p>
-                        <p>Velocidade do vento: ${regPino.velocidadeVento}</p>
-                        <p>Direção do vento: ${regPino.direcaoVento}</p>
-                        <p>Intensidade do Wifi: ${regPino.intensidadeWifi}</p>
-                    `
-            } else {
-                console.warn("Sem dados recentes.")
-                tooltip.innerHTML = "Sem dados recentes..."
-            }
-        })  
+            t.innerHTML = montarTooltip(idPino, regRecente)
+        })
     } catch (error) {
         console.error("Erro ao requisitar dados: " + error)
     }

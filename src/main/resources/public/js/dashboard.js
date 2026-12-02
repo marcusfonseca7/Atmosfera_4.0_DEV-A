@@ -1,6 +1,14 @@
 let chartLinhas = null;
 let chartWifi = null;
 
+// Valores de exemplo exibidos até a API responder (mesmos valores do layout de referência)
+const AMOSTRA = {
+    tempos: ['', '', '', '', '', '', '', '', '', '', '', ''],
+    umidade: [0.45, 0.52, 0.78, 1.1, 1.45, 1.68, 1.82, 1.79, 1.55, 1.2, 0.9, 0.63],
+    temperatura: [0.97, 0.99, 1.07, 1.15, 1.28, 1.4, 1.52, 1.52, 1.45, 1.3, 1.12, 1.01],
+    wifiDbm: -55
+};
+
 // ==========================================================================
 // PLUGIN: desenha o gauge Wi-Fi (degradê, pontas arredondadas e textos)
 // ==========================================================================
@@ -100,11 +108,25 @@ function inicializarGraficos() {
 
     // 2. Leitura das variáveis CSS
     const colorTemp = bodyStyle.getPropertyValue('--chart-temp-color').trim();
-    const colorTempBg = bodyStyle.getPropertyValue('--chart-temp-bg').trim();
-    const colorUmid = bodyStyle.getPropertyValue('--text-card2').trim();
-    const colorBorderTable = bodyStyle.getPropertyValue('--border-table').trim();
+    const colorTempEnd = bodyStyle.getPropertyValue('--chart-temp-color-end').trim() || colorTemp;
+    const colorUmid = bodyStyle.getPropertyValue('--chart-umid-color').trim();
+    const colorGrid = bodyStyle.getPropertyValue('--chart-grid').trim();
+    const colorTick = bodyStyle.getPropertyValue('--chart-tick').trim();
     const colorTextMain = bodyStyle.getPropertyValue('--text-main').trim();
     const colorWifiBg = bodyStyle.getPropertyValue('--wifi-bg-color').trim();
+    const colorWifiText = bodyStyle.getPropertyValue('--text-header').trim();
+    const colorLegend = bodyStyle.getPropertyValue('--title-graphic').trim() || colorTextMain;
+
+    // Linha de temperatura: degradê horizontal (laranja → vermelho no tema escuro)
+    const temperaturaGradiente = (context) => {
+        const { chart } = context;
+        const { ctx, chartArea } = chart;
+        if (!chartArea) return colorTemp;
+        const grad = ctx.createLinearGradient(chartArea.left, 0, chartArea.right, 0);
+        grad.addColorStop(0, colorTemp);
+        grad.addColorStop(1, colorTempEnd);
+        return grad;
+    };
 
     // --- Gráfico de Linhas (Temperatura e Umidade) ---
     const ctxLinhas = document.getElementById('chartLinhas');
@@ -112,35 +134,62 @@ function inicializarGraficos() {
         chartLinhas = new Chart(ctxLinhas.getContext('2d'), {
             type: 'line',
             data: {
-                labels: [], // Horários das leituras
+                labels: AMOSTRA.tempos, // Horários das leituras
                 datasets: [
                     {
-                        label: 'Temperatura (°C)',
-                        data: [],
-                        borderColor: colorTemp,
-                        backgroundColor: colorTempBg,
-                        tension: 0.3,
-                        fill: true
+                        label: 'Umidade',
+                        data: AMOSTRA.umidade,
+                        borderColor: colorUmid,
+                        backgroundColor: colorUmid,
+                        borderWidth: 4,
+                        pointRadius: 0,
+                        pointHoverRadius: 5,
+                        tension: 0.35,
+                        fill: false
                     },
                     {
-                        label: 'Umidade (%)',
-                        data: [],
-                        borderColor: colorUmid,
-                        backgroundColor: colorUmid + '33',
-                        tension: 0.3,
-                        fill: true
+                        label: 'Temperatura',
+                        data: AMOSTRA.temperatura,
+                        borderColor: temperaturaGradiente,
+                        backgroundColor: colorTemp,
+                        borderWidth: 4,
+                        pointRadius: 0,
+                        pointHoverRadius: 5,
+                        tension: 0.35,
+                        fill: false
                     }
                 ]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
                 scales: {
-                    x: { ticks: { color: colorUmid }, grid: { color: colorBorderTable } },
-                    y: { ticks: { color: colorUmid }, grid: { color: colorBorderTable } }
+                    x: {
+                        ticks: { display: false },
+                        grid: { display: false },
+                        border: { color: colorGrid }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: colorTick, padding: 12, maxTicksLimit: 5 },
+                        grid: { color: colorGrid, lineWidth: 1 },
+                        border: { display: false }
+                    }
                 },
                 plugins: {
-                    legend: { labels: { color: colorTextMain } }
+                    legend: {
+                        position: 'top',
+                        align: 'center',
+                        labels: {
+                            color: colorLegend,
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                            boxWidth: 8,
+                            boxHeight: 8,
+                            padding: 22
+                        }
+                    }
                 }
             }
         });
@@ -154,7 +203,7 @@ function inicializarGraficos() {
             data: {
                 labels: ['Sinal', 'Restante'],
                 datasets: [{
-                    data: [0, 100],
+                    data: [70, 30],
                     backgroundColor: ['transparent', 'transparent'], // o plugin desenha
                     borderWidth: 0
                 }]
@@ -172,7 +221,7 @@ function inicializarGraficos() {
                     // CORREÇÃO: as opções do plugin ficam aqui dentro de "plugins"
                     wifiGauge: {
                         trackColor: colorWifiBg || '#c5ccd9',
-                        textColor: colorTextMain || '#4a4a55',
+                        textColor: colorWifiText || '#4a4a55',
                         colorStart: '#ffb074',
                         colorEnd: '#ff2a1f'
                     }
@@ -180,7 +229,7 @@ function inicializarGraficos() {
             },
             plugins: [wifiGaugePlugin]
         });
-        chartWifi.wifiDbm = null;
+        chartWifi.wifiDbm = AMOSTRA.wifiDbm;
     }
 }
 
@@ -202,31 +251,37 @@ function carregarRegistros() {
             if (lblTemp) lblTemp.innerText = `${ultimo.temperatura} °C`;
 
             const lblUmid = document.getElementById('lblUmid');
-            if (lblUmid) lblUmid.innerText = `${ultimo.umidade} %`;
+            if (lblUmid) lblUmid.innerText = `${ultimo.umidade}%`;
 
             const lblPressao = document.getElementById('lblPressao');
             if (lblPressao) lblPressao.innerText = `${ultimo.pressao} hPa`;
 
             // --- B. Preenche a Tabela de Logs (LIMITADO AOS 7 ÚLTIMOS REGISTROS) ---
-            const tbody = document.getElementById('tabelaRegistros');
-            if (tbody) {
-                tbody.innerHTML = '';
+            const tabela = document.getElementById('tabelaRegistros');
+            if (tabela) {
+                tabela.innerHTML = '';
 
                 // O .slice(0, 7) filtra apenas os 7 primeiros/mais recentes itens
                 data.slice(0, 7).forEach(reg => {
-                    const tr = document.createElement('tr');
-                    const horaFormatada = new Date(reg.timeStamp).toLocaleString('sv-SE', {timeZone: 'America/Sao_Paulo'});
+                    const linha = document.createElement('div');
+                    linha.className = 'line';
 
-                    tr.innerHTML = `
-                        <td>${reg.idRegistro}</td>
-                        <td>${reg.idDispositivoFk}</td>
-                        <td>${horaFormatada}</td>
-                        <td>${reg.temperatura} °C</td>
-                        <td>${reg.umidade} %</td>
-                        <td>${reg.pressao} hPa</td>
-                        <td>${reg.intensidadeWifi} dBm</td>
+                    const dataHora = new Date(reg.timeStamp).toLocaleString('pt-BR', {
+                        timeZone: 'America/Sao_Paulo',
+                        day: '2-digit', month: '2-digit', year: 'numeric',
+                        hour: '2-digit', minute: '2-digit', hour12: false
+                    }).replace(',', '');
+
+                    linha.innerHTML = `
+                        <p class="cell">${reg.idRegistro}</p>
+                        <p class="cell">${reg.idDispositivoFk}</p>
+                        <p class="cell">${dataHora}</p>
+                        <p class="cell">${reg.temperatura} °C</p>
+                        <p class="cell">${reg.umidade}%</p>
+                        <p class="cell">${reg.pressao} hPa</p>
+                        <p class="cell">${reg.intensidadeWifi} dBm</p>
                     `;
-                    tbody.appendChild(tr);
+                    tabela.appendChild(linha);
                 });
             }
 
@@ -244,8 +299,8 @@ function carregarRegistros() {
 
             if (chartLinhas) {
                 chartLinhas.data.labels = tempos;
-                chartLinhas.data.datasets[0].data = temps;
-                chartLinhas.data.datasets[1].data = umids;
+                chartLinhas.data.datasets[0].data = umids;   // Umidade
+                chartLinhas.data.datasets[1].data = temps;   // Temperatura
                 chartLinhas.update();
             }
 

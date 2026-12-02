@@ -2,6 +2,12 @@
 
 /* Tema Claro (Padrão) */
 :root {
+    /* Tipografia e layout */
+    --font-body: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-title: 'Poppins', 'Inter', 'Segoe UI', sans-serif;
+    --sb-closed-width: 108px;
+    --sb-opened-width: 300px;
+
     /* Fundo e Containers */
     --bg-body: #FFF;
     --bg-header: #FFF;
@@ -19,6 +25,9 @@
     --bg-graphic: #DEE5ED;
     --bg-table-cell: #587E9D;
     --bg-table-item: #DEE5ED;
+    --bg-disp-start: #FDFDFD;
+    --bg-disp-end: #E0E7EE;
+    --bg-tooltip: #FBF7F3;
 
     /* Textos */
     --text-header: #4A4A4A;
@@ -38,16 +47,18 @@
     --text-input: #0f172a;
     --text-header-table: #1e293b;
     --text-painel: #1e293b;
-    --text-device-title: #5F5F5F;
     --text-chart: #636363;
     --text-table-header: #fff;
-    --text-device-title: var(--text-title);
+    --text-table-item: #4E4E4E;
+    --text-device-title: #5F5F5F;
     --text-device-ativo: #287C3A;
     --text-device-falha: #C61414;
     --text-device-offline: #5F5F5F;
 
     /* Bordas */
     --border-card: #fff;
+    --border-disp-card: #fff;
+    --border-cell: #fff;
     --border-input: #94a3b8;
     --border-table: #e2e8f0;
     --border-disp-ativo: #8FE6A6;
@@ -67,11 +78,19 @@
 
     /* Gráfico Wifi */
     --wifi-signal-color: #2d725b;
-    --wifi-bg-color: #c9c9c9;
+    --wifi-bg-color: #C6CBDB;
     --wifi-sub: #2d725b;
 
-    --chart-temp-color: #d97706;
-    --chart-temp-bg: rgba(230, 81, 0, 0.2);
+    --chart-temp-color: #F58A6B;
+    --chart-temp-color-end: #F58A6B;
+    --chart-temp-bg: rgba(245, 138, 107, 0.2);
+    --chart-umid-color: #14B1F0;
+    --chart-grid: #C3CCD8;
+    --chart-tick: #6B6B6B;
+
+    /* Relatórios */
+    --bg-relatorio-card: #E0E0E0;
+    --text-relatorio: #000;
 }
 
 /* Tema Escuro */
@@ -81,29 +100,32 @@ body.dark-mode {
     --bg-header: #1E1F21;
     --bg-card-start: #0B1117;
     --bg-card-end: #22272D;
-    --bg-card-1: linear-gradient(215deg, #FFF6ED, #FF8E6C);
-    --bg-card-2: linear-gradient(215deg, #EFF4FF, #AADCF2);
-    --bg-card-3: linear-gradient(215deg, #A6D4FF, #2F92E3);
-    --bg-card-4: linear-gradient(215deg, #F6FFF8, #BAFFF9);
+    --bg-card-1: linear-gradient(225deg, #7B8892 0%, #22425B 45%, #0C304E 100%);
+    --bg-card-2: linear-gradient(225deg, #7B8892 0%, #22425B 45%, #0C304E 100%);
+    --bg-card-3: linear-gradient(225deg, #7B8892 0%, #22425B 45%, #0C304E 100%);
+    --bg-card-4: linear-gradient(225deg, #7B8892 0%, #22425B 45%, #0C304E 100%);
+    --bg-disp-start: #161C22;
+    --bg-disp-end: #20252B;
+    --bg-tooltip: #22272D;
     --bg-painel: #122e48;
     --bg-input: #bce0f3;
     --bg-box: #1a3a5c;
     --bg-table: #112840;
     --bg-table-header: #1e4976;
     --bg-graphic: #002747;
-    --bg-table-cell: #394C5C;
-    --bg-table-item: #CECECE;
+    --bg-table-cell: #40546B;
+    --bg-table-item: #002747;
 
     /* Textos */
     --text-header: #fff;
-    --text-card1: #000000;
-    --text-card2: #000000;
-    --text-card3: #000000;
-    --text-card4: #000000;
-    --title-card1: #000000;
-    --title-card2: #000000;
-    --title-card3: #000000;
-    --title-card4: #000000;
+    --text-card1: #FFFFFF;
+    --text-card2: #FFFFFF;
+    --text-card3: #FFFFFF;
+    --text-card4: #FFFFFF;
+    --title-card1: #FFFFFF;
+    --title-card2: #FFFFFF;
+    --title-card3: #FFFFFF;
+    --title-card4: #FFFFFF;
     --title-graphic: #fff;
     --text-main: #fff;
     --text-title: #a8ccdf;
@@ -111,13 +133,22 @@ body.dark-mode {
     --text-input: #102133;
     --text-header-table: #a8ccdf;
     --text-painel: #d0e8f5;
-    --text-device-title: var(--text-title);
     --text-device-ativo: #71FF90;
     --text-device-falha: #FF9393;
     --text-device-offline: #FFF;
+    --text-device-title: #FFF;
+    --text-table-item: #FFFFFF;
+    --text-chart: #FFFFFF;
 
     /* Bordas */
-    --border-card: #999999;
+    --border-card: #4672A4;
+    --border-disp-card: #38495B;
+    --border-cell: #4672A4;
+    --border-disp-ativo: #8FE6A6;
+    --border-disp-falha: #FFB892;
+    --border-disp-offline: #F2F2F2;
+    --border-shadow: 0 0 25px 0 rgba(25, 47, 102, 0.45);
+    --shadow: 0 0 25px 0 rgba(25, 47, 102, 0.45);
     --border-input: #85abc0;
     --border-table: #1e4976;
     --border-graphic: #4773A6;
@@ -132,9 +163,17 @@ body.dark-mode {
 
     /* Gráfico Wifi */
     --wifi-signal-color: #059669;
-    --wifi-bg-color: #112840;
+    --wifi-bg-color: #3C5574;
     --wifi-sub: #a4e4cf;
 
-    --chart-temp-color: #f59e0b;
-    --chart-temp-bg: rgba(245, 158, 11, 0.25);
+    --chart-temp-color: #FFA070;
+    --chart-temp-color-end: #FF1A1A;
+    --chart-temp-bg: rgba(255, 90, 40, 0.2);
+    --chart-umid-color: #14B1F0;
+    --chart-grid: rgba(255, 255, 255, 0.4);
+    --chart-tick: #8FA3B8;
+
+    /* Relatórios */
+    --bg-relatorio-card: #002747;
+    --text-relatorio: #FFF;
 }

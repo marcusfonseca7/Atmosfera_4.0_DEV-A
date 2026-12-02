@@ -14,7 +14,7 @@ if (header) {
             break;
 
         case "mapa":
-            headerTitle = "Plano de Conectividade";
+            headerTitle = "Planta de Conectividade";
             break;
 
         case "relatorios":

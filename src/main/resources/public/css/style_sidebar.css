@@ -1,23 +1,23 @@
-﻿/* Light mode */
 :root {
-    --sb-bg-start: #A00202;
-    --sb-bg-end: #ca3203;
+    --sb-bg-base: #A00101;
+    --sb-bg-glow: rgba(214, 68, 28, 0.75);
     --sb-title: #630000;
     --sb-text: #ffffff;
     --sb-line: #D87171;
-    --sb-hover: #DB7677;
+    --sb-hover: rgba(255, 255, 255, 0.18);
+    --sb-active: #DB7677;
+    --sb-shadow: rgba(25, 47, 102, 0.25);
 }
 
-
-/* Light mode */
 body.dark-mode {
-    --sb-bg-start: #0d3049;
-    --sb-bg-end: #1E1F21;
-    --sb-title: #587589;
+    --sb-bg-base: #1E1F21;
+    --sb-bg-glow: rgba(63, 98, 128, 0.55);
+    --sb-title: #FFFFFF;
     --sb-text: #ffffff;
     --sb-line: #587589;
-    --sb-hover: #3F5668;
-    --sb-shadow: rgba(25, 47, 102, 0.250);
+    --sb-hover: rgba(255, 255, 255, 0.08);
+    --sb-active: #3F5668;
+    --sb-shadow: rgba(0, 0, 0, 0.45);
 }
 
 .sidebar {
@@ -29,25 +29,27 @@ body.dark-mode {
     top: 0;
     left: 0;
     height: 100dvh;
-    width: 300px;
+    width: var(--sb-opened-width);
     border-radius: 0 60px 0 0;
-    background: linear-gradient(230deg, var(--sb-bg-start), var(--sb-bg-end));
+    background:
+        radial-gradient(ellipse 90% 28% at 100% 0%, var(--sb-bg-glow), transparent 100%),
+        var(--sb-bg-base);
 
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     padding: 30px 0;
 
-    box-shadow: 0px 0px 50px 50px var(--sb-shadow);
-    opacity: 0.95;
+    box-shadow: 10px 0 40px 0 var(--sb-shadow);
     overflow: hidden;
-    transition: width var(--sidebar-speed) var(--sidebar-ease), opacity 0.3s ease;
+    transition: width var(--sidebar-speed) var(--sidebar-ease), background-color 0.3s ease;
 
     .sidebar-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 10px 30px;
+        padding: 10px 34px;
+        margin-bottom: 18px;
 
         a {
             text-decoration: none;
@@ -55,6 +57,7 @@ body.dark-mode {
 
             h1 {
                 color: var(--sb-title);
+                font-family: var(--font-title);
                 font-size: 26px;
                 font-weight: 700;
                 white-space: nowrap;
@@ -67,14 +70,15 @@ body.dark-mode {
             }
         }
 
+        /* Ícone de recolher/expandir: segue a cor do tema (vermelho escuro / branco) */
         img {
             width: 40px;
+            height: 40px;
             flex-shrink: 0;
             cursor: pointer;
             transform: rotate(0deg);
             transition: 0.3s ease;
         }
-
     }
 
     .line {
@@ -84,19 +88,22 @@ body.dark-mode {
         margin-left: auto;
         margin-right: auto;
         border-radius: 50%;
+        flex-shrink: 0;
         transition: background 0.3s ease;
     }
 
     .sidebar-body {
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: 36px;
+        margin: 48px 0;
     }
 
     .sidebar-footer {
         display: flex;
         flex-direction: column;
         gap: 10px;
+        margin-top: 40px;
     }
 
     .sidebar-item,
@@ -108,19 +115,20 @@ body.dark-mode {
         text-decoration: none;
         padding: 12px 0 12px 45px;
         border-radius: 16px 0 0 16px;
-        height: 60px;
+        height: 64px;
         overflow: hidden;
         transition: background 0.25s ease, padding var(--sidebar-speed) var(--sidebar-ease);
 
         img {
-            width: 30px;
+            width: 32px;
             flex-shrink: 0;
         }
 
         p {
             color: var(--sb-text);
+            font-family: var(--font-body);
             font-size: 20px;
-            font-weight: 370;
+            font-weight: 400;
             white-space: nowrap;
             opacity: 1;
             transform: translateX(0);
@@ -131,18 +139,28 @@ body.dark-mode {
         &:hover {
             background: var(--sb-hover);
         }
+
+        /* Página atual */
+        &.active,
+        &.active:hover {
+            background: var(--sb-active);
+        }
     }
 
     .theme-btn {
         width: 30px;
         cursor: pointer;
-        margin-left: auto;
-        margin-right: auto;
+        margin: 24px auto 0;
+        flex-shrink: 0;
+    }
+
+    .sidebar-spacer {
+        flex: 1;
     }
 
     /* CLOSED */
     &.closed {
-        width: 90px;
+        width: var(--sb-closed-width);
 
         .sidebar-header {
             a {
@@ -153,13 +171,13 @@ body.dark-mode {
             }
 
             img {
-                transform: rotate(180deg);
+                transform: scaleX(-1);
             }
         }
 
         .sidebar-item,
         .footer-item {
-            padding-left: 30px;
+            padding-left: 38px;
 
             p {
                 opacity: 0;

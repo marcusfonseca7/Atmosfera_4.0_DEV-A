@@ -37,19 +37,19 @@
                 <!-- Card 1: Temperatura -->
                 <div class="card c1">
                     <p>Temperatura</p>
-                    <h2 id="lblTemp">-- °C</h2>
+                    <h2 id="lblTemp">22 °C</h2>
                 </div>
 
                 <!-- Card 2: Umidade -->
                 <div class="card c2">
                     <p>Umidade</p>
-                    <h2 id="lblUmid">-- %</h2>
+                    <h2 id="lblUmid">40%</h2>
                 </div>
 
                 <!-- Card 3: Pressão Atmosférica -->
                 <div class="card c3">
                     <p>Pressão Atmosférica</p>
-                    <h2 id="lblPressao">-- hPa</h2>
+                    <h2 id="lblPressao">1094 hPa</h2>
                 </div>
 
                 <!-- Card 4: Total de Dispositivos -->
@@ -67,15 +67,19 @@
                         <h3>Temperatura e Umidade (Média)</h3>
                         <p>Últimas 3 horas</p>
                     </div>
-                    <canvas id="chartLinhas"></canvas>
+                    <div class="graphic-body">
+                        <canvas id="chartLinhas"></canvas>
+                    </div>
                 </div>
 
                 <!-- WIFI -->
                 <div class="graphic wifi">
                     <div class="graphic-header">
-                        <h3>Intensidade WI-FI</h3>
+                        <h3>Intensidade Wi-Fi</h3>
                     </div>
-                    <canvas id="chartWifi"></canvas>
+                    <div class="graphic-body">
+                        <canvas id="chartWifi"></canvas>
+                    </div>
                 </div>
             </div>
 
@@ -91,6 +95,7 @@
                         <p class="cell">Pressão</p>
                         <p class="cell">Wi-Fi</p>
                     </div>
+                    <div id="tabelaRegistros">
                     <div class="line">
                         <p class="cell">1</p>
                         <p class="cell">1</p>
@@ -99,6 +104,7 @@
                         <p class="cell">40%</p>
                         <p class="cell">1094 hPa</p>
                         <p class="cell">-60 dBm</p>
+                    </div>
                     </div>
                 </div>
             </div>

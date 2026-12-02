@@ -19,6 +19,9 @@
     align-items: center;
     justify-content: center;
 
+    padding-top: 105px;
+    padding-right: 104px;
+
     .mapa {
         width: 715px;
         height: 730px;
@@ -32,8 +35,6 @@
 
     .dispGrid {
         position: absolute;
-        top: 50;
-        left: 50;
         z-index: 1;
 
         width: 715px;
@@ -97,13 +98,14 @@
 
             .tooltip {
                 position: absolute;
-                top: -10px;
-                left: -180%;
+                right: 140px;
+                bottom: 85px;
                 z-index: 4;
 
                 width: max-content;
+                max-width: 220px;
                 height: auto;
-                padding: 12px 18px;
+                padding: 10px 16px;
 
                 display: block;
                 opacity: 0;
@@ -111,9 +113,9 @@
                 transform: translateY(0px);
                 transition: all 0.3s ease;
 
-                background-color: var(--bg-card-start);
+                background-color: var(--bg-tooltip);
                 border-radius: 16px 16px 0 16px;
-                filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.2));
+                filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.25));
 
                 &::after {
                     content: "";
@@ -125,6 +127,32 @@
 
                     background-color: inherit;
                     clip-path: path("M 0 0 Q 2 14 18 18 L 0 18 Z");
+                }
+
+                .tt-titulo {
+                    font-size: 15px;
+                    font-weight: 700;
+                    color: var(--text-device-title);
+
+                    .tt-status {
+                        font-size: 11px;
+                        font-weight: 500;
+                    }
+                }
+
+                .tt-erro {
+                    margin-top: 2px;
+                    font-size: 11px;
+                    font-weight: 700;
+                    line-height: 1.2;
+                    color: #E01B1B;
+                }
+
+                .tt-info {
+                    margin-top: 2px;
+                    font-size: 12px;
+                    font-weight: 500;
+                    color: var(--text-main);
                 }
             }
 
@@ -151,33 +179,33 @@
         }
 
         #dispPin1 {
-            top: 140px !important;
-            left: 135px !important;
+            top: 133px !important;
+            left: 141px !important;
         }
 
         #dispPin2 {
-            top: 155px !important;
-            left: 255px !important;
+            top: 154px !important;
+            left: 260px !important;
         }
 
         #dispPin3 {
-            top: 130px !important;
-            left: 440px !important;
+            top: 134px !important;
+            left: 441px !important;
         }
 
         #dispPin4 {
-            top: 130px !important;
-            left: 555px !important;
+            top: 132px !important;
+            left: 541px !important;
         }
 
         #dispPin5 {
-            top: 435px !important;
-            left: 65px !important;
+            top: 434px !important;
+            left: 69px !important;
         }
 
         #dispPin6 {
-            top: 285px !important;
-            left: 455px !important;
+            top: 268px !important;
+            left: 386px !important;
         }
     }
 }
