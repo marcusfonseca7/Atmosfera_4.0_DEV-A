@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Mapa Interativo - Atmosfera 4.0</title>
+    <link rel="shortcut icon" href="./img/Senai_Perfil.png" type="image/x-icon">
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="./css/style_global.css">
+    <!-- CSS da Sidebar e Estilos Base -->
+    <link rel="stylesheet" href="./css/style_sidebar.css">
+    <link rel="stylesheet" href="./css/style_header.css">
+    <link rel="stylesheet" href="./css/style_mapa.css">
+
+    <script src="./js/tema.js"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar closed" id="sidebar">
+        <!-- Dados serão renderizados via JS -->
+    </aside>
+
+    <main>
+        <section class="header" id="header">
+            <!-- Dados serão renderizados via JS -->
+        </section>
+
+        <section class="mapaContainer">
+            <div class="mapa" id="mapa">
+                <img src="./img/mapa.svg" alt="mapa">
+            </div>
+
+            <div class="dispGrid">
+                <div class="dispPin" id="dispPin1">
+                    <div class="pulseAnimation"></div>
+
+                    <div class="pin">
+                        <!-- Não tem conteúdo, somente CSS -->
+                    </div>
+
+                    <div class="tooltip off">
+                        <div class="dados-tooltip" data-dispositivo-id="1">
+                            <p><b>Corredor 1: </b> <br> Error: Dados não carregados...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dispPin" id="dispPin2">
+                    <div class="pulseAnimation"></div>
+
+                    <div class="pin">
+                        <!-- Não tem conteúdo, somente CSS -->
+                    </div>
+
+                    <div class="tooltip off">
+                        <div class="dados-tooltip" data-dispositivo-id="2">
+                            <p><b>Lab Simulação: </b> <br> Error: Dados não carregados...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dispPin" id="dispPin3">
+                    <div class="pulseAnimation"></div>
+
+                    <div class="pin">
+                        <!-- Não tem conteúdo, somente CSS -->
+                    </div>
+
+                    <div class="tooltip off">
+                        <div class="dados-tooltip" data-dispositivo-id="3">
+                            <p><b>Corredor 2: </b> <br> Error: Dados não carregados...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dispPin" id="dispPin4">
+                    <div class="pulseAnimation"></div>
+
+                    <div class="pin">
+                        <!-- Não tem conteúdo, somente CSS -->
+                    </div>
+
+                    <div class="tooltip off">
+                        <div class="dados-tooltip" data-dispositivo-id="4">
+                            <p><b>Corredor 3: </b> <br> Error: Dados não carregados...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dispPin" id="dispPin5">
+                    <div class="pulseAnimation"></div>
+
+                    <div class="pin">
+                        <!-- Não tem conteúdo, somente CSS -->
+                    </div>
+
+                    <div class="tooltip off">
+                        <div class="dados-tooltip" data-dispositivo-id="5">
+                            <p><b>Conectividade: </b> <br> Error: Dados não carregados...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dispPin" id="dispPin6">
+                    <div class="pulseAnimation"></div>
+
+                    <div class="pin">
+                        <!-- Não tem conteúdo, somente CSS -->
+                    </div>
+
+                    <div class="tooltip off">
+                        <div class="dados-tooltip" data-dispositivo-id="6">
+                            <p><b>Refeitório: </b> <br> Error: Dados não carregados...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+<script src="./js/sidebar.js"></script>
+<script src="./js/header.js"></script>
+<script src="./js/mapa.js"></script>
+
+</html>

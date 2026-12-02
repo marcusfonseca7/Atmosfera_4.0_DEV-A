@@ -1,0 +1,182 @@
+@keyframes pulse {
+    from {
+        transform: scale(0.1);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 0.1;
+    }
+}
+
+.mapaContainer {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    .mapa {
+        width: 715px;
+        height: 730px;
+
+        display: flex;
+        flex-direction: column;
+
+        align-items: center;
+        justify-content: center;
+    }
+
+    .dispGrid {
+        position: absolute;
+        top: 50;
+        left: 50;
+        z-index: 1;
+
+        width: 715px;
+        height: 730px;
+
+        background-color: transparent;
+        /* border: 1px solid red; */
+
+        .dispPin {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 2;
+
+            width: 120px;
+            height: 120px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+
+            /* animation: pulse 1s infinite; */
+
+            .pulseAnimation {
+                position: absolute;
+
+                z-index: 2;
+
+                width: 120px;
+                height: 120px;
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                background-color: rgba(237, 174, 102, 0.6);
+                border: 1px solid #EDA261;
+                border-radius: 50%;
+                animation: pulse 1.2s infinite;
+            }
+
+            .tooltip {
+                position: absolute;
+                bottom: 50%;
+                right: 100%;
+                z-index: 4;
+
+                width: 350px;
+                height: auto;
+
+                display: block;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(0px);
+                transition: all 0.3s ease;
+
+                background-color: var(--bg-card-start);
+                border-radius: 16px 16px 0 16px;
+                filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.2));
+
+                .dados-tooltip {
+                    width: 100%;
+
+                    padding: 10px;
+                    background: linear-gradient(to right, var(--bg-card-start), var(--bg-card-end));
+                    border-radius: inherit;
+
+                    p {
+                        padding-left: 2px;
+                        border-bottom: 1px solid var(--text-sub);
+                        color: var(--text-main);
+
+                        b {
+                            color: var(--text-title) !important;
+                        }
+                    }
+                }
+
+                /* Rabinho do tooltip */
+                /* &::after {
+                    content: "";
+                    position: absolute;
+                    bottom: 0;
+                    right: -16px;
+                    width: 18px;
+                    height: 18px;
+
+                    background-color: inherit;
+                    clip-path: path("M 0 0 Q 2 14 18 18 L 0 18 Z");
+                } */
+            }
+
+            .pin {
+                z-index: 3;
+
+                width: 23px;
+                height: 23px;
+                animation: none;
+                background-color: #CC2929;
+                border: 1px solid #FFF;
+                border-radius: 50%;
+            }
+
+            .on {
+                opacity: 1 !important;
+                visibility: visible !important;
+                transform: translateY(-10px);
+            }
+
+            .off {
+                display: none !important;
+            }
+        }
+
+        #dispPin1 {
+            top: 140px !important;
+            left: 135px !important;
+        }
+
+        #dispPin2 {
+            top: 155px !important;
+            left: 255px !important;
+        }
+
+        #dispPin3 {
+            top: 130px !important;
+            left: 440px !important;
+        }
+
+        #dispPin4 {
+            top: 130px !important;
+            left: 555px !important;
+        }
+
+        #dispPin5 {
+            top: 435px !important;
+            left: 65px !important;
+        }
+
+        #dispPin6 {
+            top: 285px !important;
+            left: 455px !important;
+        }
+    }
+}

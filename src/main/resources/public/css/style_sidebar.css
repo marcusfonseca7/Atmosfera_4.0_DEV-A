@@ -1,22 +1,23 @@
-﻿/* Dark mode */
+﻿/* Light mode */
 :root {
-    --sb-bg-start: #102133;
-    --sb-bg-end: #1e4976;
-    --sb-title: #a8ccdf;
-    --sb-text: #ffffff;
-    --sb-line: #3b6a93;
-    --sb-hover: rgba(168, 204, 223, 0.18);
-    --sb-shadow: rgba(25, 47, 102, 0.250);
-}
-
-/* Light mode */
-body.light-mode {
     --sb-bg-start: #A00202;
     --sb-bg-end: #ca3203;
     --sb-title: #630000;
     --sb-text: #ffffff;
     --sb-line: #D87171;
     --sb-hover: #DB7677;
+}
+
+
+/* Light mode */
+body.dark-mode {
+    --sb-bg-start: #0d3049;
+    --sb-bg-end: #1E1F21;
+    --sb-title: #587589;
+    --sb-text: #ffffff;
+    --sb-line: #587589;
+    --sb-hover: #3F5668;
+    --sb-shadow: rgba(25, 47, 102, 0.250);
 }
 
 .sidebar {
@@ -30,7 +31,7 @@ body.light-mode {
     height: 100dvh;
     width: 300px;
     border-radius: 0 60px 0 0;
-    background: linear-gradient(45deg, var(--sb-bg-start), var(--sb-bg-end));
+    background: linear-gradient(230deg, var(--sb-bg-start), var(--sb-bg-end));
 
     display: flex;
     flex-direction: column;

@@ -86,6 +86,15 @@ function classificarWifi(dbm) {
 // 1. INICIALIZAÇÃO DOS GRÁFICOS (Chart.js)
 // ==========================================================================
 function inicializarGraficos() {
+    if (chartLinhas) {
+        chartLinhas.destroy();
+        chartLinhas = null;
+    }
+    if (chartWifi) {
+        chartWifi.destroy();
+        chartWifi = null;
+    }
+
     // Obtém os estilos computados do <body> (lê o tema dark ou light-mode)
     const bodyStyle = getComputedStyle(document.body);
 
@@ -179,7 +188,9 @@ function inicializarGraficos() {
 // 2. BUSCA DE DADOS NA API JAVA E ATUALIZAÇÃO DA TELA
 // ==========================================================================
 function carregarRegistros() {
-    fetch('http://localhost:8080/api/registros')
+    // TESTE USANDO OUTRA MÁQUINA
+    fetch('http://10.83.138.31:8080/api/registros')
+        // fetch('http://localhost:8080/api/registros')
         .then(res => res.json())
         .then(data => {
             if (!data || data.length === 0) return;
@@ -204,7 +215,7 @@ function carregarRegistros() {
                 // O .slice(0, 7) filtra apenas os 7 primeiros/mais recentes itens
                 data.slice(0, 7).forEach(reg => {
                     const tr = document.createElement('tr');
-                    const horaFormatada = new Date(reg.timeStamp).toLocaleString('pt-BR');
+                    const horaFormatada = new Date(reg.timeStamp).toLocaleString('sv-SE', {timeZone: 'America/Sao_Paulo'});
 
                     tr.innerHTML = `
                         <td>${reg.idRegistro}</td>
@@ -226,7 +237,7 @@ function carregarRegistros() {
             const umids = [];
 
             registrosOrdenados.slice(-10).forEach(reg => {
-                tempos.push(new Date(reg.timeStamp).toLocaleTimeString('pt-BR'));
+                tempos.push(new Date(reg.timeStamp).toLocaleTimeString('sv-SE', {timeZone: 'America/Sao_Paulo'}));
                 temps.push(reg.temperatura);
                 umids.push(reg.umidade);
             });
@@ -258,6 +269,6 @@ function carregarRegistros() {
 window.onload = () => {
     inicializarGraficos();
     carregarRegistros();
-    // Atualiza a cada 3 segundos em tempo real
-    setInterval(carregarRegistros, 3000);
+    // Atualiza a cada 60 segundos em tempo real
+    setInterval(carregarRegistros, 60000);
 };
