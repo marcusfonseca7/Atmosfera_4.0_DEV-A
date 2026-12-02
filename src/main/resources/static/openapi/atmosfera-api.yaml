@@ -209,13 +209,13 @@
         }
       }
     },
-    "/localizacao": {
+    "/api/dispositivo": {
       "get": {
         "tags": [
           "Dispositivos"
         ],
-        "summary": "Lista a localização de todos os dispositivos cadastrados",
-        "description": "Usado pela página de localização. Retorna **todos** os dispositivos da tabela\n`dispositivos` com suas coordenadas.\n\nNo banco a localização fica em um único texto (`\"-23.591567, -46.644854\"`);\na API devolve `latitude` e `longitude` já separadas, como números.\n",
+        "summary": "Lista todos os dispositivos cadastrados",
+        "description": "Usado pela página de localização. Retorna todos os dispositivos da tabela dispositivos com suas coordenadas.\n\nNo banco, a localização fica em um único texto (\"-23.591567, -46.644854\"). A API devolve latitude e longitude já separadas, como números.",
         "operationId": "listarLocalizacao",
         "responses": {
           "200": {
@@ -233,17 +233,15 @@
                     "idDispositivo": 1,
                     "nome": "Gateway Central ESP32",
                     "tipo": "Gateway Master",
-                    "gatewayPaiFk": null,
-                    "latitude": -23.591301,
-                    "longitude": -46.645369
+                    "localizacao": "Cantina",
+                    "gatewayPaiFk": null
                   },
                   {
                     "idDispositivo": 2,
                     "nome": "Estação Climática Externa",
                     "tipo": "Módulo de Sensores",
+                    "localizacao": "Sala 1",
                     "gatewayPaiFk": 1,
-                    "latitude": -23.591567,
-                    "longitude": -46.644854
                   }
                 ]
               }
@@ -256,15 +254,13 @@
             "$ref": "#/components/responses/ErroInterno"
           }
         }
-      }
-    },
-    "/api/dispositivo": {
+      },
       "post": {
         "tags": [
           "Dispositivos"
         ],
         "summary": "Cadastra um novo dispositivo",
-        "description": "Cria um dispositivo na tabela `dispositivos`.\n\nA localização é enviada como `latitude` e `longitude` (números) e gravada\nno banco como texto `\"latitude, longitude\"`.\n\nPara um dispositivo filho, informe `gatewayPaiFk` com o ID de um gateway já cadastrado.\nPara um gateway master, omita o campo (ou envie `null`).\n",
+        "description": "Cria um dispositivo na tabela dispositivos.\n\nA localização é enviada como latitude e longitude (números) e gravada no banco como texto \"latitude, longitude\".\n\nPara um dispositivo filho, informe gatewayPaiFk com o ID de um gateway já cadastrado. Para um gateway master, omita o campo ou envie null.",
         "operationId": "criarDispositivo",
         "requestBody": {
           "required": true,
@@ -303,7 +299,7 @@
             }
           },
           "400": {
-            "description": "Payload inválido (campo obrigatório ausente, coordenada fora do intervalo ou `gatewayPaiFk` inexistente)",
+            "description": "Payload inválido (campo obrigatório ausente, coordenada fora do intervalo ou gatewayPaiFk inexistente)",
             "content": {
               "text/plain": {
                 "schema": {
