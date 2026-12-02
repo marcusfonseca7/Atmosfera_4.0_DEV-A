@@ -1,0 +1,188 @@
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+
+    h2 {
+        padding-top: 5px;
+        text-align: center;
+        color: var(--title);
+        font-size: 18px;
+    }
+
+    .card {
+        margin-top: 20px;
+        padding: 25px;
+
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+        background-color: var(--bg-card-start);
+        box-shadow: var(--border-shadow);
+        border: 1px solid var(--border-card);
+        border-radius: 10px;
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            color: var(--text-title);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+
+
+            div {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        label {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        input {
+            width: 100%;
+            height: 42px;
+
+            padding: 0 12px;
+
+            background-color: var(--bg-input);
+            color: var(--text-main) !important;
+
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+
+            font-size: 16px;
+            color: #102133;
+            font-weight: bold;
+
+            outline: none;
+
+            &:focus {
+                border: 2px solid var(--input-focus-border);
+                background-color: var(--input-focus-bg);
+            }
+        }
+
+        .datahora {
+            margin: 28px 0;
+            padding: 12px;
+
+            display: flex;
+            justify-content: space-around;
+
+            background-color: var(--bg-box);
+            border-radius: 6px;
+
+            font-size: 15px;
+
+            strong {
+                color: var(--title);
+                font-weight: 600;
+            }
+
+            span {
+                font-size: 16px;
+                font-weight: bold;
+                color: var(--text-main);
+            }
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px 15px;
+
+            .metric-box {
+                padding: 15px;
+
+                display: flex;
+                flex-direction: column;
+
+                align-items: center;
+                justify-content: center;
+
+                text-align: center;
+
+                background-color: var(--bg-box) !important;
+                border-radius: 8px;
+
+                span {
+                    font-size: 13px;
+                    color: var(--text-title);
+
+                    font-weight: 600;
+                    margin-bottom: 8px;
+                    text-transform: uppercase;
+                }
+
+                h3 {
+                    font-size: 22px;
+                    color: var(--metric-box-h3);
+                    font-weight: bold;
+                    margin: 0;
+                }
+            }
+        }
+    }
+}
+
+.btn-group {
+    padding-top: 20px;
+    text-align: center;
+    display: flex;
+    gap: 20px;
+    width: 100%;
+
+    button {
+        flex: 1;
+        height: 55px;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            filter: grayscale(80%);
+        }
+    }
+
+    .btn-start {
+        background-color: #0fc48a;
+        border: 2px solid #0aaf7b;
+
+        &:hover {
+            background-color: #059669;
+        }
+    }
+
+    .btn-stop {
+        background-color: #dc2626;
+        border: 2px solid #f33e3e;
+
+        &:hover {
+            background-color: #a11414;
+        }
+    }
+}

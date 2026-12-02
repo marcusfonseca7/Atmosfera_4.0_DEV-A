@@ -1,76 +1,18 @@
 /* CONFIGURAÇÃO DE TEMAS (VARIÁVEIS CSS) */
 
-/* Tema Escuro (Padrão) */
+/* Tema Claro (Padrão) */
 :root {
+    /* Tipografia e layout */
+    --font-body: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-title: 'Poppins', 'Inter', 'Segoe UI', sans-serif;
+    --sb-closed-width: 108px;
+    --sb-opened-width: 300px;
+
     /* Fundo e Containers */
-    --bg-body: #1a3a5c;
-    --bg-header: #102133;
-    --bg-card: #1e4976;
-    --bg-painel: #122e48;
-    --bg-input: #bce0f3;
-    --bg-box: #1a3a5c;
-    --bg-table: #112840;
-    --bg-table-header: #1e4976;
-    --bg-graphic: #DEE5ED;
-    --bg-table-cell: #587E9D;
-
-    /* Textos */
-    --text-header: #4A4A4A;
-    --text-card1: #bf894a;
-    --text-card2: #a8ccdf;
-    --text-card3: #e18787;
-    --text-card4: #a4e4cf;
-    --text-main: #ffffff;
-    --text-title: #a8ccdf;
-    --text-sub: rgba(255, 255, 255, 0.6);
-    --text-input: #102133;
-    --text-header-table: #a8ccdf;
-    --text-painel: #d0e8f5;
-    --text-device-title: var(--text-title);
-    --text-device-ativo: #287C3A;
-    --text-device-falha: #C61414;
-    --text-device-offline: #5F5F5F;
-
-    /* Bordas */
-    --border-card: #ffffff;
-    --border-input: #85abc0;
-    --border-table: #1e4976;
-    --border-disp-ativo: #8FE6A6;
-    --border-disp-falha: #FFB892;
-    --border-disp-offline: #C0C0C0;
-    --border-shadow: 8px 8px 20px 2px rgba(25, 47, 102, 0.250);
-
-    /* Botões e Links */
-    --btn-bg: #4a7c72;
-    --btn-hover: #386058;
-    --btn-text: #ffffff;
-    --nav-link: #a8ccdf;
-    --nav-link-hover: #ffffff;
-
-    /* Gráfico Wifi */
-    --wifi-signal-color: #059669;
-    --wifi-bg-color: #112840;
-    --wifi-sub: #a4e4cf;
-
-    --chart-temp-color: #f59e0b;
-    --chart-temp-bg: rgba(245, 158, 11, 0.25);
-
-    /* Sidebar */
-    --sb-bg-start: #102133;
-    --sb-bg-end: #1e4976;
-    --sb-title: #a8ccdf;
-    --sb-text: #ffffff;
-    --sb-line: #3b6a93;
-    --sb-hover: rgba(168, 204, 223, 0.18);
-    --sb-shadow: rgba(0, 0, 0, 0.45);
-}
-
-/* Tema Claro */
-body.light-mode {
-    /* Fundo e Containers */
-    --bg-body: #F5F5F5;
-    --bg-header: #A00202;
-    --bg-card: rgb(255, 255, 255);
+    --bg-body: #FFF;
+    --bg-header: #FFF;
+    --bg-card-start: #fff;
+    --bg-card-end: #fff;
     --bg-card-1: linear-gradient(215deg, #FFF6ED, #FF8E6C);
     --bg-card-2: linear-gradient(215deg, #EFF4FF, #AADCF2);
     --bg-card-3: linear-gradient(215deg, #A6D4FF, #2F92E3);
@@ -80,44 +22,158 @@ body.light-mode {
     --bg-box: #f8fafc;
     --bg-table: #e9e8e8;
     --bg-table-header: #e9e8e8;
+    --bg-graphic: #DEE5ED;
+    --bg-table-cell: #587E9D;
+    --bg-table-item: #DEE5ED;
+    --bg-disp-start: #FDFDFD;
+    --bg-disp-end: #E0E7EE;
+    --bg-tooltip: #FBF7F3;
 
     /* Textos */
+    --text-header: #4A4A4A;
     --text-card1: #665757;
     --text-card2: #665757;
     --text-card3: #FFFFFF;
     --text-card4: #665757;
-    --title-card1: #000000;
-    --title-card2: #000000;
-    --title-card3: #ffffff;
-    --title-card4: #000000;
+    --title-card1: #000;
+    --title-card2: #000;
+    --title-card3: #fff;
+    --title-card4: #000;
+    --title-graphic: #665757;
+    
     --text-main: #1e293b;
     --text-title: #0f172a;
     --text-sub: #64748b;
     --text-input: #0f172a;
     --text-header-table: #1e293b;
     --text-painel: #1e293b;
-    --text-device-title: #5F5F5F;
     --text-chart: #636363;
-    --text-table-header: #ffffff;
+    --text-table-header: #fff;
+    --text-table-item: #4E4E4E;
+    --text-device-title: #5F5F5F;
+    --text-device-ativo: #287C3A;
+    --text-device-falha: #C61414;
+    --text-device-offline: #5F5F5F;
 
     /* Bordas */
-    --border-card: #ffffff;
+    --border-card: #fff;
+    --border-disp-card: #fff;
+    --border-cell: #fff;
     --border-input: #94a3b8;
     --border-table: #e2e8f0;
+    --border-disp-ativo: #8FE6A6;
+    --border-disp-falha: #FFB892;
+    --border-disp-offline: #C0C0C0;
+    --border-shadow: 8px 8px 20px 2px rgba(25, 47, 102, 0.250);
     --shadow: 4px 4px 30px 0 rgba(0, 0, 0, 0.25);
+    --border-graphic: #fff;
+    --border-header: 2px solid rgba(25, 47, 102, 0.09);
 
     /* Botões e Links */
     --btn-bg: #2d527c;
     --btn-hover: #1a3a5c;
-    --btn-text: #ffffff;
+    --btn-text: #fff;
     --nav-link: #334155;
     --nav-link-hover: #0f172a;
 
     /* Gráfico Wifi */
     --wifi-signal-color: #2d725b;
-    --wifi-bg-color: #c9c9c9;
+    --wifi-bg-color: #C6CBDB;
     --wifi-sub: #2d725b;
-    
-    --chart-temp-color: #d97706;
-    --chart-temp-bg: rgba(230, 81, 0, 0.2);
+
+    --chart-temp-color: #F58A6B;
+    --chart-temp-color-end: #F58A6B;
+    --chart-temp-bg: rgba(245, 138, 107, 0.2);
+    --chart-umid-color: #14B1F0;
+    --chart-grid: #C3CCD8;
+    --chart-tick: #6B6B6B;
+
+    /* Relatórios */
+    --bg-relatorio-card: #E0E0E0;
+    --text-relatorio: #000;
+}
+
+/* Tema Escuro */
+body.dark-mode {
+    /* Fundo e Containers */
+    --bg-body: #1E1F21;
+    --bg-header: #1E1F21;
+    --bg-card-start: #0B1117;
+    --bg-card-end: #22272D;
+    --bg-card-1: linear-gradient(225deg, #7B8892 0%, #22425B 45%, #0C304E 100%);
+    --bg-card-2: linear-gradient(225deg, #7B8892 0%, #22425B 45%, #0C304E 100%);
+    --bg-card-3: linear-gradient(225deg, #7B8892 0%, #22425B 45%, #0C304E 100%);
+    --bg-card-4: linear-gradient(225deg, #7B8892 0%, #22425B 45%, #0C304E 100%);
+    --bg-disp-start: #161C22;
+    --bg-disp-end: #20252B;
+    --bg-tooltip: #22272D;
+    --bg-painel: #122e48;
+    --bg-input: #bce0f3;
+    --bg-box: #1a3a5c;
+    --bg-table: #112840;
+    --bg-table-header: #1e4976;
+    --bg-graphic: #002747;
+    --bg-table-cell: #40546B;
+    --bg-table-item: #002747;
+
+    /* Textos */
+    --text-header: #fff;
+    --text-card1: #FFFFFF;
+    --text-card2: #FFFFFF;
+    --text-card3: #FFFFFF;
+    --text-card4: #FFFFFF;
+    --title-card1: #FFFFFF;
+    --title-card2: #FFFFFF;
+    --title-card3: #FFFFFF;
+    --title-card4: #FFFFFF;
+    --title-graphic: #fff;
+    --text-main: #fff;
+    --text-title: #a8ccdf;
+    --text-sub: rgba(255, 255, 255, 0.6);
+    --text-input: #102133;
+    --text-header-table: #a8ccdf;
+    --text-painel: #d0e8f5;
+    --text-device-ativo: #71FF90;
+    --text-device-falha: #FF9393;
+    --text-device-offline: #FFF;
+    --text-device-title: #FFF;
+    --text-table-item: #FFFFFF;
+    --text-chart: #FFFFFF;
+
+    /* Bordas */
+    --border-card: #4672A4;
+    --border-disp-card: #38495B;
+    --border-cell: #4672A4;
+    --border-disp-ativo: #8FE6A6;
+    --border-disp-falha: #FFB892;
+    --border-disp-offline: #F2F2F2;
+    --border-shadow: 0 0 25px 0 rgba(25, 47, 102, 0.45);
+    --shadow: 0 0 25px 0 rgba(25, 47, 102, 0.45);
+    --border-input: #85abc0;
+    --border-table: #1e4976;
+    --border-graphic: #4773A6;
+    --border-header: 2px solid #4E4E4E;
+
+    /* Botões e Links */
+    --btn-bg: #4a7c72;
+    --btn-hover: #386058;
+    --btn-text: #fff;
+    --nav-link: #a8ccdf;
+    --nav-link-hover: #fff;
+
+    /* Gráfico Wifi */
+    --wifi-signal-color: #059669;
+    --wifi-bg-color: #3C5574;
+    --wifi-sub: #a4e4cf;
+
+    --chart-temp-color: #FFA070;
+    --chart-temp-color-end: #FF1A1A;
+    --chart-temp-bg: rgba(255, 90, 40, 0.2);
+    --chart-umid-color: #14B1F0;
+    --chart-grid: rgba(255, 255, 255, 0.4);
+    --chart-tick: #8FA3B8;
+
+    /* Relatórios */
+    --bg-relatorio-card: #002747;
+    --text-relatorio: #FFF;
 }

@@ -8,28 +8,41 @@ function gerarValorAleatorio(min, max, decimais = 1) {
 function enviarLeitura() {
     // 1. Captura os valores configurados na tela
     const idDispositivo = parseInt(document.getElementById('dispositivoId').value) || 1;
+    const dataAtual = Math.floor(Date.now() / 1000) // Pega o timeStamp atual em segundos
+
     const tempMin = parseFloat(document.getElementById('tempMin').value) || 18;
     const tempMax = parseFloat(document.getElementById('tempMax').value) || 32;
     const umidMin = parseFloat(document.getElementById('umidMin').value) || 40;
     const umidMax = parseFloat(document.getElementById('umidMax').value) || 85;
 
-    // 2. Gera os dados simulados dos sensores
+    // 2. Gera os dados simulados de todos os sensores do Atmosfera 4.0
     const temperatura = gerarValorAleatorio(tempMin, tempMax, 1);
     const umidade = gerarValorAleatorio(umidMin, umidMax, 1);
     const pressao = gerarValorAleatorio(1005.0, 1020.0, 1);
-    const intensidadeWifi = Math.floor(gerarValorAleatorio(-90, -40, 0)); // Sinal Wi-Fi em dBm
+    const altitude = 770.0; // Valor fixo ou simulado
+    const luminosidade = gerarValorAleatorio(200.0, 900.0, 1);
+    const velocidadeVento = gerarValorAleatorio(0.0, 25.0, 1);
+    const direcaoVento = Math.floor(gerarValorAleatorio(0, 360, 0));
+    const intensidadeWifi = Math.floor(gerarValorAleatorio(-90, -40, 0));
 
-    // 3. Monta o payload JSON para o Java
+    // 3. Monta o payload JSON completo para o Java
     const payload = {
-        idDispositivoFk: idDispositivo,
-        temperatura: temperatura,
-        umidade: umidade,
-        pressao: pressao,
-        intensidadeWifi: intensidadeWifi
+        "time_stamp": dataAtual,
+        "temperatura": temperatura,
+        "umidade": umidade,
+        "pressao": pressao,
+        "altitude": altitude,
+        "luminosidade": luminosidade,
+        "velocidadeVento": velocidadeVento,
+        "direcaoVento": direcaoVento,
+        "intensidadeWifi": intensidadeWifi,
+        "idDispositivoFk": idDispositivo
     };
 
     // 4. Envia o POST para a API Java (`/api/registros`)
-    fetch('/api/registros', {
+    // TESTE COM OUTRA MÁQUINA
+    fetch('http://10.83.138.31:8080/api/registros', {
+    // fetch('http://localhost:8080/api/registros', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -49,7 +62,7 @@ function enviarLeitura() {
         document.getElementById('lblPressao').innerText = `${pressao} hPa`;
         document.getElementById('lblWifi').innerText = `${intensidadeWifi} dBm`;
     })
-    .catch(err => console.error("Erro na simulação do robô:", err));
+    .catch(err => console.error("Erro na simulação:", err));
 }
 
 function iniciarSimulacao() {

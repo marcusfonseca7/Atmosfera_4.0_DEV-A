@@ -26,7 +26,7 @@ CREATE TABLE atuadores (
 -- Cria tabela registros
 CREATE TABLE registros ( 
     id_registro BIGINT PRIMARY KEY AUTO_INCREMENT,
-    time_stamp VARCHAR(15) NOT NULL, -- Horário da medição no dispositivo
+    time_stamp TIMESTAMP NOT NULL, -- Horário da medição no dispositivo
     data_hora DATETIME DEFAULT NOW(), -- Horário do recebimento no servidor
     temperatura FLOAT,
     umidade FLOAT,
@@ -59,6 +59,6 @@ INSERT INTO atuadores (nome_atuador, status_atual, ultimo_comando, id_dispositiv
 
 -- 3. Inserção na tabela REGISTROS 
 INSERT INTO registros (time_stamp, temperatura, umidade, pressao, altitude, luminosidade, velocidade_vento, direcao_vento, intensidade_wifi, id_dispositivo_fk) VALUES 
-('1793969630', 24.5, 65.0, 1013.2, 760.0, 850.0, 10.2, 180, -62, 1), 
-('1793969640', 25.1, 62.5, 1012.8, 760.0, 920.0, 14.8, 195, -70, 2), 
-('1793969644', 23.8, 68.0, 1013.5, 760.0, 780.0, 18.5, 210, -58, 3);
+('2026-11-19 8:38:00', 24.5, 65.0, 1013.2, 760.0, 850.0, 10.2, 180, -62, 1),
+('2026-11-19 9:38:00', 25.1, 62.5, 1012.8, 760.0, 920.0, 14.8, 195, -70, 2),
+('2026-11-19 10:38:00', 23.8, 68.0, 1013.5, 760.0, 780.0, 18.5, 210, -58, 3);

@@ -9,6 +9,7 @@
 section {
     padding: 30px 90px 30px calc(90px + 90px);
     transition: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    
     &.opened {
         padding: 30px 90px 30px calc(300px + 90px);
     }
